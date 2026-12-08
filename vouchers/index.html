@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Gift vouchers | THE BAY</title>
+<style>
+@font-face{font-family:'DM Sans';src:url(/assets/fonts/dm-sans-400.ttf);font-weight:400;font-display:swap}
+@font-face{font-family:'DM Sans';src:url(/assets/fonts/dm-sans-600.ttf);font-weight:600;font-display:swap}
+@font-face{font-family:'DM Sans';src:url(/assets/fonts/dm-sans-700.ttf);font-weight:700;font-display:swap}
+@font-face{font-family:'Fredoka';src:url(/assets/fonts/fredoka-700.ttf);font-weight:700;font-display:swap}
+:root{--navy:#182c45;--deep:#0f1f33;--sea:#1f8fa3;--sun:#f4be3b;--sand:#f7f0e3;--paper:#fffaf2;--ink:#1c2c3b;--muted:#5d6f7d;--line:#e4dccb;--bad:#b4402d}
+*{box-sizing:border-box}body{margin:0;font:400 16px/1.55 'DM Sans',system-ui,sans-serif;color:var(--ink);background:var(--sand);padding-bottom:70px}
+h1,h2,h3{font-family:'Fredoka','DM Sans',sans-serif;font-weight:700;color:var(--navy);margin:0;line-height:1.08}
+header{background:var(--navy);color:#fff}header .w{max-width:1100px;margin:0 auto;padding:0 20px;height:64px;display:flex;align-items:center;justify-content:space-between}header a{color:#fff;text-decoration:none}
+.brand{display:flex;align-items:center;gap:10px;font:700 20px 'Fredoka';letter-spacing:.04em}.brand img{height:46px}header nav a{font-weight:600;font-size:14px;opacity:.85;margin-left:20px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+.top{padding:44px 0 8px}.top h1{font-size:clamp(36px,5vw,60px)}.top p{color:#40525f;max-width:36em;font-size:18px;margin:12px 0 0}
+.grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:36px;align-items:start;padding:28px 0 40px}
+/* stage + voucher */
+.stage{position:sticky;top:16px;perspective:1100px;padding:30px 0 10px}
+.vwrap{position:relative;max-width:520px;margin:0 auto}
+.voucher{position:relative;aspect-ratio:16/10;border-radius:22px;background:var(--navy);color:#fff;overflow:hidden;box-shadow:0 26px 50px #182c4542;transform-style:preserve-3d;transition:transform .25s ease-out;will-change:transform}
+.voucher svg.waves{position:absolute;left:0;bottom:0;width:100%;height:24%}
+.voucher .sun{position:absolute;right:9%;top:13%;width:19%;aspect-ratio:1;border-radius:50%;background:var(--sun)}
+.voucher .in{position:absolute;inset:0;padding:6.5% 7% 26%;display:flex;flex-direction:column}
+.voucher .lg{display:flex;align-items:center;gap:10px;font:700 clamp(14px,2.6vw,18px) 'Fredoka';letter-spacing:.12em}.voucher .lg img{height:clamp(30px,6vw,44px)}
+.voucher .big{font:700 clamp(54px,12vw,96px)/1 'Fredoka';color:var(--sun);margin-top:auto;margin-bottom:2%}
+.voucher .big small{font:700 clamp(10px,2vw,13px) 'DM Sans';color:#fff;display:block;letter-spacing:.16em;margin-bottom:4px}
+.voucher .to{font-size:clamp(12px,2.4vw,15px);color:#d4e3ec;max-width:62%;line-height:1.35}.voucher .to b{color:#fff}
+.voucher .code{position:absolute;right:5%;bottom:4%;font:600 clamp(10px,2vw,13px) 'DM Sans';letter-spacing:.14em;color:#fff;background:#0f1f33;padding:5px 10px;border-radius:99px;z-index:2}
+.voucher:after{content:'';position:absolute;inset:0;background:linear-gradient(115deg,transparent 40%,#ffffff1c 50%,transparent 60%);transform:translateX(-120%);pointer-events:none}
+.voucher.shine:after{animation:shine 1.3s .5s ease-out 1}
+@keyframes shine{to{transform:translateX(120%)}}
+.note{text-align:center;color:var(--muted);font-size:14px;margin-top:22px}
+/* envelope animation (plays once on purchase) */
+.env{position:absolute;left:5%;right:5%;bottom:-8%;height:58%;pointer-events:none;opacity:0;z-index:3}
+.env .back{position:absolute;inset:0;background:#cdb98f;border-radius:10px 10px 16px 16px}
+.env .flap{position:absolute;left:0;right:0;top:-34%;height:52%;background:#dccaa6;clip-path:polygon(0 100%,100% 100%,50% 0);opacity:.0}
+.env .front{position:absolute;left:0;right:0;bottom:0;height:70%;background:#f1e6cf;clip-path:polygon(0 0,50% 42%,100% 0,100% 100%,0 100%);border-radius:0 0 16px 16px;z-index:2}
+.voucher{z-index:2}.vwrap.sending .voucher{animation:slideOut 1.6s .35s cubic-bezier(.2,.8,.2,1) both}
+.vwrap.sending .env{animation:envLife 3.2s ease-in-out forwards}
+@keyframes envLife{0%{opacity:0;transform:translateY(30px)}15%{opacity:1;transform:translateY(0)}70%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(24px)}}
+@keyframes slideOut{from{transform:translateY(34%) scale(.8);opacity:0}25%{opacity:1}to{transform:translateY(0) scale(1);opacity:1}}
+/* form */
+.panel{background:#fff;border:1px solid var(--line);border-radius:22px;padding:26px}
+.opts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0 22px}
+.opt{border:2px solid var(--line);background:#fff;border-radius:16px;padding:14px 8px;cursor:pointer;font:inherit;text-align:center}.opt b{display:block;font:700 28px/1.1 'Fredoka';color:var(--navy)}.opt small{color:var(--muted);font-size:12px;line-height:1.3;display:block;margin-top:2px}
+.opt.on{border-color:var(--sea);background:#eaf7f8}.opt:focus-visible{outline:3px solid var(--sun)}
+label.f{display:block;margin-bottom:14px}label.f span{display:block;font-weight:600;font-size:14px;margin-bottom:4px}
+.f input,.f textarea{width:100%;border:2px solid var(--line);border-radius:12px;padding:12px;font:inherit;background:#fff}.f input:focus,.f textarea:focus{outline:0;border-color:var(--sea)}.f textarea{resize:vertical;min-height:74px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.btn{background:var(--sun);color:var(--deep);border:0;border-radius:999px;font:700 17px 'DM Sans';padding:16px 30px;cursor:pointer;width:100%}.btn:hover{filter:brightness(.96)}.btn:disabled{opacity:.5}
+.btn.ghost{background:none;border:2px solid var(--navy);color:var(--navy)}
+.tot{display:flex;justify-content:space-between;align-items:baseline;margin:6px 0 16px;font-size:15px;color:var(--muted)}.tot b{font:700 30px 'Fredoka';color:var(--navy)}
+.err{color:var(--bad);font-weight:600;min-height:1.3em;margin-bottom:10px}
+.fine{font-size:13px;color:var(--muted);margin-top:14px}
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;padding:10px 0 50px}.how div{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px}.how b{font:700 28px 'Fredoka';color:var(--sea);display:block}
+.done{text-align:center}.done h2{font-size:30px;margin-bottom:8px}.done .cd{font:700 22px 'Fredoka';background:#dcefee;display:inline-block;padding:8px 18px;border-radius:12px;margin:10px 0}
+@media(max-width:860px){.grid{grid-template-columns:1fr;gap:18px}.stage{position:static;padding-top:14px}.how{grid-template-columns:1fr}header nav a:not(:last-child){display:none}}
+@media(prefers-reduced-motion:reduce){.voucher,.voucher *{transition:none!important}.vwrap.sending .voucher,.vwrap.sending .env,.voucher.shine:after{animation:none!important}.vwrap.sending .env{display:none}}
+</style></head><body>
+<header><div class="w"><a class="brand" href="/"><img src="/assets/d7cd503201.png" alt="" height="46"><span>THE BAY</span></a><nav><a href="/book/">Book a session</a><a href="/">Back to website</a></nav></div></header>
+<div class="wrap">
+ <div class="top"><h1>Give them time to play.</h1><p>A THE BAY play-session voucher is easy to give and valid for a year. Choose an amount, add a name and a message, and watch it arrive.</p></div>
+ <div class="grid">
+  <div class="stage"><div class="vwrap" id="vw">
+   <div class="voucher shine" id="v" aria-label="Voucher preview"><svg class="waves" viewBox="0 0 520 230" preserveAspectRatio="none" aria-hidden="true"><g fill="none" stroke-linecap="round" stroke-width="7"><path d="M-10 70 Q60 30 130 70 T270 70 T410 70 T550 70" stroke="#1f8fa3"/><path d="M-10 105 Q60 65 130 105 T270 105 T410 105 T550 105" stroke="#35b6c8"/><path d="M-10 140 Q60 100 130 140 T270 140 T410 140 T550 140" stroke="#7fd3dc"/><path d="M-10 175 Q60 135 130 175 T270 175 T410 175 T550 175" stroke="#e9d9b0"/></g></svg><div class="sun"></div>
+    <div class="in"><div class="lg"><img src="/assets/d7cd503201.png" alt=""><span>THE BAY</span></div>
+    <div class="big"><small id="vLab">PLAY SESSION VOUCHER</small><span id="vVal">£10</span></div>
+    <div class="to" id="vTo">For <b>someone special</b></div></div><div class="code" id="vCode">VALID FOR 1 YEAR</div></div>
+   <div class="env" aria-hidden="true"><div class="back"></div><div class="flap"></div><div class="front"></div></div>
+  </div><p class="note" id="vNote">Your voucher updates as you type.</p></div>
+
+  <div class="panel" id="panel">
+   <div id="form">
+    <h2 style="font-size:24px;margin-bottom:6px">1. Choose a voucher</h2>
+    <div class="opts" id="opts"><button class="opt on" data-v="1000" data-l="£10" data-t="PLAY SESSION VOUCHER"><b>£10</b><small>A play session</small></button><button class="opt" data-v="2000" data-l="£20" data-t="PLAY SESSION VOUCHER"><b>£20</b><small>Two sessions or a treat</small></button><button class="opt" data-v="1400" data-l="2 sessions" data-t="TWO PLAY SESSIONS · £14"><b>£14</b><small>Two over-1 sessions</small></button></div>
+    <h2 style="font-size:24px;margin-bottom:10px">2. Make it personal</h2>
+    <label class="f"><span>Who is it for?</span><input id="rn" placeholder="e.g. Maisie" maxlength="30"></label>
+    <label class="f"><span>A short message (optional)</span><textarea id="msg" maxlength="90" placeholder="Happy birthday! Go and splash about."></textarea></label>
+    <h2 style="font-size:24px;margin:8px 0 10px">3. Your details</h2>
+    <div class="row2"><label class="f"><span>Your name</span><input id="yn" autocomplete="name"></label><label class="f"><span>Your email</span><input id="ye" type="email" autocomplete="email"></label></div>
+    <div class="tot"><span>Total</span><b id="tot">£10.00</b></div><div class="err" id="err"></div>
+    <button class="btn" id="buy">Buy voucher</button>
+    <p class="fine">Preview only: no payment is taken and no email is sent. The voucher code is saved in this browser. Existing vouchers are still bought and redeemed through Bookwhen until payments are connected.</p>
+   </div>
+   <div class="done" id="done" hidden><h2>It's on its way.</h2><p id="dTxt"></p><div class="cd" id="dCode"></div><p class="fine" style="margin-bottom:18px">Use this code when you book. Valid for one year from today.</p><button class="btn" onclick="location.href='/book/'">Book a session</button><p style="margin:12px 0 0"><button class="btn ghost" id="again">Buy another</button></p></div>
+  </div>
+ </div>
+ <div class="how"><div><b>1</b>Pick an amount and add a name and message.</div><div><b>2</b>We create the voucher with its own code.</div><div><b>3</b>Redeem it on the booking page or at the venue, within a year.</div></div>
+</div>
+<script>
+(()=>{const $=s=>document.querySelector(s),money=p=>'£'+(p/100).toFixed(2);let amt=1000,lab='£10',ttl='PLAY SESSION VOUCHER';
+const v=$('#v'),upd=()=>{$('#vVal').textContent=lab;$('#vLab').textContent=ttl;$('#tot').textContent=money(amt);const n=$('#rn').value.trim(),m=$('#msg').value.trim();$('#vTo').innerHTML='For <b>'+esc(n||'someone special')+'</b>'+(m?'<br>“'+esc(m)+'”':'')};
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{document.querySelectorAll('.opt').forEach(x=>x.classList.toggle('on',x===b));amt=+b.dataset.v;lab=b.dataset.l;ttl=b.dataset.t;upd();v.classList.remove('shine');void v.offsetWidth;v.classList.add('shine')});
+['rn','msg'].forEach(i=>$('#'+i).oninput=upd);upd();
+const st=document.querySelector('.stage');if(!matchMedia('(prefers-reduced-motion:reduce)').matches&&matchMedia('(hover:hover)').matches){st.addEventListener('mousemove',e=>{const r=v.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;v.style.transform=`rotateY(${x*7}deg) rotateX(${-y*7}deg)`});st.addEventListener('mouseleave',()=>v.style.transform='')}
+$('#buy').onclick=()=>{const e=$('#err');e.textContent='';if(!$('#yn').value.trim()||!/^\S+@\S+\.\S+$/.test($('#ye').value)){e.textContent='Please add your name and a valid email.';return}
+ const code='BAY-V-'+Math.random().toString(36).slice(2,6).toUpperCase()+Math.floor(1000+Math.random()*9000);
+ try{const l=JSON.parse(localStorage.getItem('bay.vouchers')||'[]');l.unshift({code,value:amt,label:lab,to:$('#rn').value.trim(),msg:$('#msg').value.trim(),buyer:$('#yn').value.trim(),email:$('#ye').value.trim().toLowerCase(),issued:new Date().toISOString()});localStorage.setItem('bay.vouchers',JSON.stringify(l))}catch(x){}
+ $('#vCode').textContent=code;const w=$('#vw');w.classList.remove('sending');void w.offsetWidth;w.classList.add('sending');
+ $('#form').hidden=true;$('#done').hidden=false;$('#dCode').textContent=code;$('#dTxt').textContent=money(amt)+' voucher'+($('#rn').value.trim()?' for '+$('#rn').value.trim():'')+' is ready.';$('#vNote').textContent='Your voucher is ready to give.'};
+$('#again').onclick=()=>{$('#form').hidden=false;$('#done').hidden=true;$('#vw').classList.remove('sending');$('#vCode').textContent='VALID FOR 1 YEAR';$('#vNote').textContent='Your voucher updates as you type.'};
+})();
+</script><script src="/bay-site.js" defer></script></body></html>

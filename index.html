@@ -85,6 +85,12 @@ footer{background:var(--deep);color:#bfd0db;padding:56px 0 40px;font-size:15px}
 footer .wrap{display:flex;justify-content:space-between;gap:40px;flex-wrap:wrap}footer a{color:#fff}footer .brand{margin-bottom:12px}
 
 .band{height:clamp(160px,22vw,300px);overflow:hidden}.band img{width:100%;height:100%;object-fit:cover}
+.life{padding:80px 0}.mas{columns:4 220px;column-gap:16px}.mas figure{margin:0 0 16px;break-inside:avoid}.mas button{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in;border-radius:22px;overflow:hidden}.mas img{width:100%;display:block;border-radius:22px;transition:transform .4s}.mas button:hover img{transform:scale(1.03)}.mas figcaption{padding:8px 4px 0;font-weight:600;font-size:14px;color:var(--navy)}.gnote{color:var(--muted);font-size:14px;margin:6px 0 0}
+.lb{position:fixed;inset:0;z-index:100;background:#0f1f33ee;display:flex;align-items:center;justify-content:center;padding:20px}.lb[hidden]{display:none}.lb img{max-width:min(92vw,1100px);max-height:86vh;border-radius:16px}.lb button{position:absolute;background:#ffffff22;color:#fff;border:0;border-radius:50%;width:48px;height:48px;font-size:28px;cursor:pointer}.lb .x{top:16px;right:16px}.lb .pv{left:16px}.lb .nx{right:16px}
+.day{background:#d8f0ff;border-top:5px solid #1679c4;padding:72px 0}.day .eyebrow{color:#1679c4}.dayh{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:34px}.day h2{color:#12324a}
+.btn.pv{background:linear-gradient(#e8f8ff,#bfe8f8);color:#12324a;box-shadow:0 6px 18px #1679c42e}
+.dgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}.dc{background:#f5fbff;border-radius:26px;padding:28px}.dc b{display:block;font:700 34px 'Fredoka';color:#1679c4;margin-bottom:14px}.dc h3{font-size:26px;color:#12324a;margin-bottom:8px}.dc p{margin:0;color:#526c7f}.findus{margin:26px 0 0;font-size:14px;color:#526c7f}
+@media(max-width:920px){.dgrid{grid-template-columns:1fr}.day{padding:52px 0}}
 /* hero v2 */
 .hero2{position:relative;min-height:clamp(560px,calc(100svh - 72px),820px);display:flex;align-items:center;color:#fff;background:#0f2a40 url(/assets/r-hero.webp) center/cover no-repeat;isolation:isolate}
 .hero2:before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(15,31,51,.94) 0%,rgba(15,31,51,.82) 36%,rgba(15,31,51,.25) 70%,rgba(15,31,51,.05) 100%)}
@@ -127,7 +133,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:40px;flex-wrap:wrap}
 </style></head><body>
 <header><div class="wrap"><a class="brand" href="/"><img src="/assets/d7cd503201.png" alt="" width="68" height="54"><span>THE BAY</span></a>
 <button class="burger" id="bg" aria-expanded="false">Menu</button>
-<nav id="nav"><a href="#play">Play</a><a href="#swim">Swimming</a><a href="#cafe">Café</a><a href="#visit">Visit</a><a class="btn" href="/book/">Book now</a></nav></div></header>
+<nav id="nav"><a href="#play">Play</a><a href="#swim">Swimming</a><a href="#cafe">Café</a><a href="#visit">Visit</a><a href="/vouchers/">Vouchers</a><a class="btn" href="/book/">Book now</a></nav></div></header>
 
 <main>
 <div class="hero2">
@@ -198,14 +204,27 @@ footer .wrap{display:flex;justify-content:space-between;gap:40px;flex-wrap:wrap}
  <div class="pic wide" style="border-radius:26px"><img src="/assets/cafe-art.svg" alt="" loading="lazy"></div>
 </div></section>
 
-<section><div class="wrap"><div class="gal" style="align-items:start">
- <figure><div class="pic"><img src="/assets/r-dress.webp" alt="Dressing-up corner" loading="lazy" width="600" height="751"></div><figcaption>Dressing-up corner<small>Role play that changes theme</small></figcaption></figure>
- <figure><div class="pic"><img src="/assets/r-books.webp" alt="Book and toy shelves" loading="lazy" width="600" height="751"></div><figcaption>Books and baby space<small>Soft mats for the smallest</small></figcaption></figure>
-  <figure><div class="pic"><img src="/assets/c-tables.webp" alt="Tables and chairs in the play room" loading="lazy"></div><figcaption>Tables and chairs<small>Room for snacks and crafts</small></figcaption></figure>
-</div></div></section>
+<section class="life" id="life"><div class="wrap"><span class="eyebrow">Life at THE BAY</span><h2 style="margin-bottom:34px">A look around.</h2>
+<div class="mas">
+ <figure class="m1"><button data-i="0"><img src="/assets/r-play.webp" alt="The play room with kitchen and woodland mural" loading="lazy"></button><figcaption>The play room</figcaption></figure>
+ <figure class="m2"><button data-i="1"><img src="/assets/r-hero.webp" alt="The swimming pool" loading="lazy"></button><figcaption>The pool</figcaption></figure>
+ <figure><button data-i="2"><img src="/assets/r-baby.webp" alt="Baby space with soft mat and toys" loading="lazy"></button><figcaption>Baby space</figcaption></figure>
+ <figure><button data-i="3"><img src="/assets/c-mural.webp" alt="Play kitchen and mural" loading="lazy"></button><figcaption>Play kitchen</figcaption></figure>
+ <figure><button data-i="4"><img src="/assets/r-dress.webp" alt="Dressing-up corner" loading="lazy"></button><figcaption>Dressing up</figcaption></figure>
+ <figure class="m2"><button data-i="5"><img src="/assets/c-ceiling.webp" alt="Coloured streamers on the play room ceiling" loading="lazy"></button><figcaption>Colour overhead</figcaption></figure>
+ <figure><button data-i="6"><img src="/assets/c-tables.webp" alt="Tables and chairs in the play room" loading="lazy"></button><figcaption>Snack tables</figcaption></figure>
+</div><p class="gnote">Tap a photo to see it bigger.</p></div></section>
+<div class="lb" id="lb" hidden><button class="x" id="lbx" aria-label="Close">×</button><button class="pv" id="lbp" aria-label="Previous">‹</button><img id="lbi" alt=""><button class="nx" id="lbn" aria-label="Next">›</button></div>
+
 
 <div class="band"><img src="/assets/c-ceiling.webp" alt="Coloured fabric streamers across the play room ceiling" loading="lazy"></div>
-<div class="vouch"><div class="wrap"><div><h2>Play-session vouchers</h2><p>£10 or £20 vouchers, valid for a year from purchase. Easy to give, hard to waste. Existing vouchers are still bought and redeemed through Bookwhen for now.</p></div><a class="btn dark" href="https://bookwhen.com/thebay" rel="noopener" target="_blank">Buy a voucher</a></div></div>
+<div class="vouch"><div class="wrap"><div><h2>Play-session vouchers</h2><p>£10 or £20 vouchers, valid for a year from purchase. Easy to give, hard to waste. Choose an amount, add a message and see it arrive.</p></div><a class="btn dark" href="/vouchers/">Buy a voucher</a></div></div>
+
+<section class="day"><div class="wrap"><div class="dayh"><div><span class="eyebrow">Plan your little adventure</span><h2>Your day at THE BAY.<br>Made a little easier.</h2></div><a class="btn pv" href="/book/">Plan a visit ↗</a></div>
+<div class="dgrid"><div class="dc"><b>01</b><h3>Pick your experience</h3><p>A swim, some playtime or a café stop? Explore the options and see what suits your family.</p></div>
+<div class="dc"><b>02</b><h3>Book your session</h3><p>Choose a day and time on the booking page. Your place is confirmed straight away and you pay at the venue.</p></div>
+<div class="dc"><b>03</b><h3>Get ready for your day</h3><p>Check what to bring, the play rules and travel details before you visit.</p></div></div>
+<p class="findus">Find us: Marden Road, Whitley Bay NE26 2JW</p></div></section>
 
 <section id="visit"><div class="wrap visit">
  <div><span class="eyebrow">Plan your visit</span><h2 style="margin-bottom:24px">Good to know.</h2>
@@ -233,6 +252,10 @@ const nx=s=>{const r=BAYSTORE.remaining(d,s),dt=new Date(s.starts_at),day=dt.toL
 const nu=document.getElementById('nextUp');if(nu)nu.innerHTML=up('play').slice(0,3).map(nx).join('')||'<p>New sessions are added regularly.</p>';
 document.getElementById('playSessions').innerHTML=up('play').slice(0,4).map(card).join('')||'<p>New sessions are added regularly.</p>';
 document.getElementById('swimSessions').innerHTML=up('swim').filter(s=>BAYSTORE.remaining(d,s)>0).slice(0,4).map(card).join('')}catch(e){}})();
+</script>
+<script>
+(()=>{const im=[...document.querySelectorAll('.mas img')],lb=document.getElementById('lb'),li=document.getElementById('lbi');let i=0;const show=n=>{i=(n+im.length)%im.length;li.src=im[i].src;li.alt=im[i].alt;lb.hidden=false};
+document.querySelectorAll('.mas button').forEach(b=>b.onclick=()=>show(+b.dataset.i));document.getElementById('lbx').onclick=()=>lb.hidden=true;document.getElementById('lbp').onclick=()=>show(i-1);document.getElementById('lbn').onclick=()=>show(i+1);lb.onclick=e=>{if(e.target===lb)lb.hidden=true};document.addEventListener('keydown',e=>{if(lb.hidden)return;if(e.key==='Escape')lb.hidden=true;if(e.key==='ArrowLeft')show(i-1);if(e.key==='ArrowRight')show(i+1)})})();
 </script>
 <script src="/bay-site.js" defer></script>
 </body></html>
