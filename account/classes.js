@@ -7,13 +7,13 @@ const STAGES=[['b1','Baby 0-9 months','#8FD0F0',6,'0 to 9 months','baby'],['b2',
  ['s1','Stage 1','#F7D26B',6,'5 years','s14'],['s2','Stage 2','#F6B45A',6,'6 years','s14'],['s3','Stage 3','#F39A6B',6,'6 years','s14'],['s4','Stage 4','#EC7F8E',6,'7 years','s14'],
  ['s5','Stage 5','#D880B8',8,'8 years','s57'],['s6','Stage 6','#B58AE0',8,'9 years','s57'],['s7','Stage 7','#8C93E8',8,'10 years','s57'],
  ['s8','Stage 8','#6C86C9',8,'11 years','s810'],['s9','Stage 9','#4F6BA8',8,'11 years','s810'],['s10','Stage 10','#3A4F86',8,'12 years','s810'],
- ['pc','Pre-Comp (Stages 9 and 10)','#2D3E6E',10,'12+ years','adv'],['sf','Junior SwimFit','#6B7F95',8,'11+ years','adv'],['pv','Private','#A7B3BF',1,'1 to 1','pv']];
-const FAM=[['baby','Baby'],['tod','Toddler'],['nemo','Pre-school'],['s14','Stages 1-4'],['s57','Stages 5-7'],['s810','Stages 8-10'],['adv','Pre-Comp & SwimFit'],['pv','Private']];
+ ['pc','Advanced squad (Stages 9 and 10)','#2D3E6E',10,'12+ years','adv'],['sf','Junior fitness','#6B7F95',8,'11+ years','adv'],['pv','Private','#A7B3BF',1,'1 to 1','pv']];
+const FAM=[['baby','Baby'],['tod','Toddler'],['nemo','Pre-school'],['s14','Stages 1-4'],['s57','Stages 5-7'],['s810','Stages 8-10'],['adv','Advanced squad & Fitness'],['pv','Private']];
 const ST=Object.fromEntries(STAGES.map(s=>[s[0],{k:s[0],name:s[1],c:s[2],cap:s[3],age:s[4],fam:s[5]}]));
 const POOLS=[{id:'wb1',v:'Whitley Bay',n:'Main pool'},{id:'wb2',v:'Whitley Bay',n:'Teaching pool'}];
-const TEACH=['Jake Robson','Hannah Reid','Owen Scott','Priya Nair','Ellie Marsh'];
+const TEACH=['Callum Nixon','Amy Dobson','Liam Charlton','Nisha Rana','Ellie Brannigan'];
 const FN='Olivia Alfie Mia Isla Ben Zara Leo Jack Ruby Freddie Harry Grace Oscar Lily Noah Ava Theo Ella Arthur Freya Ivy Max Poppy Finn Evie Sonny Maya Rory Willow Archie Daisy Elsie Jacob Millie Harvey Amelie Reggie Rosie Teddy Hallie Kai Nina Eli Ada Joel Cleo Sam Tilly'.split(' ');
-const LN='Thompson Price Bennett Walsh Khan Ellis Young Lowe Ford Hill Moore Shaw Cole Reed Scott Nair Marsh Grant Hall Patel Clarke Wood Bell Fox Gray Hunt Lane Page Ross West'.split(' ');
+const LN='Mitchell Price Bennett Walsh Khan Ellis Young Lowe Ford Hill Moore Shaw Cole Reed Scott Nair Marsh Grant Hall Patel Clarke Wood Bell Fox Gray Hunt Lane Page Ross West'.split(' ');
 const hs=s=>{let h=1779033703^s.length;for(let i=0;i<s.length;i++){h=Math.imul(h^s.charCodeAt(i),3432918353);h=h<<13|h>>>19}return h>>>0};
 const rngF=seed=>{let a=hs(seed);return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}};
 const hm=m=>String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
@@ -43,7 +43,7 @@ function classesFor(w){
       out.push({id,w,d,pool:p.id,v:p.v,pn:p.n,t:tm(t),dur:30,st:st.k,cap:st.cap,teacher,sw,wl,cover:false,cancelled:false,done:past});
     });
   });
-  if(w===0){out.forEach(c=>{if(c.d===3&&c.pool==='wb9'&&c.t<12*60){c.teacher='Hannah Reid';c.cover=true}});}
+  if(w===0){out.forEach(c=>{if(c.d===3&&c.pool==='wb9'&&c.t<12*60){c.teacher='Amy Dobson';c.cover=true}});}
   return CACHE[w]=out;
 }
 const all=()=>{const a=[];for(let w=-1;w<=3;w++)a.push(...classesFor(w));return a};
@@ -53,6 +53,6 @@ const RNG={b1:[0,9],b2:[9,18],t1:[18,30],t2:[30,36],nr:[36,60]};
 const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const on=(date,venue)=>{const d=new Date(date+'T12:00:00'),n=Math.round((d-new Date(MON0.getFullYear(),MON0.getMonth(),MON0.getDate(),12))/864e5),w=Math.floor(n/7),dd=((n%7)+7)%7;return classesFor(w).filter(c=>c.d===dd&&(!venue||c.v===venue)&&!c.cancelled)};
 const classAges=c=>{const r=RNG[c.st];if(!r)return c.sw.map(s=>({n:s.n,m:0}));const base=r[0]+Hh(c.id)%Math.max(1,(r[1]-r[0])-5);return c.sw.map((s,i)=>({n:s.n,m:Math.min(r[1]+1,base+Hh(c.id+s.n)%7+(i===0&&Hh(c.id)%4===0?4:0))}))};
-const KEYS={b1:'B&T - 0-9',b2:'B&T - 9-18',t1:'B&T - 18-30',t2:'B&T - 30-36',nr:'PS - Red',no:'PS - Orange',ny:'PS - Yellow',ng:'PS - Green',nb:'PS - Blue',s1:'J - Stage 1',s2:'J - Stage 2',s3:'J - Stage 3',s4:'J - Stage 4',s5:'J - Stage 5',s6:'J - Stage 6',s7:'J+ - Stage 7',s8:'J+ - Stage 8',s9:'J+ - Pre-Comp 9',s10:'J+ - Pre-Comp 10',pc:'J+ - Pre-Comp 9',sf:'J+ - SwimFit',pv:'J - Stage 1'};
+const KEYS={b1:'B&T - 0-9',b2:'B&T - 9-18',t1:'B&T - 18-30',t2:'B&T - 30-36',nr:'PS - Red',no:'PS - Orange',ny:'PS - Yellow',ng:'PS - Green',nb:'PS - Blue',s1:'J - Stage 1',s2:'J - Stage 2',s3:'J - Stage 3',s4:'J - Stage 4',s5:'J - Stage 5',s6:'J - Stage 6',s7:'J+ - Stage 7',s8:'J+ - Stage 8',s9:'J+ - Advanced squad 9',s10:'J+ - Advanced squad 10',pc:'J+ - Advanced squad 9',sf:'J+ - Fitness',pv:'J - Stage 1'};
 window.PPCLS={classesFor,all,findC,on,classAges,ST,STAGES,POOLS,hm,dateOf,iso,MON0,TODAY,KEYS,RNG};
 })();

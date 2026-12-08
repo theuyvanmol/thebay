@@ -15,14 +15,14 @@ S.cafe={orders:[
  {id:1042,src:'App',who:'Laura B',v:'Whitley Bay',items:['Latte ×2'],total:6.80,st:'done',t:'16:05'}],
  menu:[['Latte',3.40,1],['Cappuccino',3.40,1],['Americano',2.80,1],['Hot chocolate',3.00,1],['Cheese toastie',4.50,1],['Bacon roll',4.20,0],['Kids juice',1.50,1],['Cookie',1.80,1],['Fruit pot',2.20,1]]};
 S.sms={t:[
- {id:'t1',who:'Sarah Thompson',sw:'Olivia · Stage 4',unread:1,m:[['in','Hi, Olivia is poorly so will miss tonight. Can she make it up?','16:05']]},
+ {id:'t1',who:'Claire Mitchell',sw:'Olivia · Stage 4',unread:1,m:[['in','Hi, Olivia is poorly so will miss tonight. Can she make it up?','16:05']]},
  {id:'t2',who:'Daniel Price',sw:'Mia · Stage 5',unread:1,m:[['out','Hi Daniel, your payment of £68 did not go through. You can update it in your account.','Mon 09:10'],['in','Thanks, I will sort it tonight','15:48']]},
  {id:'t3',who:'Tom Walsh',sw:'Freddie and Ruby',unread:0,m:[['in','Running 10 mins late for the 17:15','Yesterday'],['out','No problem Tom, see you soon.','Yesterday']]},
  {id:'t4',who:'Aisha Khan',sw:'Zara · Pre-school Toddlers',unread:0,m:[['out','Reminder: Zara swims tomorrow at 09:15, Whitley Bay. Bring a swim nappy.','Tue 18:00']]},
  {id:'t5',who:'Laura Bennett',sw:'Isla · Stage 3',unread:0,m:[['in','Can we move Isla to Saturdays from January?','Mon 12:30'],['out','Of course. I will add it to the spring timetable for you.','Mon 12:41']]}],
  sent:[['Stage 4 · Sat 09:30','Class moved to 10:00 this week. See you then!','6 parents','Mon 15:02'],['Parents with failed payments','A quick reminder that your payment did not go through…','6 parents','Mon 09:10'],['Whitley Bay','The pool is closed on 18 Nov. We will rebook every lesson.','342 parents','Fri 14:30']]};
 const mk=(k,l,c,n,rep,note)=>({k,l,c,n:n||'',rep,note:note||''});
-S.cost=[mk('do','DoDays booking system',0,'',true,'35p for each active booking'),mk('dp','Deputy (rotas, timesheets, payroll)',280,'',true),mk('ol','Outlook hosted email',100,'',true),mk('ac','ActiveCampaign (marketing)',50,'',true),mk('dj','Dojo POS and cafe app (per venue, about £50)',100,'',false,'Commission based, so the saving is optional'),mk('mb','MessageBird (texts)',0,'',true,'Enter your monthly cost'),mk('xr','Xero accounting',0,'',false,'Stays. We export to it.'),mk('ex','Excel and Trello',0,'',true,'Free today, but time spent')];
+S.cost=[mk('do','the tills provider booking system',0,'',true,'35p for each active booking'),mk('dp','Deputy (rotas, timesheets, payroll)',280,'',true),mk('ol','Outlook hosted email',100,'',true),mk('ac','ActiveCampaign (marketing)',50,'',true),mk('dj','Dojo POS and cafe app (per venue, about £50)',100,'',false,'Commission based, so the saving is optional'),mk('mb','MessageBird (texts)',0,'',true,'Enter your monthly cost'),mk('xr','Xero accounting',0,'',false,'Stays. We export to it.'),mk('ex','Excel and Trello',0,'',true,'Free today, but time spent')];
 O.bookings=1214;
 /* ---------- cafe ---------- */
 const CST=[['new','New'],['prep','Preparing'],['ready','Ready'],['done','Collected']];
@@ -45,7 +45,7 @@ Object.assign(ACT,{
  cafeMenu(d,el){S.cafe.menu[+d.i][2]=el.checked?1:0;toast(`${S.cafe.menu[+d.i][0]} ${el.checked?'back on the menu':'switched off in the app and on the till'}.`)}
 });
 /* ---------- accounts / xero ---------- */
-const INV=()=>{const rows=[['Sarah Thompson','sarah@example.com','Pre-school Juniors Stage 4, monthly',51.5],['Sarah Thompson','sarah@example.com','Pre-school Toddlers, monthly',49],['Daniel Price','daniel@example.com','Juniors Stage 5, monthly',68],['Laura Bennett','laura@example.com','Juniors Stage 3, monthly',51.5],['Tom Walsh','tom@example.com','Juniors Stage 2 (2 swimmers), monthly',103],['Aisha Khan','aisha@example.com','Pre-school Pre-school, monthly',54],['Mark Ellis','mark@example.com','Juniors Stage 6, monthly',51.5],['Chris Young','chris@example.com','Juniors Stage 1, monthly',51.5],['Gemma Lowe','gemma@example.com','Christmas crash course',45]];return rows.map((r,i)=>({no:'INV-'+(1200+i),c:r[0],e:r[1],d:r[2],a:r[3],code:/course/.test(r[2])?'201':'200',date:'01/11/2026',due:'08/11/2026'}))};
+const INV=()=>{const rows=[['Claire Mitchell','sarah@example.com','Pre-school Juniors Stage 4, monthly',51.5],['Claire Mitchell','sarah@example.com','Pre-school Toddlers, monthly',49],['Daniel Price','daniel@example.com','Juniors Stage 5, monthly',68],['Laura Bennett','laura@example.com','Juniors Stage 3, monthly',51.5],['Tom Walsh','tom@example.com','Juniors Stage 2 (2 swimmers), monthly',103],['Aisha Khan','aisha@example.com','Pre-school Pre-school, monthly',54],['Mark Ellis','mark@example.com','Juniors Stage 6, monthly',51.5],['Chris Young','chris@example.com','Juniors Stage 1, monthly',51.5],['Gemma Lowe','gemma@example.com','Christmas crash course',45]];return rows.map((r,i)=>({no:'INV-'+(1200+i),c:r[0],e:r[1],d:r[2],a:r[3],code:/course/.test(r[2])?'201':'200',date:'01/11/2026',due:'08/11/2026'}))};
 A.books=function(){
   const inv=INV(),tot=inv.reduce((a,i)=>a+i.a,0),T=O.bkTab;
   const tabs=[['xero','Xero'],['stripe','Stripe payouts']];
@@ -100,7 +100,7 @@ A.costs=function(){
   <div class="card"><div class="ch"><h3>Monthly costs</h3><span class="sub">Tick what THE BAY would replace</span></div>
   ${S.cost.map((r,i)=>`<div class="cr"><label class="tgl"><input type="checkbox" data-a="costRep" data-i="${i}" ${r.rep?'checked':''} aria-label="Replace ${E(r.l)}"><span></span></label><div class="grow"><b>${E(r.l)}</b><div class="sub">${E(r.note)}</div></div>
    ${r.k==='do'?`<label class="cin"><span>Active bookings</span><input type="number" min="0" value="${O.bookings}" data-a="costB" aria-label="Active bookings"></label><b class="num" id="cb${i}"></b>`:`<label class="cin"><span>£ a month</span><input type="number" min="0" step="1" value="${r.c}" data-cost="${i}" aria-label="Monthly cost of ${E(r.l)}"></label><b class="num" id="cb${i}"></b>`}</div>`).join('')}
-  <p class="note" style="margin-top:12px">${ico('info',16)} Figures come from the brief. DoDays is 35p per active booking each month, so the booking count is editable (1,214 is sample data). Dojo is left unticked because it is commission based. Xero stays.</p></div>`};
+  <p class="note" style="margin-top:12px">${ico('info',16)} Figures come from the brief. the tills provider is 35p per active booking each month, so the booking count is editable (1,214 is sample data). Dojo is left unticked because it is commission based. Xero stays.</p></div>`};
 };
 Object.assign(ACT,{costRep(d,el){S.cost[+d.i].rep=el.checked;costTot()}});
 document.addEventListener('input',e=>{if(e.target.dataset&&e.target.dataset.a==='costB'){O.bookings=Math.max(0,parseInt(e.target.value)||0);costTot()}});

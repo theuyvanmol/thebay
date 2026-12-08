@@ -3,9 +3,9 @@
 const E=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const H=s=>{let h=2166136261;for(const c of String(s))h=Math.imul(h^c.charCodeAt(0),16777619);return h>>>0};
 const FN=['Olivia','Alfie','Mia','Noah','Isla','Leo','Ruby','Harry','Evie','Jack','Zara','Ben','Amelia','Oscar','Freya','Arlo','Maya','Theo','Ella','Finn','Lily','Max','Ivy','Sonny','Poppy','Rory','Daisy','Jude'];
-const LN=['Thompson','Price','Walsh','Khan','Bennett','Young','Ford','Hart','Reed','Ellis','Cole','Grant','Hughes','Morgan','Shaw','Wood'];
+const LN=['Mitchell','Price','Walsh','Khan','Bennett','Young','Ford','Hart','Reed','Ellis','Cole','Grant','Hughes','Morgan','Shaw','Wood'];
 const PF=['Sarah','Daniel','Tom','Aisha','Laura','Kim','Dan','Becca','Priya','Mark'];
-const TEACH=['Jake Robson','Hannah Reid','Owen Scott','Priya Nair','Ellie Marsh'];
+const TEACH=['Callum Nixon','Amy Dobson','Liam Charlton','Nisha Rana','Ellie Brannigan'];
 const F=S.fb={tab:{mv:'toddlers',wl:'lists',pp:'det'},pp:null,cert:{},sel:{}};
 const csv=(name,rows)=>{const b=new Blob([rows.map(r=>r.map(c=>'"'+String(c).replace(/"/g,'""')+'"').join(',')).join('\n')],{type:'text/csv'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),500)};
 const bar=(v,t,tone)=>`<span class="fbar ${tone||''}"><i style="width:${Math.max(0,Math.min(100,v/t*100))}%"></i></span>`;
@@ -56,13 +56,13 @@ Object.assign(ACT,{
 
 /* ================= WAITING LISTS, CHANGE REQUESTS, CATCH-UPS ================= */
 F.wl=[
- {cls:'Pre-school Toddlers',slot:'Sat 09:00',v:'Whitley Bay',sp:0,hide:false,q:[['Alfie Thompson','Sarah Thompson','2 Nov'],['Freya Hughes','Dan Hughes','30 Oct'],['Arlo Shaw','Kim Shaw','28 Oct']]},
+ {cls:'Pre-school Toddlers',slot:'Sat 09:00',v:'Whitley Bay',sp:0,hide:false,q:[['Alfie Mitchell','Claire Mitchell','2 Nov'],['Freya Hughes','Dan Hughes','30 Oct'],['Arlo Shaw','Kim Shaw','28 Oct']]},
  {cls:'Pre-school Babies',slot:'Thu 11:00',v:'Whitley Bay',sp:1,hide:false,q:[['Maya Reed','Laura Reed','1 Nov'],['Theo Cole','Tom Cole','29 Oct']]},
  {cls:'Pre-school Juniors Stage 3',slot:'Tue 17:00',v:'Whitley Bay',sp:0,hide:false,q:[['Ella Grant','Becca Grant','3 Nov']]},
  {cls:'Pre-school Pre-school',slot:'Sat 11:00',v:'Whitley Bay',sp:0,hide:true,q:[]},
  {cls:'Pre-school Juniors Stage 5',slot:'Wed 17:15',v:'Whitley Bay',sp:0,hide:false,q:[['Finn Morgan','Mark Morgan','27 Oct'],['Lily Wood','Aisha Wood','26 Oct']]}];
 F.catch=[{sw:'Mia Price',missed:'Mon 2 Nov',slot:'Thu 5 Nov, 11:00 · Whitley Bay',st:'Booked'}];
-const wlSync=()=>S.waits.forEach(w=>{const f=F.wl.find(c=>`${c.cls} · ${c.slot} · ${c.v}`===w.cls);if(f){if(!f.q.some(q=>q[0].split(' ')[0]===w.kid||q[0]===w.kid))f.q.push([w.kid,'Sarah Thompson','Today'])}else if(!F.wl.some(c=>c.extra===w.cls)){const p=w.cls.split(' · ');F.wl.push({cls:p[0],slot:p[1]||'',v:p[2]||'',sp:0,hide:false,extra:w.cls,q:[[w.kid,'Sarah Thompson','Today']]})}});
+const wlSync=()=>S.waits.forEach(w=>{const f=F.wl.find(c=>`${c.cls} · ${c.slot} · ${c.v}`===w.cls);if(f){if(!f.q.some(q=>q[0].split(' ')[0]===w.kid||q[0]===w.kid))f.q.push([w.kid,'Claire Mitchell','Today'])}else if(!F.wl.some(c=>c.extra===w.cls)){const p=w.cls.split(' · ');F.wl.push({cls:p[0],slot:p[1]||'',v:p[2]||'',sp:0,hide:false,extra:w.cls,q:[[w.kid,'Claire Mitchell','Today']]})}});
 const wlCount=()=>{wlSync();return F.wl.reduce((a,c)=>a+c.q.length,0)};
 A.waitlist=function(){
   wlSync();const t=F.tab.wl,pend=S.changeReqs.filter(r=>r.status==='Pending').length;let body='';
@@ -93,13 +93,13 @@ Object.assign(ACT,{
 F.cats=['Sickness','Course / Training','Childcare','Other'];
 const ST=n=>S.staff.filter(s=>s.n===n).map(s=>({n:s.q,exp:s.exp,st:s.st}));
 F.ppl=[
- {n:'Jake Robson',role:'Swim teacher',v:'Whitley Bay',email:'jake@thebay.example',ph:'07700 900456',since:'March 2024',ent:20,taken:8,booked:3,em:{n:'Lucy Robson',rel:'Partner',ph:'07700 900457'},med:'No known conditions.',obs:[{d:'12 Oct 2026',by:'Sam Patel',type:'Lesson observation',note:'Calm, clear instructions. Parents like him. Could use more water time with the shy swimmers.',fu:'Review in January'}],abs:[{d:'14 Sep',cat:'Course / Training',days:1,note:'Swim England update day',by:'Becky Hall'}]},
- {n:'Hannah Reid',role:'Swim teacher and lifeguard',v:'Whitley Bay',email:'hannah@thebay.example',ph:'07700 900311',since:'January 2025',ent:20,taken:12,booked:0,em:{n:'Mark Reid',rel:'Husband',ph:'07700 900312'},med:'Asthma. Inhaler kept in her bag.',obs:[],abs:[{d:'5 to 6 Nov',cat:'Sickness',days:2,note:'',by:'Emma Clarke'},{d:'20 Oct',cat:'Childcare',days:1,note:'Nursery closed',by:'Becky Hall'}]},
- {n:'Owen Scott',role:'Swim teacher',v:'Whitley Bay',email:'owen@thebay.example',ph:'07700 900548',since:'August 2023',ent:20,taken:15,booked:2,em:{n:'Jean Scott',rel:'Mother',ph:'07700 900549'},med:'None recorded.',obs:[{d:'3 Sep 2026',by:'Sam Patel',type:'Praise',note:'Great with the Juniors Stage 5 group. Parents emailed to say thank you.',fu:''}],abs:[]},
- {n:'Priya Nair',role:'Swim teacher',v:'Both venues',email:'priya@thebay.example',ph:'07700 900622',since:'May 2025',ent:20,taken:5,booked:3,em:{n:'Anil Nair',rel:'Brother',ph:'07700 900623'},med:'None recorded.',obs:[],abs:[]},
- {n:'Ellie Marsh',role:'Assistant teacher',v:'Whitley Bay',email:'ellie@thebay.example',ph:'07700 900734',since:'September 2025',ent:20,taken:9,booked:0,em:{n:'Paul Marsh',rel:'Father',ph:'07700 900735'},med:'None recorded.',obs:[{d:'20 Oct 2026',by:'Sam Patel',type:'Conversation',note:'Safeguarding certificate runs out on 12 Nov. Agreed she books the course this week.',fu:'Check on 9 Nov'}],abs:[]}];
+ {n:'Callum Nixon',role:'Swim teacher',v:'Whitley Bay',email:'jake@thebay.example',ph:'07700 900456',since:'March 2024',ent:20,taken:8,booked:3,em:{n:'Lucy Robson',rel:'Partner',ph:'07700 900457'},med:'No known conditions.',obs:[{d:'12 Oct 2026',by:'Sam Hodgson',type:'Lesson observation',note:'Calm, clear instructions. Parents like him. Could use more water time with the shy swimmers.',fu:'Review in January'}],abs:[{d:'14 Sep',cat:'Course / Training',days:1,note:'Swim England update day',by:'Kerry Doyle'}]},
+ {n:'Amy Dobson',role:'Swim teacher and lifeguard',v:'Whitley Bay',email:'hannah@thebay.example',ph:'07700 900311',since:'January 2025',ent:20,taken:12,booked:0,em:{n:'Mark Reid',rel:'Husband',ph:'07700 900312'},med:'Asthma. Inhaler kept in her bag.',obs:[],abs:[{d:'5 to 6 Nov',cat:'Sickness',days:2,note:'',by:'Jo Bennett'},{d:'20 Oct',cat:'Childcare',days:1,note:'Nursery closed',by:'Kerry Doyle'}]},
+ {n:'Liam Charlton',role:'Swim teacher',v:'Whitley Bay',email:'owen@thebay.example',ph:'07700 900548',since:'August 2023',ent:20,taken:15,booked:2,em:{n:'Jean Scott',rel:'Mother',ph:'07700 900549'},med:'None recorded.',obs:[{d:'3 Sep 2026',by:'Sam Hodgson',type:'Praise',note:'Great with the Juniors Stage 5 group. Parents emailed to say thank you.',fu:''}],abs:[]},
+ {n:'Nisha Rana',role:'Swim teacher',v:'Both venues',email:'priya@thebay.example',ph:'07700 900622',since:'May 2025',ent:20,taken:5,booked:3,em:{n:'Anil Nair',rel:'Brother',ph:'07700 900623'},med:'None recorded.',obs:[],abs:[]},
+ {n:'Ellie Brannigan',role:'Assistant teacher',v:'Whitley Bay',email:'ellie@thebay.example',ph:'07700 900734',since:'September 2025',ent:20,taken:9,booked:0,em:{n:'Paul Marsh',rel:'Father',ph:'07700 900735'},med:'None recorded.',obs:[{d:'20 Oct 2026',by:'Sam Hodgson',type:'Conversation',note:'Safeguarding certificate runs out on 12 Nov. Agreed she books the course this week.',fu:'Check on 9 Nov'}],abs:[]}];
 F.ppl.forEach(p=>{p.docs=ST(p.n)});
-F.off=[['Hannah Reid','5 to 6 Nov','Sickness'],['Jake Robson','12 Dec','Course / Training']];
+F.off=[['Amy Dobson','5 to 6 Nov','Sickness'],['Callum Nixon','12 Dec','Course / Training']];
 const left=p=>p.ent-p.taken-p.booked;
 const person=n=>F.ppl.find(p=>p.n===n);
 const daysText=n=>n+' day'+(n===1?'':'s');
@@ -155,7 +155,7 @@ Object.assign(ACT,{
 document.addEventListener('change',e=>{if(e.target.id==='fbUp'&&e.target.files&&e.target.files[0]){const p=person(F.pp);p.docs.unshift({n:e.target.files[0].name.replace(/\.[^.]+$/,''),exp:'No expiry',st:'new',file:e.target.files[0].name});logIt(ME(),'Staff',`Uploaded a certificate for ${p.n}`);render();toast('Uploaded for '+p.n.split(' ')[0]+'. Add the expiry date when you have checked it.')}});
 
 /* ================= COVER ================= */
-F.creq=[{id:1,from:'Jake Robson',to:'Owen Scott',cls:'Juniors Stage 1',when:'Tue 10 Nov, 17:00',venue:'Whitley Bay',reason:'Course / Training',st:'Waiting'}];
+F.creq=[{id:1,from:'Callum Nixon',to:'Liam Charlton',cls:'Juniors Stage 1',when:'Tue 10 Nov, 17:00',venue:'Whitley Bay',reason:'Course / Training',st:'Waiting'}];
 const dIdx={Mon:0,Tue:1,Wed:2,Thu:3,Fri:4,Sat:5,Sun:6};
 const parseWhen=s=>{const m=String(s).match(/(Mon|Tue|Wed|Thu|Fri|Sat|Sun)[^,]*,\s*(\d\d):(\d\d)/);return m?{d:dIdx[m[1]],t:+m[2]*60+ +m[3]}:null};
 const busy=(name,w)=>{if(!w||!window.PPT)return false;return PPT.classesFor(0).some(c=>c.teacher===name&&c.d===w.d&&c.t<w.t+30&&c.t+c.dur>w.t)};

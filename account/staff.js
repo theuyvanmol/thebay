@@ -7,13 +7,13 @@ const STAGES=[['b1','Baby 0-9 months','#8FD0F0',6,'0 to 9 months','baby'],['b2',
  ['s1','Stage 1','#F7D26B',6,'5 years','s14'],['s2','Stage 2','#F6B45A',6,'6 years','s14'],['s3','Stage 3','#F39A6B',6,'6 years','s14'],['s4','Stage 4','#EC7F8E',6,'7 years','s14'],
  ['s5','Stage 5','#D880B8',8,'8 years','s57'],['s6','Stage 6','#B58AE0',8,'9 years','s57'],['s7','Stage 7','#8C93E8',8,'10 years','s57'],
  ['s8','Stage 8','#6C86C9',8,'11 years','s810'],['s9','Stage 9','#4F6BA8',8,'11 years','s810'],['s10','Stage 10','#3A4F86',8,'12 years','s810'],
- ['pc','Pre-Comp (Stages 9 and 10)','#2D3E6E',10,'12+ years','adv'],['sf','Junior SwimFit','#6B7F95',8,'11+ years','adv'],['pv','Private','#A7B3BF',1,'1 to 1','pv']];
-const FAM=[['baby','Baby'],['tod','Toddler'],['nemo','Pre-school'],['s14','Stages 1-4'],['s57','Stages 5-7'],['s810','Stages 8-10'],['adv','Pre-Comp & SwimFit'],['pv','Private']];
+ ['pc','Advanced squad (Stages 9 and 10)','#2D3E6E',10,'12+ years','adv'],['sf','Junior fitness','#6B7F95',8,'11+ years','adv'],['pv','Private','#A7B3BF',1,'1 to 1','pv']];
+const FAM=[['baby','Baby'],['tod','Toddler'],['nemo','Pre-school'],['s14','Stages 1-4'],['s57','Stages 5-7'],['s810','Stages 8-10'],['adv','Advanced squad & Fitness'],['pv','Private']];
 const ST=Object.fromEntries(STAGES.map(s=>[s[0],{k:s[0],name:s[1],c:s[2],cap:s[3],age:s[4],fam:s[5]}]));
 const POOLS=[{id:'wb1',v:'Whitley Bay',n:'Main pool'},{id:'wb2',v:'Whitley Bay',n:'Teaching pool'}];
-const TEACH=['Jake Robson','Hannah Reid','Owen Scott','Priya Nair','Ellie Marsh'];
+const TEACH=['Callum Nixon','Amy Dobson','Liam Charlton','Nisha Rana','Ellie Brannigan'];
 const FN='Olivia Alfie Mia Isla Ben Zara Leo Jack Ruby Freddie Harry Grace Oscar Lily Noah Ava Theo Ella Arthur Freya Ivy Max Poppy Finn Evie Sonny Maya Rory Willow Archie Daisy Elsie Jacob Millie Harvey Amelie Reggie Rosie Teddy Hallie Kai Nina Eli Ada Joel Cleo Sam Tilly'.split(' ');
-const LN='Thompson Price Bennett Walsh Khan Ellis Young Lowe Ford Hill Moore Shaw Cole Reed Scott Nair Marsh Grant Hall Patel Clarke Wood Bell Fox Gray Hunt Lane Page Ross West'.split(' ');
+const LN='Mitchell Price Bennett Walsh Khan Ellis Young Lowe Ford Hill Moore Shaw Cole Reed Scott Nair Marsh Grant Hall Patel Clarke Wood Bell Fox Gray Hunt Lane Page Ross West'.split(' ');
 const hs=s=>{let h=1779033703^s.length;for(let i=0;i<s.length;i++){h=Math.imul(h^s.charCodeAt(i),3432918353);h=h<<13|h>>>19}return h>>>0};
 const rngF=seed=>{let a=hs(seed);return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}};
 const hm=m=>String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
@@ -43,7 +43,7 @@ function classesFor(w){
       out.push({id,w,d,pool:p.id,v:p.v,pn:p.n,t:tm(t),dur:30,st:st.k,cap:st.cap,teacher,sw,wl,cover:false,cancelled:false,done:past});
     });
   });
-  if(w===0){out.forEach(c=>{if(c.d===3&&c.pool==='wb9'&&c.t<12*60){c.teacher='Hannah Reid';c.cover=true}});}
+  if(w===0){out.forEach(c=>{if(c.d===3&&c.pool==='wb9'&&c.t<12*60){c.teacher='Amy Dobson';c.cover=true}});}
   return CACHE[w]=out;
 }
 const all=()=>{const a=[];for(let w=-1;w<=3;w++)a.push(...classesFor(w));return a};
@@ -98,7 +98,7 @@ function agenda(){
       ${open?`<div class="ag-x">${c.sw.map(w=>`<span class="sc"><i>${ini(w.n)}</i>${esc2(w.n.split(' ')[0])}${w.att==='absent'?' <u>absent</u>':''}</span>`).join('')||'<span class="sub">No swimmers yet</span>'}${c.wl.length?`<span class="sc wl">+${c.wl.length} waiting</span>`:''}<button class="btn navy sm" data-a="ttOpen" data-id="${c.id}">Manage class</button></div>`:''}</article>`});
   return h;
 }
-const SHORT_ST={b1:'Baby',b2:'Baby',t1:'Tod',t2:'Tod',nr:'Red',no:'Orange',ny:'Yellow',ng:'Green',nb:'Blue',pc:'Pre-Comp',sf:'SwimFit',pv:'Private'};
+const SHORT_ST={b1:'Baby',b2:'Baby',t1:'Tod',t2:'Tod',nr:'Red',no:'Orange',ny:'Yellow',ng:'Green',nb:'Blue',pc:'Advanced squad',sf:'Fitness',pv:'Private'};
 const shortSt=k=>SHORT_ST[k]||k.toUpperCase();
 function mc(c){const s=ST[c.st],n=c.sw.length,cls=['mc',n>=c.cap?'full':'',c.cancelled?'cancelled':'',c.cover?'cov':'',TT.sel===c.id?'sel':'',TT.q.trim()?(hit(c)?'hit':'dim'):''].join(' ');
   return `<button class="${cls}" style="--c:${s.c}" data-a="ttOpen" data-id="${c.id}" aria-label="${s.name}, ${hm(c.t)}, ${c.v}, ${n} of ${c.cap} booked"><i>${c.v[0]}</i><span>${hm(c.t)}</span><em>${shortSt(c.st)}</em><b>${n}/${c.cap}</b></button>`}
@@ -201,7 +201,7 @@ function drawer(){
       ${c.sw.map((x,i)=>`<div class="sw-r"><span class="a">${ini(x.n)}</span><span class="nm">${esc2(x.n)} ${x.tag?pill(x.tag,'blue'):''}<small>${x.age}</small></span>
         <span class="att"><button class="mini ${x.att==='present'?'on-p':''}" data-a="ttAtt" data-i="${i}" data-s="present" aria-pressed="${x.att==='present'}">Present</button><button class="mini ${x.att==='absent'?'on-a':''}" data-a="ttAtt" data-i="${i}" data-s="absent" aria-pressed="${x.att==='absent'}">Absent</button></span><span class="acts">
         <button class="mini ic" data-a="ttMove" data-i="${i}" aria-label="Move ${esc2(x.n)} to another class" title="Move">${ico('arrow',14)}</button><button class="mini ic" data-a="ttRemove" data-i="${i}" aria-label="Remove ${esc2(x.n)}" title="Remove">${ico('x',14)}</button></span></div>`).join('')||'<div class="empty2">No swimmers booked yet.</div>'}
-      <div class="hrow" style="margin-top:12px;flex-wrap:nowrap"><input type="text" id="ttAddN" list="ttNames" placeholder="${sp>0?'Add a swimmer by name':'Add to the waiting list'}" style="flex:1;min-width:0" aria-label="Swimmer name"><datalist id="ttNames">${['Mia Price','Ruby Walsh','Isla Bennett','Zara Khan','Freddie Walsh','Alfie Thompson','Olivia Thompson','Jack Ellis'].map(x=>`<option value="${x}">`).join('')}</datalist><button class="btn sm navy" data-a="ttAdd">${sp>0?'Add':'Join list'}</button></div></div>
+      <div class="hrow" style="margin-top:12px;flex-wrap:nowrap"><input type="text" id="ttAddN" list="ttNames" placeholder="${sp>0?'Add a swimmer by name':'Add to the waiting list'}" style="flex:1;min-width:0" aria-label="Swimmer name"><datalist id="ttNames">${['Mia Price','Ruby Walsh','Isla Bennett','Zara Khan','Freddie Walsh','Alfie Mitchell','Olivia Mitchell','Jack Ellis'].map(x=>`<option value="${x}">`).join('')}</datalist><button class="btn sm navy" data-a="ttAdd">${sp>0?'Add':'Join list'}</button></div></div>
     ${c.wl.length?`<div><h4>Waiting list ${pill(c.wl.length,'amber')}</h4>${c.wl.map((x,i)=>`<div class="sw-r"><span class="a">${ini(x)}</span><span class="nm">${esc2(x)}<small>Position ${i+1}</small></span>${sp>0&&i===0?`<button class="btn sm" data-a="ttOffer">Offer space</button>`:''}</div>`).join('')}</div>`:''}
     <div class="dact"><button class="btn ghost sm" data-a="ttMsg">${ico('mail',16)} Message parents</button><button class="btn ghost sm" data-a="ttReg">${ico('check',16)} ${c.done?'Register done':'Complete register'}</button></div>
   </div>
@@ -338,7 +338,7 @@ TABS.admin=['dash','timetable','inbox','cust'];SHORT.timetable='Timetable';
 
 /* ---- team board (Trello-style) ---- */
 S.taskV=S.taskV||'board';
-const COLS=['To do','In progress','Done'],PEOPLE=['Phil','Emma Clarke','Becky Hall','Sam Patel'];
+const COLS=['To do','In progress','Done'],PEOPLE=['Matt','Jo Bennett','Kerry Doyle','Sam Hodgson'];
 const tTog=()=>`<div class="tv"><div class="seg"><button class="${S.taskV==='board'?'on':''}" data-a="taskV" data-v="board">Board</button><button class="${S.taskV==='list'?'on':''}" data-a="taskV" data-v="list">List</button></div></div>`;
 const _tasks=A.tasks;
 A.tasks=function(){

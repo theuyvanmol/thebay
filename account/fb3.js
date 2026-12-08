@@ -4,18 +4,18 @@
 (function(){
 const E=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const H=s=>{let h=2166136261;for(const c of String(s))h=Math.imul(h^c.charCodeAt(0),16777619);return h>>>0};
-const F=S.fb;
+const F=S.fb;window.__F=F;
 const TODAY='2026-11-04',TERM='2027-01-05';
 const fd=d=>d?new Date(d+'T12:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}):'';
 const VEN=['Whitley Bay'];
 const STG=[['B&T - 0-9','Babies 0 to 9 months','B&T',0,9],['B&T - 9-18','Babies 9 to 18 months','B&T',9,18],['B&T - 18-30','Toddlers 18 to 30 months','B&T',18,30],['B&T - 30-36','Toddlers 30 to 36 months','B&T',30,36],
  ['PS - Red','Pre-school Red','PS',36,60],['PS - Orange','Pre-school Orange','PS',36,60],['PS - Yellow','Pre-school Yellow','PS',36,60],['PS - Green','Pre-school Green','PS',36,60],['PS - Blue','Pre-school Blue','PS',36,60],
  ['J - Stage 1','Junior Stage 1','J',48,200],['J - Stage 2','Junior Stage 2','J',48,200],['J - Stage 3','Junior Stage 3','J',48,200],['J - Stage 4','Junior Stage 4','J',48,200],['J - Stage 5','Junior Stage 5','J',48,200],['J - Stage 6','Junior Stage 6','J',48,200],
- ['J+ - Stage 7','Junior Stage 7','J+',60,200],['J+ - Stage 8','Junior Stage 8','J+',60,200],['J+ - Pre-Comp 9','Pre-Comp Stage 9','J+',60,200],['J+ - Pre-Comp 10','Pre-Comp Stage 10','J+',60,200],['J+ - SwimFit','Junior SwimFit','J+',60,200],['SEND','SEND sessions','SEND',0,200]];
+ ['J+ - Stage 7','Junior Stage 7','J+',60,200],['J+ - Stage 8','Junior Stage 8','J+',60,200],['J+ - Advanced squad 9','Advanced squad Stage 9','J+',60,200],['J+ - Advanced squad 10','Advanced squad Stage 10','J+',60,200],['J+ - Fitness','Junior fitness','J+',60,200],['SEND','SEND sessions','SEND',0,200]];
 const GRP={'B&T':'Baby and Toddler','PS':'Pre-school','J':'Juniors','J+':'Juniors plus','SEND':'SEND'};
 const FOCUS=[['safety','Safety and teacher position'],['plan','Planning and preparation'],['comms','Communication'],['prof','Professionalism'],['eng','Engagement and behaviour management'],['enth','Enthusiasm and tempo'],['inc','Progressive, inclusive and adapted'],['blabt','BLABT and knowledge delivery'],['aids','Use of aids'],['flow','Overall lesson flow']];
-const OBSERVERS=['Theresa','Senior Teacher','Mentor','Cover Observer','Zoe','Fiona','Amy'];
-const REAL=['Aidan Raftery','Alfie Ward','Alison Cox','Amy Brown','Ashleigh Robinson','Caitlin Lau','Charlotte Payton','David Armstrong','Eleanor Watson','Fiona Auchterlonie','Imogen Saddler','Jack Kirkham','Jessica Coakley Clark','Joanna Outhwaite','Katy Sykes','Kerry Armstrong','Laura Curley','Laura Donkin','Leah Selby','Louise Halliday','Lydia Charlton','Martha Everett','Martha Holland','Megan Cairns','Michelle Corsane','Paige Paterson','Pippa Croucher','Roman Viereckl','Rosie Belcher','Ruby Armstrong','Samantha Patterson','Taylor Gillyon','Zoë Kirkwood'];
+const OBSERVERS=['Gill Armstrong','Senior Teacher','Mentor','Cover Observer','Zoe','Fiona','Amy'];
+const REAL=['Aidan Raftery','Alfie Ward','Alison Cox','Amy Brown','Ashleigh Robinson','Caitlin Lau','Charlotte Payton','David Armstrong','Eleanor Watson','Fiona Auchterlonie','Imogen Saddler','Jack Kirkham','Jessica Coakley Clark','Joanna Outhwaite','Katy Sykes','Kerry Armstrong','Laura Curley','Laura Donkin','Leah Selby','Louise Halliday','Lydia Charlton','Martha Everett','Martha Holland','Megan Cairns','Michelle Corsane','Lucy Hedley','Pippa Croucher','Roman Viereckl','Rosie Belcher','Ruby Armstrong','Samantha Patterson','Taylor Gillyon','Zoë Kirkwood'];
 const GUIDE=window.PP_GUIDE||{std:{},new:{}};
 
 /* ---------- people: add the tracker teachers to the staff list ---------- */
@@ -25,8 +25,8 @@ REAL.forEach(n=>{if(F.ppl.some(p=>p.n===n))return;const h=H(n);F.ppl.push({n,rol
 /* ---------- data (kept in this browser) ---------- */
 const KEY='pp.f3.v1';
 const seed=()=>({obs:[
- {id:'o1',date:'2026-08-18',teacher:'Paige Paterson',observer:'Theresa',venue:'Whitley Bay',stage:'B&T - 0-9',focus:'Overall lesson flow',type:'Standard',r:{safety:4,plan:4,comms:4,prof:4,eng:4,enth:4,inc:4,blabt:4,aids:4,flow:4},saw:{},act:{},strengths:'',dev:'',follow:false,next:'2027-02-16'},
- {id:'o2',date:'2026-08-18',teacher:'Paige Paterson',observer:'Theresa',venue:'Whitley Bay',stage:'PS - Red',focus:'Overall lesson flow',type:'Standard',r:{safety:2,plan:3,comms:2,prof:3,eng:2,enth:3,inc:2,blabt:2,aids:2,flow:2},saw:{},act:{},strengths:'',dev:'',follow:true,next:'2026-09-29'}],
+ {id:'o1',date:'2026-08-18',teacher:'Lucy Hedley',observer:'Gill Armstrong',venue:'Whitley Bay',stage:'B&T - 0-9',focus:'Overall lesson flow',type:'Standard',r:{safety:4,plan:4,comms:4,prof:4,eng:4,enth:4,inc:4,blabt:4,aids:4,flow:4},saw:{},act:{},strengths:'',dev:'',follow:false,next:'2027-02-16'},
+ {id:'o2',date:'2026-08-18',teacher:'Lucy Hedley',observer:'Gill Armstrong',venue:'Whitley Bay',stage:'PS - Red',focus:'Overall lesson flow',type:'Standard',r:{safety:2,plan:3,comms:2,prof:3,eng:2,enth:3,inc:2,blabt:2,aids:2,flow:2},saw:{},act:{},strengths:'',dev:'',follow:true,next:'2026-09-29'}],
  log:[],mx:{},trn:{},sow:{},safety:false,sowLog:[],moves:[],passed:{},movingUp:{},checks:[],ex:false,form:null,lf:null,sel:{teacher:'',cls:'',mvT:'all'}});
 let G=S.f3=seed();
 try{const raw=localStorage.getItem(KEY);if(raw)G=S.f3=Object.assign(seed(),JSON.parse(raw))}catch(e){}
@@ -39,12 +39,12 @@ const tAvg=t=>{const l=tObs(t);return l.length?l.reduce((a,o)=>a+avg(o),0)/l.len
 const openActs=t=>G.log.filter(l=>(!t||l.teacher===t)&&l.follow&&l.status!=='resolved');
 const tabs=(key,list,cur)=>`<div class="utabs">${list.map(x=>`<button class="${cur===x[0]?'on':''}" data-a="fbTab" data-k="${key}" data-t="${x[0]}">${x[1]}${x[2]!=null&&x[2]!==''?` <span class="cnt">${x[2]}</span>`:''}</button>`).join('')}</div>`;
 const rtone=v=>v>=3.5?'green':v>=2.5?'blue':v>=1.5?'amber':'red';
-const addTask=(t,who,pri)=>S.tasks.unshift({id:Date.now()+Math.floor(Math.random()*999),t,who:who||'Emma Clarke',pri:pri||'Medium',due:'This week',st:'To do',c:[]});
+const addTask=(t,who,pri)=>S.tasks.unshift({id:Date.now()+Math.floor(Math.random()*999),t,who:who||'Jo Bennett',pri:pri||'Medium',due:'This week',st:'To do',c:[]});
 const mkI=s=>`<input type="text" id="${s}">`;
 
 /* ---------- examples (clearly labelled) ---------- */
 function loadExamples(){
-  const ts=REAL.filter(n=>n!=='Paige Paterson'),r=H;
+  const ts=REAL.filter(n=>n!=='Lucy Hedley'),r=H;
   const mk=(i,t,dd,good)=>{const h=r(t+i);const rr={};FOCUS.forEach((f,j)=>{rr[f[0]]=good?3+((h>>j)&1):1+((h>>(j+2))%3)});return {id:uid(),example:1,date:dd,teacher:t,observer:OBSERVERS[h%7],venue:VEN[h%2],stage:STG[3+h%14][0],focus:FOCUS[h%10][1],type:'Standard',r:rr,saw:{},act:{},strengths:good?'Calm, clear and confident.':'',dev:good?'':FOCUS[h%10][1],follow:!good,next:'2027-02-10'}};
   ts.slice(0,18).forEach((t,i)=>G.obs.push(mk(i,t,`2026-${i%2?'10':'09'}-${String(3+(i*3)%24).padStart(2,'0')}`,i%3===0)));
   const lg=(t,k,note,sup,fol,due,st,out)=>G.log.push({id:uid(),example:1,teacher:t,date:'2026-10-27',venue:VEN[H(t)%2],coordinator:'Zoe',kind:k,area:'',note,support:sup,follow:fol,due,status:st,doneBy:st==='resolved'?'Fiona':'',outcome:out||'',response:''});
@@ -86,7 +86,7 @@ A.people=function(){
 document.addEventListener('input',e=>{if(e.target.id==='f3q'){G.sel.q=e.target.value;const pos=e.target.selectionStart;render();const i=document.getElementById('f3q');if(i){i.focus();i.setSelectionRange(pos,pos)}}});
 
 /* Observations */
-const newObs=t=>({id:uid(),date:TODAY,teacher:t||F.ppl[0].n,observer:'Theresa',venue:'Whitley Bay',stage:'J - Stage 3',focus:FOCUS[0][1],type:'Standard',r:{},saw:{},act:{},strengths:'',dev:'',follow:false,next:''});
+const newObs=t=>({id:uid(),date:TODAY,teacher:t||F.ppl[0].n,observer:'Gill Armstrong',venue:'Whitley Bay',stage:'J - Stage 3',focus:FOCUS[0][1],type:'Standard',r:{},saw:{},act:{},strengths:'',dev:'',follow:false,next:''});
 function pObs(p){
   const l=tObs(p.n);
   const byF=FOCUS.map(f=>{const v=l.map(o=>+o.r[f[0]]).filter(Boolean);return [f[1],v.length?v.reduce((a,b)=>a+b,0)/v.length:0]});
@@ -124,7 +124,7 @@ function pMtx(p){
   const n=STG.filter(s=>(m[s[0]]||{}).lv===3).length;
   return `<div class="card"><div class="ch"><div><h3>Teacher matrix</h3><span class="sub">Tap a stage to move it on: shadowed, taught with support, then signed off to teach alone. The office and coordinators use this when arranging cover.</span></div><span class="pill green">${n} signed off</span></div>
   ${['B&T','PS','J','J+','SEND'].map(g=>`<h4 style="margin:12px 0 6px">${GRP[g]}</h4><div class="mxg">${STG.filter(s=>s[2]===g).map(s=>{const c=m[s[0]]||{lv:0};return `<button class="mx l${c.lv}" data-a="f3Mx" data-n="${E(p.n)}" data-s="${E(s[0])}"><b>${E(s[1])}</b><span>${LV[c.lv]}</span>${c.d&&c.lv?`<small>${fd(c.d)}</small>`:''}</button>`}).join('')}</div>`).join('')}
-  <p class="note" style="margin-top:14px">${ico('info',16)} Stages 8 to 10, SwimFit and SEND are the ones to check first when planning cover.</p></div>`;
+  <p class="note" style="margin-top:14px">${ico('info',16)} Stages 8 to 10, Fitness and SEND are the ones to check first when planning cover.</p></div>`;
 }
 
 /* Coordinator log */
@@ -191,8 +191,8 @@ A.sow=function(){
   return {eb:'Teachers',h:'Lesson plans and resources',sub:'Schemes of work, weekly plans, assessment criteria and teaching resources in one place, linked to the rota.',body:tabs('sow',[['rota','On the rota'],['plans','Schemes of work'],['res','Resources']],t)+body};
 };
 const stageLabel=c=>{const x=window.PPT&&PPT.TT?null:null;return (c.stName||ST_NAME(c))};
-const ST_NAME=c=>({b1:'Baby 0 to 9 months',b2:'Baby 9 to 18 months',t1:'Toddler 18 to 30 months',t2:'Toddler 30 to 36 months',nr:'Pre-school Red',no:'Pre-school Orange',ny:'Pre-school Yellow',ng:'Pre-school Green',nb:'Pre-school Blue',s1:'Stage 1',s2:'Stage 2',s3:'Stage 3',s4:'Stage 4',s5:'Stage 5',s6:'Stage 6',s7:'Stage 7',s8:'Stage 8',s9:'Pre-Comp Stage 9',s10:'Pre-Comp Stage 10',pc:'Pre-Comp',sf:'Junior SwimFit',pv:'Private'}[c.st]||c.st);
-const stageKey=c=>({b1:'B&T - 0-9',b2:'B&T - 9-18',t1:'B&T - 18-30',t2:'B&T - 30-36',nr:'PS - Red',no:'PS - Orange',ny:'PS - Yellow',ng:'PS - Green',nb:'PS - Blue',s1:'J - Stage 1',s2:'J - Stage 2',s3:'J - Stage 3',s4:'J - Stage 4',s5:'J - Stage 5',s6:'J - Stage 6',s7:'J+ - Stage 7',s8:'J+ - Stage 8',s9:'J+ - Pre-Comp 9',s10:'J+ - Pre-Comp 10',pc:'J+ - Pre-Comp 9',sf:'J+ - SwimFit',pv:'J - Stage 1'}[c.st]||'J - Stage 1');
+const ST_NAME=c=>({b1:'Baby 0 to 9 months',b2:'Baby 9 to 18 months',t1:'Toddler 18 to 30 months',t2:'Toddler 30 to 36 months',nr:'Pre-school Red',no:'Pre-school Orange',ny:'Pre-school Yellow',ng:'Pre-school Green',nb:'Pre-school Blue',s1:'Stage 1',s2:'Stage 2',s3:'Stage 3',s4:'Stage 4',s5:'Stage 5',s6:'Stage 6',s7:'Stage 7',s8:'Stage 8',s9:'Advanced squad Stage 9',s10:'Advanced squad Stage 10',pc:'Advanced squad',sf:'Junior fitness',pv:'Private'}[c.st]||c.st);
+const stageKey=c=>({b1:'B&T - 0-9',b2:'B&T - 9-18',t1:'B&T - 18-30',t2:'B&T - 30-36',nr:'PS - Red',no:'PS - Orange',ny:'PS - Yellow',ng:'PS - Green',nb:'PS - Blue',s1:'J - Stage 1',s2:'J - Stage 2',s3:'J - Stage 3',s4:'J - Stage 4',s5:'J - Stage 5',s6:'J - Stage 6',s7:'J+ - Stage 7',s8:'J+ - Stage 8',s9:'J+ - Advanced squad 9',s10:'J+ - Advanced squad 10',pc:'J+ - Advanced squad 9',sf:'J+ - Fitness',pv:'J - Stage 1'}[c.st]||'J - Stage 1');
 /* teacher: today's plans */
 const _tplans=T.plans;
 T.plans=function(){const v=_tplans();const mine=PLANS().filter(c=>c.teacher===ME()).slice(0,4);const list=(mine.length?mine:PLANS().slice(0,3));
@@ -226,7 +226,7 @@ A.retention=function(){
 
 /* ---------- Waiting lists: moves, ready to move up, demand ---------- */
 G.moves=G.moves.length?G.moves:[
- {id:'m1',sw:'Olivia Thompson',cur:'Juniors Stage 3 · Wed 16:30 · Whitley Bay',want:'A weekend class at Whitley Bay',stage:'J - Stage 3',day:'Sat',venue:'Whitley Bay',from:'3 Nov',st:'Waiting'},
+ {id:'m1',sw:'Olivia Mitchell',cur:'Juniors Stage 3 · Wed 16:30 · Whitley Bay',want:'A weekend class at Whitley Bay',stage:'J - Stage 3',day:'Sat',venue:'Whitley Bay',from:'3 Nov',st:'Waiting'},
  {id:'m2',sw:'Zara Khan',cur:'Juniors Stage 2 · Thu 17:30 · Whitley Bay',want:'Any day at Whitley Bay',stage:'J - Stage 2',day:'Any',venue:'Whitley Bay',from:'30 Oct',st:'Waiting'},
  {id:'m3',sw:'Leo Ford',cur:'Pre-school Green · Mon 09:30 · Whitley Bay',want:'After school, Whitley Bay',stage:'PS - Green',day:'Tue',venue:'Whitley Bay',from:'28 Oct',st:'Waiting'}];
 const mvMatch=m=>F.wl.find(c=>c.sp>0&&c.v===m.venue&&(c.cls.toLowerCase().replace(/nemo |juniors /g,'').includes(m.stage.split(' - ')[1].toLowerCase())||m.stage.includes('Stage')&&c.cls.includes(m.stage.split(' - ')[1])));
@@ -256,7 +256,7 @@ A.waitlist=function(){
   }
   return {eb:'Bookings',h:'Waiting lists and requests',sub:'Offer free spaces, move current swimmers, see who is ready to move up, and see where demand is.',body:tabs('wl',WL_TABS(),t)+body};
 };
-const nextStage=sk=>{const nm=(sk||'').replace('Pre-school ','');const m=nm.match(/Stage (\d+)/);if(m)return +m[1]<10?'Stage '+(+m[1]+1):'Pre-Comp';const o=['Red','Orange','Yellow','Green','Blue'];const c=o.find(x=>nm.includes(x));if(c)return c==='Blue'?'Stage 1':'Pre-school '+o[o.indexOf(c)+1];return null};
+const nextStage=sk=>{const nm=(sk||'').replace('Pre-school ','');const m=nm.match(/Stage (\d+)/);if(m)return +m[1]<10?'Stage '+(+m[1]+1):'Advanced squad';const o=['Red','Orange','Yellow','Green','Blue'];const c=o.find(x=>nm.includes(x));if(c)return c==='Blue'?'Stage 1':'Pre-school '+o[o.indexOf(c)+1];return null};
 
 /* ---------- Baby and Toddler: age gap and class ages ---------- */
 const BT=['b1','b2','t1','t2'];
@@ -318,8 +318,8 @@ Object.assign(ACT,{
   f3AddGoal(d){const t=G.trn[d.n]=G.trn[d.n]||{cpd:[],goals:[],reviews:[]},v=(document.getElementById('t3g')||{}).value;if(!v)return;t.goals.push({n:v,done:false});save();render()},
   f3Goal(d){const g=G.trn[d.n].goals[+d.i];g.done=!g.done;save();render()},
   f3Rev(d){const t=G.trn[d.n]=G.trn[d.n]||{cpd:[],goals:[],reviews:[]},v=(document.getElementById('t3r')||{}).value;if(!v)return;t.reviews.push({n:v,d:TODAY});save();render()},
-  f3Cpd2(d){addTask(`Plan a CPD session on "${d.t}" (${d.c} teachers need support)`,'Phil','High');toast('Added to Tasks.')},
-  f3Sup(d){addTask(`One-to-one support for ${d.n}: ${d.t}. Check at their next observation.`,'Emma Clarke','Medium');toast('Added to Tasks.')},
+  f3Cpd2(d){addTask(`Plan a CPD session on "${d.t}" (${d.c} teachers need support)`,'Matt','High');toast('Added to Tasks.')},
+  f3Sup(d){addTask(`One-to-one support for ${d.n}: ${d.t}. Check at their next observation.`,'Jo Bennett','Medium');toast('Added to Tasks.')},
   f3Safety(d,el){G.safety=el.checked;if(G.safety)G.sowLog.unshift(`${fd(TODAY)}: Safety week plans switched on for every class`);else G.sowLog.unshift(`${fd(TODAY)}: Safety week switched off. Normal plans are back`);save();render();toast(G.safety?'Safety week plans now show on every class.':'Normal weekly plans are back on the rota.')},
   f3Plan(d){const p=planFor(d.k),s=STG.find(x=>x[0]===d.k);modal(E(s?s[1]:d.k)+': weekly plan',`<div class="form"><label class="f">Focus<input type="text" id="p3f" value="${E(p.focus)}"></label><label class="f">Activities (one per line)<textarea id="p3a" rows="5">${E(p.acts.join('\n'))}</textarea></label></div><p class="note" style="margin-top:10px">${ico('info',16)} Version ${p.v}. Saving makes version ${p.v+1} and every class on the rota shows it.</p>`,`<button class="btn navy" data-a="f3PlanSave" data-k="${E(d.k)}">Save new version</button>`)},
   f3PlanSave(d){const p=planFor(d.k);G.sow[d.k]=Object.assign({},p,{focus:val('p3f'),acts:val('p3a').split('\n').filter(Boolean),v:p.v+1,upd:TODAY,by:ME()});G.sowLog.unshift(`${fd(TODAY)}: ${(STG.find(x=>x[0]===d.k)||[0,d.k])[1]} plan updated to v${p.v+1} by ${ME()}. The rota shows it now`);save();close();render();toast(`Saved as version ${p.v+1}. The rota shows it now.`)},
@@ -331,13 +331,13 @@ Object.assign(ACT,{
   f3OfferMove(d){const m=G.moves.find(x=>x.id===d.id),c=mvMatch(m);if(c)c.sp--;m.st='Offered';logIt(ME(),'Booking',`Offered ${m.sw} a move: ${m.want}`);save();render();toast(`Move offered. We hold the space for ${F.set.hold} hours and ${m.sw} keeps their current space until they accept.`)},
   f3Up(d){G.movingUp[d.id]=!G.movingUp[d.id];save();render()},
   f3Cls(d,el){G.sel.cls=el.value;G.sel.age=+val('f3age')||18;render()},
-  f3Check(){const c=BTC().find(x=>x.id===(G.sel.cls||(BTC()[0]||{}).id));if(!c)return;const age=+val('f3age')||0;G.sel.age=age;const is=check(c,age);G.checks.unshift({cls:`${['Mon','Tue','Wed','Thu','Fri','Sat','Sun'][c.d]} ${PPT.hm(c.t)} ${c.v} ${SNM(c.st)}`,age,ok:!is.length,issues:is});if(is.length)addTask(`Check booking: ${age} month old into ${SNM(c.st)} (${is[0]})`,'Becky Hall','High');save();render();toast(is.length?'Flagged for the office to check.':'Fine to book.')}
+  f3Check(){const c=BTC().find(x=>x.id===(G.sel.cls||(BTC()[0]||{}).id));if(!c)return;const age=+val('f3age')||0;G.sel.age=age;const is=check(c,age);G.checks.unshift({cls:`${['Mon','Tue','Wed','Thu','Fri','Sat','Sun'][c.d]} ${PPT.hm(c.t)} ${c.v} ${SNM(c.st)}`,age,ok:!is.length,issues:is});if(is.length)addTask(`Check booking: ${age} month old into ${SNM(c.st)} (${is[0]})`,'Kerry Doyle','High');save();render();toast(is.length?'Flagged for the office to check.':'Fine to book.')}
 });
 document.addEventListener('change',e=>{const el=e.target;if(el.dataset&&['f3Rg','f3Cls'].includes(el.dataset.a))ACT[el.dataset.a](el.dataset,el)});
 
 /* ---------- parent side: age gap check on class changes ---------- */
 const _cm=ACT.changeGo;
-if(_cm){ACT.changeGo=function(){const r=_cm.apply(this,arguments);try{const rq=S.changeReqs[0];if(rq&&/toddler|18/i.test(rq.to+rq.from)){addTask(`Check age gap for ${rq.sw}'s class change to ${rq.to} (18 to 30 month classes must stay within 6 months)`,'Becky Hall','High');save()}}catch(e){}return r}}
+if(_cm){ACT.changeGo=function(){const r=_cm.apply(this,arguments);try{const rq=S.changeReqs[0];if(rq&&/toddler|18/i.test(rq.to+rq.from)){addTask(`Check age gap for ${rq.sw}'s class change to ${rq.to} (18 to 30 month classes must stay within 6 months)`,'Kerry Doyle','High');save()}}catch(e){}return r}}
 
 
 /* ---------- website bookings flow into the portal ---------- */
@@ -354,7 +354,7 @@ function syncWeb(){
       else if(b.status!=='cancelled'&&!has){b.swimmers.forEach(k=>c.sw.push({n:k.name,age:Math.floor((k.age||0)/12)>=2?Math.floor(k.age/12)+' years':(k.age||0)+' months',tag:'Web',att:null,web:b.ref}));changed=true}}
     if(!G.webSeen[b.id]&&b.status!=='cancelled'){G.webSeen[b.id]=1;changed=true;
       logIt('Website','Booking',`${b.parent&&b.parent.name||'A parent'} booked ${b.title} (${b.ref})`);
-      if(b.status==='check')addTask(`Check website booking ${b.ref}: ${(b.flags[0]||{}).text||'needs a check'}`,'Becky Hall','High')}});
+      if(b.status==='check')addTask(`Check website booking ${b.ref}: ${(b.flags[0]||{}).text||'needs a check'}`,'Kerry Doyle','High')}});
   W.waits.forEach(w=>{if(G.webSeen[w.id])return;G.webSeen[w.id]=1;changed=true;
     const who=(w.swimmers||[]).map(x=>x.name).join(', ')||'Family',par=(w.parent&&w.parent.name)||'Website';
     if(w.type==='move'){const b=W.bookings.find(x=>x.id===w.bookingId);G.moves.push({id:w.id,sw:b?b.swimmers.map(x=>x.name).join(', '):who,cur:b?`${b.title} · ${fd(b.date)} ${b.time} · ${b.venue}`:'',want:`${w.day==='any'?'Any day':w.day} at ${w.venue==='Any'?'either venue':w.venue}`,stage:(b&&b.stage)||'J - Stage 3',day:w.day==='weekend'?'Sat':w.day==='weekday'?'Mon':'Any',venue:w.venue==='Any'?'Whitley Bay':w.venue,from:'Website',st:'Waiting'})}

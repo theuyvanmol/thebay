@@ -112,7 +112,7 @@ main>*,.stack>*,.grid>*{min-width:0}
 .row:first-child{border-top:0;padding-top:4px}
 .row .grow{flex:1;min-width:min(100%,190px)}
 .row b,.row strong{color:var(--navy);font-family:var(--display);font-weight:600}
-.av{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font:600 14px var(--display);color:var(--navy);background:var(--aqua);flex:none}
+.av{overflow:hidden}.av .phimg{width:100%;height:100%;object-fit:cover;display:block}.phbox{display:flex;gap:14px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}.phbox:last-child{border:0}.phbox .av{width:56px;height:56px}.phbox .grow b{display:block}.phbox label.btn{cursor:pointer}.av{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font:600 14px var(--display);color:var(--navy);background:var(--aqua);flex:none}
 .av.y{background:var(--yellow)} .av.p{background:var(--purple-bg);color:var(--purple)} .av.g{background:var(--green-bg);color:var(--teal-ink)}
 .tbl{overflow-x:auto;margin-inline:-6px}
 table{width:100%;border-collapse:collapse;font-size:14.5px}
@@ -586,7 +586,7 @@ swim:'M2 18c2 0 2-1.5 4-1.5s2 1.5 4 1.5 2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5M8 14
 const ico=(n,s=20)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${I[n]}"/></svg>`;
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const $=s=>document.querySelector(s);
-const ini=n=>n.split(' ').map(w=>w[0]).slice(0,2).join('');
+const ini=n=>{const u=window.BAYPH&&BAYPH.get(n);return u?`<img class="phimg" src="${u}" alt="">`:String(n).split(' ').map(w=>w[0]).slice(0,2).join('')};
 const val=id=>{const e=document.getElementById(id);return e?e.value:''};
 const pill=(t,tone)=>`<span class="pill t-${tone}">${t}</span>`;
 const money=n=>'£'+n.toFixed(2);
@@ -596,13 +596,13 @@ const S={
   role:'parent',view:'home',kid:'olivia',preview:null,cust:null,staffTab:'cover',taskF:'all',openTask:null,openEnq:null,reg:0,logU:'All',logT:'All',logQ:'',custQ:'',
   card:{last4:'4412',exp:'11/26',updated:false},
   kids:[
-    {id:'olivia',name:'Olivia',full:'Olivia Thompson',age:'7 years',cls:'Pre-school Juniors Stage 4',day:'Saturday',time:'09:30',venue:'Whitley Bay',teacher:'Jake Robson',medical:'No',medNote:'',medUpdated:'2 Sep 2026',fee:34,
+    {id:'olivia',name:'Olivia',full:'Olivia Mitchell',age:'7 years',cls:'Juniors Stage 4',day:'Saturday',time:'09:30',venue:'Whitley Bay',teacher:'Callum Nixon',medical:'No',medNote:'',medUpdated:'2 Sep 2026',fee:34,
      dates:['Sat 7 Nov','Sat 14 Nov','Sat 21 Nov','Sat 28 Nov'],
      stages:['1','2','3','4','5','6','7','8','9','10'],stageLbl:'Stage ',cur:3,
      skills:[['Push and glide on front and back',true,'12 Sep'],['Front crawl for 10 metres',true,'19 Sep'],['Backstroke for 10 metres',true,'3 Oct'],['Sitting dive into deep water',true,'17 Oct'],['Tread water for 30 seconds',true,'31 Oct'],['Breaststroke kick for 10 metres',false],['Surface dive to collect an object',false],['Swim 25 metres, any stroke',false]],
      awards:[['Stage 3 badge','4 Jul 2026'],['Stage 2 badge','21 Mar 2026'],['Stage 1 badge','8 Nov 2025'],['Pre-school Pre-school graduate','19 Jul 2025']],points:140,
      options:[['Juniors Stage 4 · Sun 10:00 · Whitley Bay',3],['Juniors Stage 4 · Thu 17:30 · Whitley Bay',1],['Juniors Stage 4 · Sat 11:00 · Whitley Bay',0]]},
-    {id:'alfie',name:'Alfie',full:'Alfie Thompson',age:'2 years',cls:'Pre-school Toddlers',day:'Wednesday',time:'10:15',venue:'Whitley Bay',teacher:'Hannah Reid',medical:'Yes',medNote:'Mild asthma. Inhaler kept in his swim bag.',medUpdated:'14 Feb 2025',fee:24,
+    {id:'alfie',name:'Alfie',full:'Alfie Mitchell',age:'2 years',cls:'Pre-school Toddlers',day:'Wednesday',time:'10:15',venue:'Whitley Bay',teacher:'Amy Dobson',medical:'Yes',medNote:'Mild asthma. Inhaler kept in his swim bag.',medUpdated:'14 Feb 2025',fee:24,
      dates:['Wed 11 Nov','Wed 18 Nov','Wed 25 Nov','Wed 2 Dec'],
      stages:['Babies','Toddlers','Pre-school','Juniors'],stageLbl:'Pre-school ',cur:1,
      skills:[['Happy to get his face wet',true,'16 Sep'],['Kicks legs with support',true,'7 Oct'],['Climbs out at the side safely',true,'21 Oct'],['Floats on his back with support',false],['First paddles with floats',false],['Jumps in to a grown-up',false]],
@@ -620,10 +620,10 @@ const S={
   waits:[{kid:'Alfie',cls:'Pre-school Toddlers · Sat 09:00 · Whitley Bay',pos:'2 of 5',offered:false}],
   absences:[{sw:'Mia Price',date:'Wed 4 Nov',reason:'Holiday',cls:'Juniors Stage 5'}],
   enq:[{id:1,name:'Priya Shah',subject:'Baby swimming for a 4-month-old',src:'Website form',age:'3 days ago',hrs:72,body:'Hi, my daughter is 4 months old. Which class would suit her, and is there space on weekday mornings?'},{id:2,name:'Mark Ellis',subject:'Change of payment date',src:'Parent account',age:'2 days ago',hrs:50,body:'Could my Direct Debit come out on the 15th of the month rather than the 1st?'},{id:3,name:'Gemma Lowe',subject:'One-to-one adult lessons',src:'Phone call (logged)',age:'20 hours ago',hrs:20,body:'Asked about one-to-one adult lessons. Prefers weekday evenings.'},{id:4,name:'Chris Young',subject:'Make-up lesson after illness',src:'Parent account',age:'5 hours ago',hrs:5,body:'Ben was ill last Saturday. Can we book a make-up lesson?'}],
-  tasks:[{id:1,t:'Call parents affected by the Whitley Bay closure on 18 Nov',who:'Emma Clarke',pri:'High',due:'Today',st:'In progress',c:[['Becky Hall','I have called surnames A to M.','Tue 15:20']]},{id:2,t:'Chase the six failed November payments',who:'Becky Hall',pri:'High',due:'6 Nov',st:'To do',c:[]},{id:3,t:'Update the spring timetable for Whitley Bay',who:'Emma Clarke',pri:'Medium',due:'13 Nov',st:'To do',c:[]},{id:4,t:'Order Stage 5 badges and certificates',who:'Sam Patel',pri:'Low',due:'20 Nov',st:'To do',c:[]},{id:5,t:'Reply to Priya Shah about baby swimming',who:'Becky Hall',pri:'High',due:'Overdue',st:'To do',c:[]}],
-  team:[{who:'Becky Hall',t:'Mr Ellis rang about his Direct Debit date. I have logged it as an enquiry.',d:'09:40'},{who:'Sam Patel',t:'We are low on Stage 5 badges, so I am ordering this week.',d:'11:15'}],
+  tasks:[{id:1,t:'Call parents affected by the Whitley Bay closure on 18 Nov',who:'Jo Bennett',pri:'High',due:'Today',st:'In progress',c:[['Kerry Doyle','I have called surnames A to M.','Tue 15:20']]},{id:2,t:'Chase the six failed November payments',who:'Kerry Doyle',pri:'High',due:'6 Nov',st:'To do',c:[]},{id:3,t:'Update the spring timetable for Whitley Bay',who:'Jo Bennett',pri:'Medium',due:'13 Nov',st:'To do',c:[]},{id:4,t:'Order Stage 5 badges and certificates',who:'Sam Hodgson',pri:'Low',due:'20 Nov',st:'To do',c:[]},{id:5,t:'Reply to Priya Shah about baby swimming',who:'Kerry Doyle',pri:'High',due:'Overdue',st:'To do',c:[]}],
+  team:[{who:'Kerry Doyle',t:'Mr Ellis rang about his Direct Debit date. I have logged it as an enquiry.',d:'09:40'},{who:'Sam Hodgson',t:'We are low on Stage 5 badges, so I am ordering this week.',d:'11:15'}],
   customers:[
-    {id:'c1',name:'Sarah Thompson',sw:'Olivia, Alfie',venue:'Whitley Bay',bal:'Paid up',tone:'green'},
+    {id:'c1',name:'Claire Mitchell',sw:'Olivia, Alfie',venue:'Whitley Bay',bal:'Paid up',tone:'green'},
     {id:'c2',name:'Daniel Price',sw:'Mia',venue:'Whitley Bay',bal:'£68.00 overdue',tone:'red',flag:true},
     {id:'c3',name:'Laura Bennett',sw:'Isla',venue:'Whitley Bay',bal:'Paid up',tone:'green'},
     {id:'c4',name:'Tom Walsh',sw:'Freddie, Ruby',venue:'Whitley Bay',bal:'Retry on 6 Nov',tone:'amber'},
@@ -633,21 +633,21 @@ const S={
     {id:'c8',name:'Gemma Lowe',sw:'None yet',venue:'Whitley Bay',bal:'Enquiry',tone:'grey'}],
   flagDone:{},
   failed:[['Tom Walsh',54,'Insufficient funds','1 of 3','6 Nov'],['Daniel Price',34,'Mandate cancelled','3 of 3','None left'],['Kelly Morris',24,'Insufficient funds','2 of 3','8 Nov'],['James Kerr',58,'Account closed','1 of 3','6 Nov'],['Nadia Ali',34,'Insufficient funds','1 of 3','6 Nov'],['Ross Gray',24,'Refer to payer','2 of 3','8 Nov']],
-  refunds:[['24 Oct','Sarah Thompson','£12.00','Half-term lesson did not run','Emma Clarke']],
+  refunds:[['24 Oct','Claire Mitchell','£12.00','Half-term lesson did not run','Jo Bennett']],
   sent:[['Whitley Bay closure 18 Nov','Email',186,184,141,2,'2 Nov 16:05'],['Pool temperature update','SMS',42,42,null,0,'30 Oct 08:10'],['Spring term rebooking','Email',1102,1094,713,8,'28 Oct 10:00']],
   autos:[['Payment reminder 3 days before collection',true],['Failed payment notice, with automatic retry',true],['Overdue payment email after 7 days',true],['Absence email after 2 missed lessons in a row',true],['Follow-up email after a first lesson',true],['Term and rebooking reminders',true],['Card expiry reminder',true],['Yearly medical information check',true],['Overdue register reminder to teachers',true],['Qualification renewal reminder (60 days)',true]],
-  staff:[{n:'Jake Robson',q:'Swim England Level 2 Teacher',exp:'14 Mar 2028',st:'green'},{n:'Hannah Reid',q:'NPLQ lifeguard',exp:'30 Nov 2026',st:'amber'},{n:'Ellie Marsh',q:'Safeguarding children',exp:'12 Nov 2026',st:'red'},{n:'Owen Scott',q:'Swim England Level 2 Teacher',exp:'2 Sep 2027',st:'green'},{n:'Priya Nair',q:'First aid at work',exp:'19 Jan 2027',st:'green'}],
-  cover:[{id:1,cls:'Pre-school Toddlers',time:'Thu 5 Nov, 10:15',venue:'Whitley Bay',sw:8,out:'Hannah Reid, sick',to:''},{id:2,cls:'Pre-school Babies',time:'Thu 5 Nov, 11:00',venue:'Whitley Bay',sw:6,out:'Hannah Reid, sick',to:''},{id:3,cls:'Juniors Stage 3',time:'Sat 7 Nov, 10:30',venue:'Whitley Bay',sw:9,out:'Owen Scott, holiday',to:''}],
-  hols:[{id:1,n:'Priya Nair',dates:'21 to 24 Dec',note:'Family wedding',st:'Pending'},{id:2,n:'Jake Robson',dates:'2 Jan',note:'',st:'Pending'}],
-  log:[['4 Nov 19:52','Emma Clarke','Payment','Recorded a £12.00 refund for Sarah Thompson'],['4 Nov 18:20','Becky Hall','Booking','Moved Isla Bennett to Juniors Stage 2, Thu 17:30'],['4 Nov 17:05','Jake Robson','Register','Completed the register for Juniors Stage 1, Tue 17:00'],['4 Nov 15:41','System','Payment','Scheduled retry 2 for Tom Walsh on 6 Nov'],['4 Nov 14:12','Emma Clarke','Account','Updated the phone number for Aisha Khan'],['4 Nov 11:30','System','Email','Sent absence email to Daniel Price (Mia, 2 lessons missed)'],['4 Nov 09:02','Sam Patel','Progression','Moved 7 swimmers from Stage 2 to Stage 3'],['3 Nov 16:47','Becky Hall','Payment','Applied a £5.00 admin charge to Ross Gray']],
+  staff:[{n:'Callum Nixon',q:'Swim England Level 2 Teacher',exp:'14 Mar 2028',st:'green'},{n:'Amy Dobson',q:'NPLQ lifeguard',exp:'30 Nov 2026',st:'amber'},{n:'Ellie Brannigan',q:'Safeguarding children',exp:'12 Nov 2026',st:'red'},{n:'Liam Charlton',q:'Swim England Level 2 Teacher',exp:'2 Sep 2027',st:'green'},{n:'Nisha Rana',q:'First aid at work',exp:'19 Jan 2027',st:'green'}],
+  cover:[{id:1,cls:'Pre-school Toddlers',time:'Thu 5 Nov, 10:15',venue:'Whitley Bay',sw:8,out:'Amy Dobson, sick',to:''},{id:2,cls:'Pre-school Babies',time:'Thu 5 Nov, 11:00',venue:'Whitley Bay',sw:6,out:'Amy Dobson, sick',to:''},{id:3,cls:'Juniors Stage 3',time:'Sat 7 Nov, 10:30',venue:'Whitley Bay',sw:9,out:'Liam Charlton, holiday',to:''}],
+  hols:[{id:1,n:'Nisha Rana',dates:'21 to 24 Dec',note:'Family wedding',st:'Pending'},{id:2,n:'Callum Nixon',dates:'2 Jan',note:'',st:'Pending'}],
+  log:[['4 Nov 19:52','Jo Bennett','Payment','Recorded a £12.00 refund for Claire Mitchell'],['4 Nov 18:20','Kerry Doyle','Booking','Moved Isla Bennett to Juniors Stage 2, Thu 17:30'],['4 Nov 17:05','Callum Nixon','Register','Completed the register for Juniors Stage 1, Tue 17:00'],['4 Nov 15:41','System','Payment','Scheduled retry 2 for Tom Walsh on 6 Nov'],['4 Nov 14:12','Jo Bennett','Account','Updated the phone number for Aisha Khan'],['4 Nov 11:30','System','Email','Sent absence email to Daniel Price (Mia, 2 lessons missed)'],['4 Nov 09:02','Sam Hodgson','Progression','Moved 7 swimmers from Stage 2 to Stage 3'],['3 Nov 16:47','Kerry Doyle','Payment','Applied a £5.00 admin charge to Ross Gray']],
   classes:[{name:'Juniors Stage 2',time:'16:30',venue:'Whitley Bay',done:false,sw:[['Isla Bennett','No'],['Ben Young','No'],['Zara Khan','Yes'],['Leo Ford','No'],['Amelia Hart','No'],['Noah Reed','No']],
      plan:{focus:'Front crawl breathing to the side',acts:['Warm up: 2 widths of flutter kick with float','Side breathing drill holding the poolside','Front crawl with float, breathe every 3 strokes','Game: sharks and minnows']}},
     {name:'Juniors Stage 5',time:'17:15',venue:'Whitley Bay',done:false,sw:[['Jack Ellis','No'],['Mia Price','Yes'],['Ruby Walsh','No'],['Harry Cole','No'],['Evie Grant','No']],
      plan:{focus:'Breaststroke timing',acts:['Warm up: 50 metres of choice','Breaststroke kick on back with float','Pull, breathe, kick, glide drill','Push and glide competition']}}],
   att:{},
   overdueReg:true,
-  handover:[['Hannah Reid','Zara Khan is nervous about jumping in. Let her use the steps for now.','3 Nov'],['Owen Scott','Lane ropes at Whitley Bay need re-tensioning. I have told the duty manager.','1 Nov']],
-  annc:[['Emma Clarke','Spring term timetables go out on 16 November. Please send any availability changes by 10 November.','2 Nov']],
+  handover:[['Amy Dobson','Zara Khan is nervous about jumping in. Let her use the steps for now.','3 Nov'],['Liam Charlton','Lane ropes at Whitley Bay need re-tensioning. I have told the duty manager.','1 Nov']],
+  annc:[['Jo Bennett','Spring term timetables go out on 16 November. Please send any availability changes by 10 November.','2 Nov']],
   prefs:{email:true,sms:true,offers:false}
 };
 
@@ -727,7 +727,7 @@ lessons(){
     <p>${k.day}s at ${k.time}, ${k.venue} · Teacher: ${k.teacher}</p><p class="sub">Autumn term: 5 September to 12 December 2026</p>
     <div style="margin-top:12px">${k.dates.map(d=>{const c=S.closed[k.id+'|'+d],a=absent(k,d);return `<div class="row"><div class="grow">${d}, ${k.time}</div>${c?pill('Pool closed · £6.00 credit','amber'):a?pill('Absence reported','purple'):pill('Booked','grey')}</div>`}).join('')}</div>
     <div class="hrow" style="margin-top:12px"><button class="btn sm ghost" data-a="absModal" data-k="${k.id}">Report absence or holiday</button><button class="btn sm ghost" data-a="changeModal" data-k="${k.id}">Request a class change</button></div></div>`).join('');
-  const mine=S.changeReqs.filter(r=>r.parent==='Sarah Thompson');
+  const mine=S.changeReqs.filter(r=>r.parent==='Claire Mitchell');
   return {eb:'Lessons',h:'Classes and bookings',sub:'Report absences, ask to change class and keep track of waiting lists.',body:`
   <div class="grid g2">${cards}</div>
   <div class="grid g2">
@@ -765,7 +765,7 @@ msgs(){
 acct(){
   return {eb:'My account',h:'Family details',sub:'Keep medical and contact details up to date so our teachers can look after your swimmers.',body:`
   <div class="grid g2">
-    <div class="card"><div class="ch"><h3>Sarah Thompson</h3><button class="btn sm ghost" data-a="toast" data-m="Contact details form opens here.">Edit details</button></div>
+    <div class="card"><div class="ch"><h3>Claire Mitchell</h3><button class="btn sm ghost" data-a="toast" data-m="Contact details form opens here.">Edit details</button></div>
       <div class="row"><span class="sub" style="width:80px">Email</span><div class="grow">sarah.thompson@example.com</div></div>
       <div class="row"><span class="sub" style="width:80px">Mobile</span><div class="grow">07700 900123</div></div>
       <div class="row"><span class="sub" style="width:80px">Venue</span><div class="grow">Whitley Bay</div></div></div>
@@ -797,17 +797,17 @@ dash(){
   const ap=pending().map(r=>`<div class="row"><div class="grow"><b>${esc(r.sw)}</b> <span class="sub">from ${esc(r.parent)}, ${r.date}</span><div class="sub">${esc(r.from)} → ${esc(r.to)}</div></div><button class="btn sm navy" data-a="appr" data-id="${r.id}" data-s="Approved">Approve</button><button class="btn sm ghost" data-a="appr" data-id="${r.id}" data-s="Declined">Decline</button></div>`).join('');
   const hs=S.hols.filter(h=>h.st==='Pending').map(h=>`<div class="row"><div class="grow"><b>${esc(h.n)}</b> · holiday request<div class="sub">${esc(h.dates)}${h.note?' · '+esc(h.note):''}</div></div><button class="btn sm navy" data-a="hol" data-id="${h.id}" data-s="Approved">Approve</button><button class="btn sm ghost" data-a="hol" data-id="${h.id}" data-s="Declined">Decline</button></div>`).join('');
   const w=S.waits[0];
-  const wl=w.offered?'':`<div class="row"><div class="grow"><b>Waiting list space</b> · Pre-school Toddlers, Sat 09:00, Whitley Bay<div class="sub">Next in line: Alfie Thompson (Sarah Thompson)</div></div><button class="btn sm navy" data-a="offer">Offer the space</button></div>`;
-  return {eb:'Admin · Whitley Bay',h:'Good evening, Emma',sub:'Here is everything that needs your attention today.',body:`
+  const wl=w.offered?'':`<div class="row"><div class="grow"><b>Waiting list space</b> · Pre-school Toddlers, Sat 09:00, Whitley Bay<div class="sub">Next in line: Alfie Mitchell (Claire Mitchell)</div></div><button class="btn sm navy" data-a="offer">Offer the space</button></div>`;
+  return {eb:'Admin · Whitley Bay',h:'Good evening, Jo',sub:'Here is everything that needs your attention today.',body:`
   <div class="tiles">${tl}</div>
   <div class="grid g2">
     <div class="card" id="appr"><div class="ch"><h3>Waiting for approval</h3>${pill(pending().length+S.hols.filter(h=>h.st==='Pending').length+(w.offered?0:1)+' items','amber')}</div>${ap+hs+wl||'<div class="empty">All caught up.</div>'}</div>
-    <div class="card"><div class="ch"><h3>My tasks</h3><button class="btn link" data-a="go" data-v="tasks">All tasks</button></div>${S.tasks.filter(t=>t.who==='Emma Clarke'||t.due==='Overdue').map(t=>`<div class="row"><div class="grow"><b>${esc(t.t)}</b><div class="sub">${esc(t.who)} · due ${t.due}</div></div>${pill(t.pri,t.pri==='High'?'red':t.pri==='Medium'?'amber':'grey')}</div>`).join('')}</div>
+    <div class="card"><div class="ch"><h3>My tasks</h3><button class="btn link" data-a="go" data-v="tasks">All tasks</button></div>${S.tasks.filter(t=>t.who==='Jo Bennett'||t.due==='Overdue').map(t=>`<div class="row"><div class="grow"><b>${esc(t.t)}</b><div class="sub">${esc(t.who)} · due ${t.due}</div></div>${pill(t.pri,t.pri==='High'?'red':t.pri==='Medium'?'amber':'grey')}</div>`).join('')}</div>
   </div>
   <div><div class="ch"><h3>Business overview</h3><span class="sub">November so far · both venues</span></div>
   <div class="kpis"><div class="kpi"><span>Active swimmers</span><b>1,248</b><em>+31 this term</em></div><div class="kpi"><span>Class occupancy</span><b>87%</b><em>146 spaces left</em></div><div class="kpi"><span>Income in October</span><b>£61,420</b><em>+1.7% on September</em></div><div class="kpi"><span>Cancellations this month</span><b>14</b><span>9 in October</span></div><div class="kpi"><span>Outstanding balance</span><b>£2,186</b><span>23 accounts</span></div></div></div>
   <div class="grid g2">
-    <div class="card"><div class="ch"><h3>Team messages</h3>${pill('Admin team','blue')}</div><div class="msgs" style="max-height:260px">${S.team.map(m=>`<div class="msg ${m.who==='Emma Clarke'?'me':''}">${m.who==='Emma Clarke'?'':`<div class="who">${esc(m.who)}</div>`}${esc(m.t)}<small>${m.d}</small></div>`).join('')}</div>
+    <div class="card"><div class="ch"><h3>Team messages</h3>${pill('Admin team','blue')}</div><div class="msgs" style="max-height:260px">${S.team.map(m=>`<div class="msg ${m.who==='Jo Bennett'?'me':''}">${m.who==='Jo Bennett'?'':`<div class="who">${esc(m.who)}</div>`}${esc(m.t)}<small>${m.d}</small></div>`).join('')}</div>
       <div class="hrow" style="margin-top:12px;flex-wrap:nowrap"><input type="text" id="teamMsg" placeholder="Message the admin team" aria-label="Message the admin team"><button class="btn navy" data-a="teamSend" aria-label="Send">${ico('send',18)}</button></div></div>
     <div class="card"><div class="ch"><h3>Staff announcement</h3></div><div class="form">
       <label class="f">Send to<select id="anTo"><option>All staff</option><option>Swim teachers</option><option>Admin team</option><option>Whitley Bay staff</option></select></label>
@@ -824,7 +824,7 @@ inbox(){
     <div class="card"><div class="ch"><div><div class="eb">${esc(e.src)}</div><h3>${esc(e.subject)}</h3></div></div>
       <div class="msg">${esc(e.body)}<small>${esc(e.name)} · ${e.age}</small></div>
       <div class="form" style="margin-top:16px">
-        <label class="f">Assigned to<select id="eAs"><option>Becky Hall</option><option>Emma Clarke</option><option>Sam Patel</option><option>Phil</option></select></label>
+        <label class="f">Assigned to<select id="eAs"><option>Kerry Doyle</option><option>Jo Bennett</option><option>Sam Hodgson</option><option>Matt</option></select></label>
         <label class="f">Reply<textarea id="eRe">Hi ${esc(e.name.split(' ')[0])}, thank you for getting in touch. </textarea></label>
         <div class="hrow"><button class="btn navy" data-a="reply" data-id="${e.id}">${ico('send',18)} Send reply</button><button class="btn ghost" data-a="toast" data-m="Reminder set for tomorrow at 9am.">Remind me tomorrow</button></div>
         <p class="note">${ico('info',16)} The reply is sent by email and saved to this customer's communication history.</p></div></div>
@@ -847,10 +847,10 @@ cust(){
         <div class="card"><div class="ch"><h3>Communication history</h3></div>
           <div class="row"><div class="av g">${ico('mail',16)}</div><div class="grow"><b>Absence email: 2 missed lessons</b><div class="sub">Automatic · 4 Nov 11:30</div></div>${pill('Opened','green')}</div>
           <div class="row"><div class="av g">${ico('mail',16)}</div><div class="grow"><b>Failed payment notice</b><div class="sub">Automatic · 1 Nov 14:02</div></div>${pill('Delivered','blue')}</div>
-          <div class="row"><div class="av">${ico('phone',16)}</div><div class="grow"><b>Phone call logged by Becky Hall</b><div class="sub">"Will update bank details this week" · 28 Oct</div></div></div></div>
+          <div class="row"><div class="av">${ico('phone',16)}</div><div class="grow"><b>Phone call logged by Kerry Doyle</b><div class="sub">"Will update bank details this week" · 28 Oct</div></div></div></div>
         <div class="card"><div class="ch"><h3>Recent activity</h3></div>
           <div class="row"><div class="grow">Retry 3 of 3 failed</div><span class="sub">1 Nov</span></div>
-          <div class="row"><div class="grow">Mia moved to Juniors Stage 5 by Sam Patel</div><span class="sub">9 Oct</span></div>
+          <div class="row"><div class="grow">Mia moved to Juniors Stage 5 by Sam Hodgson</div><span class="sub">9 Oct</span></div>
           <div class="row"><div class="grow">Medical information confirmed by parent</div><span class="sub">2 Sep</span></div></div>
       </div></div>`};
   }
@@ -883,14 +883,14 @@ comms(){
         <div class="two"><label class="f">Venue<select id="cV" data-in="aud"><option>All</option><option>Whitley Bay</option><option>Whitley Bay</option></select></label>
         <label class="f">Day<select id="cD" data-in="aud"><option>All</option><option>Monday</option><option>Wednesday</option><option>Saturday</option></select></label>
         <label class="f">Class<select id="cC" data-in="aud"><option>All</option><option>Pre-school Toddlers</option><option>Juniors Stage 4</option><option>Juniors Stage 5</option></select></label>
-        <label class="f">Teacher<select id="cT" data-in="aud"><option>All</option><option>Jake Robson</option><option>Hannah Reid</option><option>Owen Scott</option></select></label></div>
+        <label class="f">Teacher<select id="cT" data-in="aud"><option>All</option><option>Callum Nixon</option><option>Amy Dobson</option><option>Liam Charlton</option></select></label></div>
         <label class="f">Template<select id="cTpl" data-in="tpl"><option>Class cancelled</option><option>Term reminder</option><option>Blank message</option></select></label>
         <label class="f">Subject<input type="text" id="cSub" data-in="prev" value="Change to {swimmer_name}'s lesson"></label>
         <label class="f">Message<textarea id="cBody" data-in="prev" style="min-height:140px">Hi {parent_name}, unfortunately {swimmer_name}'s {class} lesson at {lesson_time} this Saturday is cancelled. We have added a credit to your account. Sorry for the inconvenience.</textarea></label>
         <p class="sub">Personal details: {parent_name} {swimmer_name} {class} {lesson_time}</p>
         <div class="hrow"><button class="btn navy" data-a="sendBulk">${ico('send',18)} Send to <span id="audN">1,102</span> parents</button><button class="btn ghost" data-a="toast" data-m="Test email sent to emma@thebay.example.">Send me a test</button></div></div></div>
     <div class="stack" style="gap:22px">
-      <div class="card"><div class="ch"><h3>Preview for Sarah Thompson</h3></div><div id="cPrev"></div></div>
+      <div class="card"><div class="ch"><h3>Preview for Claire Mitchell</h3></div><div id="cPrev"></div></div>
       
     </div>
   </div>
@@ -900,7 +900,7 @@ comms(){
 },
 tasks(){
   const f=S.taskF,list=S.tasks.filter(t=>f==='all'||(f==='mine'&&t.who===ME())||(f==='over'&&t.due==='Overdue')||(f==='done'&&t.st==='Done'));
-  const people=['Phil','Emma Clarke','Becky Hall','Sam Patel'];
+  const people=['Matt','Jo Bennett','Kerry Doyle','Sam Hodgson'];
   return {eb:'Tasks',h:'Admin tasks',sub:'Assign work, set deadlines and hand tasks over when someone is away.',body:`
   <div class="ch"><div class="seg">${[['all','All'],['mine','Mine'],['over','Overdue'],['done','Done']].map(x=>`<button class="${f===x[0]?'on':''}" data-a="taskF" data-f="${x[0]}">${x[1]}</button>`).join('')}</div><button class="btn" data-a="taskModal">${ico('plus',18)} New task</button></div>
   <div class="card">${list.length?list.map(t=>`<div class="row"><div class="av ${t.who===ME()?'y':''}" title="${t.who}">${ini(t.who)}</div><div class="grow" style="cursor:pointer" data-a="openTask" data-id="${t.id}"><b>${esc(t.t)}</b><div class="sub">${t.who} · due ${t.due} · ${t.c.length} comment${t.c.length===1?'':'s'}</div></div>${pill(t.pri,t.pri==='High'?'red':t.pri==='Medium'?'amber':'grey')}
@@ -915,13 +915,13 @@ staff(){
   const tabs=[['team','Team'],['cover','Cover'],['quals','Qualifications'],['reqs','Holiday requests'],['rota','Rota']];
   let b='';
   if(t==='team') b=teamHTML();
-  if(t==='cover') b=`${S.overdueReg?`<div class="alert t-amber">${ico('check')}<div class="grow"><b>Jake Robson has not completed a register.</b> Juniors Stage 1, Tue 3 Nov, 17:00. An automatic reminder was sent this morning.</div><button class="btn sm navy" data-a="toast" data-m="Reminder sent to Jake Robson.">Remind again</button></div>`:''}
+  if(t==='cover') b=`${S.overdueReg?`<div class="alert t-amber">${ico('check')}<div class="grow"><b>Callum Nixon has not completed a register.</b> Juniors Stage 1, Tue 3 Nov, 17:00. An automatic reminder was sent this morning.</div><button class="btn sm navy" data-a="toast" data-m="Reminder sent to Callum Nixon.">Remind again</button></div>`:''}
     <div class="card"><div class="ch"><h3>Classes needing cover</h3><button class="btn sm" data-a="absStaffModal">${ico('plus',16)} Record staff absence</button></div>
-    ${S.cover.map(c=>`<div class="row"><div class="grow"><b>${c.cls}</b> · ${c.time}<div class="sub">${c.venue} · ${c.sw} swimmers · ${c.out}</div></div>${c.to?pill('Covered by '+c.to,'green'):`<select id="cv${c.id}" style="width:auto" aria-label="Cover teacher"><option>Jake Robson (free)</option><option>Priya Nair (free)</option><option>Ellie Marsh (1 clash)</option></select><label class="chk" style="font-size:14px"><input type="checkbox" id="cvt${c.id}"> Rest of term</label><button class="btn sm navy" data-a="assign" data-id="${c.id}">Assign</button>`}</div>`).join('')}</div>`;
+    ${S.cover.map(c=>`<div class="row"><div class="grow"><b>${c.cls}</b> · ${c.time}<div class="sub">${c.venue} · ${c.sw} swimmers · ${c.out}</div></div>${c.to?pill('Covered by '+c.to,'green'):`<select id="cv${c.id}" style="width:auto" aria-label="Cover teacher"><option>Callum Nixon (free)</option><option>Nisha Rana (free)</option><option>Ellie Brannigan (1 clash)</option></select><label class="chk" style="font-size:14px"><input type="checkbox" id="cvt${c.id}"> Rest of term</label><button class="btn sm navy" data-a="assign" data-id="${c.id}">Assign</button>`}</div>`).join('')}</div>`;
   if(t==='quals') b=`<div class="card"><div class="ch"><h3>Qualifications and renewals</h3><span class="sub">Teachers upload certificates to their own profile</span></div><div class="tbl"><table class="rt"><thead><tr><th>Teacher</th><th>Qualification</th><th>Expires</th><th>Status</th><th></th></tr></thead><tbody>
     ${S.staff.map(s=>`<tr><td><b>${s.n}</b></td><td>${s.q}</td><td>${s.exp}</td><td>${s.st==='green'?pill('Valid','green'):s.st==='amber'?pill('Renew within 30 days','amber'):pill('Expires in 8 days','red')}</td><td>${s.st!=='green'?`<button class="btn sm ghost" data-a="toast" data-m="Renewal reminder sent to ${s.n}.">Send reminder</button>`:`<button class="btn sm ghost" data-a="toast" data-m="Opening certificate PDF.">View certificate</button>`}</td></tr>`).join('')}</tbody></table></div></div>`;
   if(t==='reqs') b=`<div class="card"><div class="ch"><h3>Holiday and availability requests</h3></div>${S.hols.map(h=>`<div class="row"><div class="av">${ini(h.n)}</div><div class="grow"><b>${esc(h.n)}</b><div class="sub">${esc(h.dates)}${h.note?' · '+esc(h.note):''}</div></div>${h.st==='Pending'?`<button class="btn sm navy" data-a="hol" data-id="${h.id}" data-s="Approved">Approve</button><button class="btn sm ghost" data-a="hol" data-id="${h.id}" data-s="Declined">Decline</button>`:pill(h.st,h.st==='Approved'?'green':'red')}</div>`).join('')}</div>`;
-  if(t==='rota'){const days=['Mon 2','Tue 3','Wed 4','Thu 5','Fri 6','Sat 7','Sun 8'];const R={'Jake Robson':['15:30–19:00','16:00–19:00','16:00–18:30','','','08:30–13:00',''],'Hannah Reid':['09:00–12:30','','09:00–12:30','SICK','SICK','',''],'Owen Scott':['','15:30–19:00','','15:30–19:00','','HOLIDAY','HOLIDAY'],'Priya Nair':['','09:00–12:30','','','09:00–14:00','08:30–13:00','09:00–12:00'],'Ellie Marsh':['15:30–19:00','','15:30–19:00','','15:30–18:00','','09:00–12:00']};
+  if(t==='rota'){const days=['Mon 2','Tue 3','Wed 4','Thu 5','Fri 6','Sat 7','Sun 8'];const R={'Callum Nixon':['15:30–19:00','16:00–19:00','16:00–18:30','','','08:30–13:00',''],'Amy Dobson':['09:00–12:30','','09:00–12:30','SICK','SICK','',''],'Liam Charlton':['','15:30–19:00','','15:30–19:00','','HOLIDAY','HOLIDAY'],'Nisha Rana':['','09:00–12:30','','','09:00–14:00','08:30–13:00','09:00–12:00'],'Ellie Brannigan':['15:30–19:00','','15:30–19:00','','15:30–18:00','','09:00–12:00']};
     b=`<div class="card"><div class="ch"><h3>This week · 2 to 8 November</h3><div class="hrow">${pill('Sick','red')} ${pill('Holiday','purple')}</div></div><div class="tbl"><table class="rota"><thead><tr><th>Teacher</th>${days.map(d=>`<th>${d}</th>`).join('')}</tr></thead><tbody>${Object.entries(R).map(([n,r])=>`<tr><td><b>${n}</b></td>${r.map(x=>`<td>${x==='SICK'?'<span class="shift t-red">Sick</span>':x==='HOLIDAY'?'<span class="shift t-purple">Holiday</span>':x?`<span class="shift t-blue">${x}</span>`:''}</td>`).join('')}</tr>`).join('')}</tbody></table></div></div>`;}
   return {eb:'Staff',h:'Teachers and staff',sub:'Add staff, arrange cover, track qualifications and approve holidays.',body:`<div class="utabs">${tabs.map(x=>`<button class="${t===x[0]?'on':''}" data-a="staffTab" data-t="${x[0]}">${x[1]}</button>`).join('')}</div>${b}`};
 },
@@ -931,12 +931,12 @@ reports(){
   const y=v=>pt+(H-pt-pb)*(1-v/max);
   const svg=`<svg class="chart" viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Income by month in thousands of pounds">${[0,20,40,60].map(v=>`<line x1="${pl}" x2="${W}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${pl-8}" y="${y(v)+4}" text-anchor="end">£${v}k</text>`).join('')}
     ${inc.map((d,i)=>{const x=pl+gap/2+i*(bw+gap);return `<rect x="${x}" y="${y(d[1])}" width="${bw}" height="${H-pb-y(d[1])}" rx="8" fill="${i===inc.length-1?'var(--yellow)':'var(--teal)'}"/><text class="lbl" x="${x+bw/2}" y="${y(d[1])-7}" text-anchor="middle">£${d[1]}k</text><text x="${x+bw/2}" y="${H-8}" text-anchor="middle">${d[0]}${i===inc.length-1?' (so far)':''}</text>`}).join('')}</svg>`;
-  const occ=[['Pre-school Babies',92],['Pre-school Toddlers',88],['Pre-school Pre-school',95],['Juniors 1 to 4',84],['Juniors 5 to 10',71],['Junior SwimFit',63]];
+  const occ=[['Pre-school Babies',92],['Pre-school Toddlers',88],['Pre-school Pre-school',95],['Juniors 1 to 4',84],['Juniors 5 to 10',71],['Junior fitness',63]];
   return {eb:'Reports',h:'Reports and business overview',sub:'Choose filters to build any report, then download it as a spreadsheet.',body:`
   <div class="card"><div class="hrow">
     <select id="rT" style="width:auto" aria-label="Term"><option>Autumn term 2026</option><option>Summer term 2026</option><option>Academic year 2025/26</option></select>
     <select id="rV" style="width:auto" aria-label="Venue"><option>Both venues</option><option>Whitley Bay</option><option>Whitley Bay</option></select>
-    <select id="rP" style="width:auto" aria-label="Programme"><option>All programmes</option><option>Pre-school Babies</option><option>Pre-school Juniors</option></select>
+    <select id="rP" style="width:auto" aria-label="Programme"><option>All programmes</option><option>Pre-school Babies</option><option>Juniors</option></select>
     <button class="btn sm navy" data-a="toast" data-m="Report updated.">Apply</button><button class="btn sm ghost" data-a="toast" data-m="Report downloaded as a CSV file.">Download CSV</button></div></div>
   <div class="kpis"><div class="kpi"><span>New swimmers</span><b>64</b><em>this term</em></div><div class="kpi"><span>Cancellations</span><b>23</b><span>1.8% of swimmers</span></div><div class="kpi"><span>Class transfers</span><b>22</b><span>this term</span></div><div class="kpi"><span>Returning swimmers</span><b>9</b><span>rejoined this term</span></div></div>
   <div class="grid g2">
@@ -953,7 +953,7 @@ reports(){
       <tr><td><b>Oscar Hill</b></td><td>Pre-school Toddlers</td><td>2 in a row</td><td>${pill('Email sent 1 Nov','blue')}</td></tr>
       <tr><td><b>Lily Shaw</b></td><td>Juniors Stage 7</td><td>3 of last 5</td><td><button class="btn sm ghost" data-a="toast" data-m="Call added to Becky's task list.">Call parent</button></td></tr></tbody></table></div></div>
     <div class="card"><div class="ch"><h3>Teachers</h3><span class="sub">This term</span></div><div class="tbl"><table class="rt"><thead><tr><th>Teacher</th><th class="num">Classes</th><th class="num">Registers done</th><th class="num">Badges awarded</th></tr></thead><tbody>
-      ${[['Jake Robson',96,'98%',41],['Hannah Reid',88,'100%',35],['Owen Scott',72,'94%',27],['Priya Nair',64,'100%',30],['Ellie Marsh',58,'91%',19]].map(r=>`<tr><td><b>${r[0]}</b></td><td class="num">${r[1]}</td><td class="num">${r[2]}</td><td class="num">${r[3]}</td></tr>`).join('')}</tbody></table></div></div>
+      ${[['Callum Nixon',96,'98%',41],['Amy Dobson',88,'100%',35],['Liam Charlton',72,'94%',27],['Nisha Rana',64,'100%',30],['Ellie Brannigan',58,'91%',19]].map(r=>`<tr><td><b>${r[0]}</b></td><td class="num">${r[1]}</td><td class="num">${r[2]}</td><td class="num">${r[3]}</td></tr>`).join('')}</tbody></table></div></div>
   </div>`};
 },
 log(){
@@ -1013,7 +1013,7 @@ function logRows(){
 /* ---------------- teacher views ---------------- */
 const T={
 today(){
-  return {eb:'Teacher · Jake Robson',h:'Hi Jake',sub:'Wednesday 4 November · 2 classes at Whitley Bay',body:`
+  return {eb:'Teacher · Callum Nixon',h:'Hi Jake',sub:'Wednesday 4 November · 2 classes at Whitley Bay',body:`
   ${S.overdueReg?`<div class="alert t-amber">${ico('alert')}<div class="grow"><b>One register is overdue.</b> Juniors Stage 1, Tuesday 3 November at 17:00.</div><button class="btn sm navy" data-a="doneOverdue">Complete it now</button></div>`:''}
   ${S.annc.map(a=>`<div class="alert t-blue">${ico('bell')}<div class="grow"><b>${esc(a[0])}:</b> ${esc(a[1])}</div><span class="sub">${a[2]}</span></div>`).join('')}
   <div class="grid g2">${S.classes.map((c,i)=>`<div class="card"><div class="ch"><div><div class="eb">${c.time} · ${c.venue}</div><h3>${c.name}</h3></div>${c.done?pill('Register done','green'):pill(c.sw.length+' swimmers','blue')}</div>
@@ -1052,7 +1052,7 @@ time(){
     <div class="card"><div class="ch"><h3>November timesheet</h3><button class="btn sm ghost" data-a="toast" data-m="Timesheet downloaded as a PDF.">Download</button></div><div class="tbl"><table class="rt"><thead><tr><th>Date</th><th>Classes</th><th class="num">Hours</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td class="num">${r[2]}</td></tr>`).join('')}<tr><td>Mon 21 Dec</td><td>${pill('Holiday','purple')}</td><td class="num">0.0</td></tr></tbody></table></div></div>
     <div class="stack" style="gap:22px">
       <div class="card"><div class="ch"><h3>Request holiday</h3></div><div class="form"><div class="two"><label class="f">From<input type="date" id="hF" value="2026-12-28"></label><label class="f">To<input type="date" id="hT" value="2026-12-30"></label></div><label class="f">Note (optional)<input type="text" id="hN" placeholder="For example: family visit"></label><div><button class="btn navy" data-a="reqHol">Send request</button></div></div></div>
-      <div class="card"><div class="ch"><h3>Spring term availability</h3></div><div class="hrow">${['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map((d,i)=>`<label class="chk" style="border:1.5px solid var(--line);border-radius:12px;padding:8px 12px"><input type="checkbox" ${[0,1,2,5].includes(i)?'checked':''}> ${d}</label>`).join('')}</div><button class="btn sm navy" style="margin-top:14px" data-a="toast" data-m="Availability sent to Emma for approval.">Submit availability</button></div>
+      <div class="card"><div class="ch"><h3>Spring term availability</h3></div><div class="hrow">${['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map((d,i)=>`<label class="chk" style="border:1.5px solid var(--line);border-radius:12px;padding:8px 12px"><input type="checkbox" ${[0,1,2,5].includes(i)?'checked':''}> ${d}</label>`).join('')}</div><button class="btn sm navy" style="margin-top:14px" data-a="toast" data-m="Availability sent to Jo for approval.">Submit availability</button></div>
     </div>
   </div>`};
 },
@@ -1121,7 +1121,7 @@ const ACT={
   bell(){
     const items={parent:[!S.card.updated&&['card',"Your card ending "+S.card.last4+" expires this month",'pay'],...S.kids.filter(k=>k.medUpdated.includes('2025')).map(k=>['drop',`Please check ${k.name}'s medical information`,'acct']),...S.reports.filter(r=>!r.read).map(r=>['doc',`New lesson report for ${kidById(r.kid).name}`,'reports']),...S.certs.filter(c=>c.isNew).map(c=>['star',`New certificate: ${c.title}`,'reports']),['star','Olivia achieved a new skill: tread water for 30 seconds','journey'],['chat','New reply from Becky, THE BAY team','msgs']],
       admin:[['pound',S.failed.length+' failed payments to chase','pay'],['chat',S.enq.length+' enquiries waiting for a reply','inbox'],['arrow',pending().length+' class change requests to approve','dash'],['users',S.cover.filter(c=>!c.to).length+' classes need cover','staff'],['list','Becky commented on "Call parents affected by the Whitley Bay closure"','tasks']],
-      teacher:[S.overdueReg&&['alert','Register overdue: Juniors Stage 1, Tue 17:00','today'],['bell','New announcement from Emma Clarke','today'],['chat','New handover note from Hannah Reid','notes']]}[S.role].filter(Boolean);
+      teacher:[S.overdueReg&&['alert','Register overdue: Juniors Stage 1, Tue 17:00','today'],['bell','New announcement from Jo Bennett','today'],['chat','New handover note from Amy Dobson','notes']]}[S.role].filter(Boolean);
     modal('Notifications',`<div>${items.map(i=>`<div class="row" style="cursor:pointer" data-a="go" data-v="${i[2]}"><div class="av">${ico(i[0],18)}</div><div class="grow">${esc(i[1])}</div>${ico('arrow',16)}</div>`).join('')}</div>`);
   },
   kid(d){ S.kid=d.k; render(); },
@@ -1131,7 +1131,7 @@ const ACT={
     modal('Report an absence',`<div class="form"><label class="f">Which lesson?<select id="abL">${opts}</select></label><label class="f">Reason<select id="abR"><option>Holiday</option><option>Illness</option><option>Other</option></select></label><label class="f">Anything we should know? (optional)<textarea id="abN"></textarea></label><p class="note">${ico('info',16)} The teacher sees this on their register, and lessons missed for illness can be made up.</p></div>`,`<button class="btn navy" data-a="absSend">Tell the team</button><button class="btn ghost" data-a="close">Cancel</button>`);
     if(d.k){const s=$('#abL');const o=[...s.options].find(o=>o.value.startsWith(d.k));if(o)s.value=o.value}
   },
-  absSend(){ const [id,dt]=val('abL').split('|'),k=kidById(id); if(absent(k,dt)){toast('That absence is already reported.');return} S.absences.push({sw:k.full,date:dt,reason:val('abR'),cls:k.cls}); logIt('Sarah Thompson','Booking',`Reported ${k.name} absent on ${dt} (${val('abR')})`); close(); render(); toast(`Thanks. ${k.teacher} knows ${k.name} will be away on ${dt}.`); },
+  absSend(){ const [id,dt]=val('abL').split('|'),k=kidById(id); if(absent(k,dt)){toast('That absence is already reported.');return} S.absences.push({sw:k.full,date:dt,reason:val('abR'),cls:k.cls}); logIt('Claire Mitchell','Booking',`Reported ${k.name} absent on ${dt} (${val('abR')})`); close(); render(); toast(`Thanks. ${k.teacher} knows ${k.name} will be away on ${dt}.`); },
   changeModal(d){
     const k=kidById(d.k||'olivia');
     modal('Request a class change',`<div class="form"><label class="f">Swimmer<select id="chK" data-in="chKid">${S.kids.map(x=>`<option value="${x.id}" ${x.id===k.id?'selected':''}>${x.name} · now in ${x.cls}, ${x.day} ${x.time}</option>`).join('')}</select></label><div class="stack" id="chO">${chOpts(k)}</div><p class="note">${ico('info',16)} The team checks every request. Your booking only moves once it is approved.</p></div>`,`<button class="btn navy" data-a="chSend">Send request</button><button class="btn ghost" data-a="close">Cancel</button>`);
@@ -1140,7 +1140,7 @@ const ACT={
     const k=kidById(val('chK')),c=document.querySelector('input[name=chO]:checked'); if(!c){toast('Choose a class first.');return}
     const [label,sp]=[c.value,+c.dataset.sp];
     if(sp===0){S.waits.push({kid:k.name,cls:label,pos:'3 of 3',offered:false});close();render();toast(`${k.name} is on the waiting list. We will email you when a space opens.`);return}
-    S.changeReqs.unshift({id:Date.now(),parent:'Sarah Thompson',sw:k.full,from:`${k.cls} · ${k.day.slice(0,3)} ${k.time}`,to:label,status:'Pending',date:'4 Nov'});
+    S.changeReqs.unshift({id:Date.now(),parent:'Claire Mitchell',sw:k.full,from:`${k.cls} · ${k.day.slice(0,3)} ${k.time}`,to:label,status:'Pending',date:'4 Nov'});
     close(); S.view='lessons'; render(); toast('Request sent. The team will confirm within 2 working days.');
   },
   inviteModal(){
@@ -1161,12 +1161,12 @@ const ACT={
   payDo(){ const items=[['Christmas crash course · Olivia',45],['Family swim · 4 people',16],['Pool sensory session · Alfie',8]],o=items[+document.querySelector('input[name=po]:checked').value]; S.payments.unshift(['4 Nov 2026',o[0],'Card',o[1],'Paid']); close(); render(); toast(`Payment of ${money(o[1])} taken. Your receipt is in your payment history.`); },
   receipt(d){ const p=S.payments[+d.i];
     modal('Receipt',`<div class="email"><div class="eh" style="display:flex;justify-content:space-between;align-items:center"><span class="logo" style="font-size:22px">THE <i>BAY</i></span><span style="color:var(--yellow);font:600 13px var(--display);letter-spacing:1px">RECEIPT</span></div><div class="eb2">
-      <div class="row"><span class="grow sub">Receipt number</span><b>PP-2026-${4810+(+d.i)}</b></div><div class="row"><span class="grow sub">Date</span><b>${p[0]}</b></div><div class="row"><span class="grow sub">Paid by</span><b>Sarah Thompson</b></div><div class="row"><span class="grow sub">For</span><b>${esc(p[1])}</b></div><div class="row"><span class="grow sub">Method</span><b>${p[2]}</b></div><div class="row"><span class="grow sub">Amount</span><b style="font-size:20px">${p[3]<0?'−'+money(-p[3]):money(p[3])}</b></div></div>
+      <div class="row"><span class="grow sub">Receipt number</span><b>PP-2026-${4810+(+d.i)}</b></div><div class="row"><span class="grow sub">Date</span><b>${p[0]}</b></div><div class="row"><span class="grow sub">Paid by</span><b>Claire Mitchell</b></div><div class="row"><span class="grow sub">For</span><b>${esc(p[1])}</b></div><div class="row"><span class="grow sub">Method</span><b>${p[2]}</b></div><div class="row"><span class="grow sub">Amount</span><b style="font-size:20px">${p[3]<0?'−'+money(-p[3]):money(p[3])}</b></div></div>
       <div class="ef">THE BAY · Whitley Bay, North Tyneside</div></div>`,`<button class="btn navy" data-a="toast" data-m="Receipt saved as a PDF.">Download PDF</button>`); },
   medModal(d){ const k=kidById(d.k);
     modal(`${k.name}'s medical information`,`<div class="form"><div class="f">Does ${k.name} have any medical conditions, allergies or additional needs?</div><div class="stack"><label class="opt"><input type="radio" name="md" value="No" ${k.medical==='No'?'checked':''}><span class="grow">No</span></label><label class="opt"><input type="radio" name="md" value="Yes" ${k.medical==='Yes'?'checked':''}><span class="grow">Yes</span></label></div>
     <label class="f">Details for the teacher<textarea id="mdN">${esc(k.medNote)}</textarea></label><p class="note">${ico('lock',16)} Only staff who need it can see this. Last updated ${k.medUpdated}.</p></div>`,`<button class="btn navy" data-a="medSave" data-k="${k.id}">Confirm details</button>`); },
-  medSave(d){ const k=kidById(d.k); k.medical=document.querySelector('input[name=md]:checked').value; k.medNote=val('mdN'); k.medUpdated='4 Nov 2026'; logIt('Sarah Thompson','Account',`Confirmed medical information for ${k.full}`); close(); render(); toast(`Thanks. ${k.name}'s medical information is up to date.`); },
+  medSave(d){ const k=kidById(d.k); k.medical=document.querySelector('input[name=md]:checked').value; k.medNote=val('mdN'); k.medUpdated='4 Nov 2026'; logIt('Claire Mitchell','Account',`Confirmed medical information for ${k.full}`); close(); render(); toast(`Thanks. ${k.name}'s medical information is up to date.`); },
   savePrefs(){ S.prefs={email:$('#pE').checked,sms:$('#pS').checked,offers:$('#pO').checked}; toast('Contact preferences saved.'); },
   assessModal(){
     modal('Add a swimmer',`<p class="sub">A few questions help us suggest the right class.</p><div class="form">
@@ -1177,18 +1177,18 @@ const ACT={
       <label class="f">Are they happy to put their face in the water?<select id="asF"><option>Not yet</option><option selected>Yes</option></select></label>
       <div id="asOut"></div></div>`,`<button class="btn navy" data-a="assess">See our suggestion</button>`); },
   assess(){ const a=val('asA'),d=val('asD'),n=val('asN')||'your swimmer'; let r='Pre-school Babies';
-    if(a.startsWith('18'))r='Pre-school Toddlers'; else if(a.startsWith('3'))r='Pre-school Pre-school'; else if(a.startsWith('School'))r=d==='Not yet'?'Pre-school Juniors Stage 1':d.startsWith('About')?'Pre-school Juniors Stage 2':d.startsWith('10')?'Pre-school Juniors Stage 3':'Pre-school Juniors Stage 5';
+    if(a.startsWith('18'))r='Pre-school Toddlers'; else if(a.startsWith('3'))r='Pre-school Pre-school'; else if(a.startsWith('School'))r=d==='Not yet'?'Juniors Stage 1':d.startsWith('About')?'Juniors Stage 2':d.startsWith('10')?'Juniors Stage 3':'Juniors Stage 5';
     $('#asOut').innerHTML=`<div class="alert t-green">${ico('star')}<div class="grow"><b>We suggest ${r} for ${esc(n)}.</b> A teacher checks this in the first lesson and can move them if needed.</div></div><button class="btn" data-a="close" style="justify-self:start">Find a ${r} class</button>`; },
-  sendMsg(){ const b=val('mBody').trim(); if(!b){toast('Write a message first.');return} const t=val('mTopic'); S.thread.push({me:true,t:b,d:'Wed 4 Nov, '+new Date().toTimeString().slice(0,5)}); S.enq.unshift({id:Date.now(),name:'Sarah Thompson',subject:t,src:'Parent account',age:'just now',hrs:0,body:b}); render(); toast('Message sent to the THE BAY team.'); },
-  acceptSpace(){ const w=S.waits[0]; S.waits.shift(); S.changeReqs.unshift({id:Date.now(),parent:'Sarah Thompson',sw:'Alfie Thompson',from:'Pre-school Toddlers · Wed 10:15',to:w.cls,status:'Approved',date:'4 Nov'}); const k=kidById('alfie'); k.day='Saturday';k.time='09:00';k.venue='Whitley Bay';k.dates=['Sat 7 Nov','Sat 14 Nov','Sat 21 Nov','Sat 28 Nov'];delete S.closed['alfie|Wed 18 Nov']; logIt('Sarah Thompson','Booking','Accepted waiting list space for Alfie: Pre-school Toddlers, Sat 09:00'); if(!S.waits.length)S.waits.push({kid:'Olivia',cls:'Juniors Stage 4 · Sat 11:00 · Whitley Bay',pos:'1 of 2',offered:false}); render(); toast('Done. Alfie is booked into Saturdays at 9am from 7 November.'); },
+  sendMsg(){ const b=val('mBody').trim(); if(!b){toast('Write a message first.');return} const t=val('mTopic'); S.thread.push({me:true,t:b,d:'Wed 4 Nov, '+new Date().toTimeString().slice(0,5)}); S.enq.unshift({id:Date.now(),name:'Claire Mitchell',subject:t,src:'Parent account',age:'just now',hrs:0,body:b}); render(); toast('Message sent to the THE BAY team.'); },
+  acceptSpace(){ const w=S.waits[0]; S.waits.shift(); S.changeReqs.unshift({id:Date.now(),parent:'Claire Mitchell',sw:'Alfie Mitchell',from:'Pre-school Toddlers · Wed 10:15',to:w.cls,status:'Approved',date:'4 Nov'}); const k=kidById('alfie'); k.day='Saturday';k.time='09:00';k.venue='Whitley Bay';k.dates=['Sat 7 Nov','Sat 14 Nov','Sat 21 Nov','Sat 28 Nov'];delete S.closed['alfie|Wed 18 Nov']; logIt('Claire Mitchell','Booking','Accepted waiting list space for Alfie: Pre-school Toddlers, Sat 09:00'); if(!S.waits.length)S.waits.push({kid:'Olivia',cls:'Juniors Stage 4 · Sat 11:00 · Whitley Bay',pos:'1 of 2',offered:false}); render(); toast('Done. Alfie is booked into Saturdays at 9am from 7 November.'); },
   /* admin */
   appr(d){ const r=S.changeReqs.find(x=>x.id==d.id); r.status=d.s; logIt(ME(),'Booking',`${d.s} class change for ${r.sw}: ${r.to}`); render(); toast(`${d.s}. ${r.parent} has been emailed.`); },
   hol(d){ const h=S.hols.find(x=>x.id==d.id); h.st=d.s; logIt(ME(),'Staff',`${d.s} holiday for ${h.n} (${h.dates})`); render(); toast(`${d.s}. ${h.n} has been told.`); },
-  offer(){ S.waits[0].offered=true; logIt(ME(),'Booking','Offered waiting list space to Sarah Thompson for Alfie'); render(); toast('Space offered to Sarah Thompson and held for 48 hours. Switch to Parent to accept it.'); },
+  offer(){ S.waits[0].offered=true; logIt(ME(),'Booking','Offered waiting list space to Claire Mitchell for Alfie'); render(); toast('Space offered to Claire Mitchell and held for 48 hours. Switch to Parent to accept it.'); },
   teamSend(){ const t=val('teamMsg').trim(); if(!t)return; S.team.push({who:ME(),t,d:new Date().toTimeString().slice(0,5)}); render(); },
   announce(){ const t=val('anBody').trim(); if(!t){toast('Write the announcement first.');return} S.annc.unshift([ME(),t,'4 Nov']); render(); toast(`Posted to ${val('anTo').toLowerCase()}. They see it when they next log in.`); },
   openEnq(d){ S.openEnq=+d.id; render(); },
-  reply(d){ const e=S.enq.find(x=>x.id==d.id); S.enq=S.enq.filter(x=>x.id!=d.id); S.openEnq=null; if(e.name==='Sarah Thompson') S.thread.push({me:false,who:ME().split(' ')[0]+', THE BAY team',t:val('eRe'),d:'Wed 4 Nov, '+new Date().toTimeString().slice(0,5)}); logIt(ME(),'Email',`Replied to ${e.name}: ${e.subject}`); render(); toast(`Reply sent to ${e.name} and saved to their account.`); },
+  reply(d){ const e=S.enq.find(x=>x.id==d.id); S.enq=S.enq.filter(x=>x.id!=d.id); S.openEnq=null; if(e.name==='Claire Mitchell') S.thread.push({me:false,who:ME().split(' ')[0]+', THE BAY team',t:val('eRe'),d:'Wed 4 Nov, '+new Date().toTimeString().slice(0,5)}); logIt(ME(),'Email',`Replied to ${e.name}: ${e.subject}`); render(); toast(`Reply sent to ${e.name} and saved to their account.`); },
   openCust(d){ S.cust=d.id; render(); window.scrollTo({top:0,behavior:'smooth'}); },
   custBack(){ S.cust=null; render(); },
   flag(d){ S.flagDone[d.id]=1; const c=S.customers.find(x=>x.id===d.id); logIt(ME(),'Payment',`${d.m}`); render(); toast(d.m); },
@@ -1202,27 +1202,27 @@ const ACT={
   taskF(d){ S.taskF=d.f; render(); },
   openTask(d){ S.openTask=S.openTask===+d.id?null:+d.id; render(); },
   taskCom(d){ const t=S.tasks.find(x=>x.id==d.id),v=val('tc'+d.id).trim(); if(!v)return; t.c.push([ME(),v,'Just now']); render(); toast(`Comment posted. ${t.who} has been notified.`); },
-  taskModal(){ modal('New task',`<div class="form"><label class="f">Task<input type="text" id="ntT" placeholder="What needs doing?"></label><div class="two"><label class="f">Assign to<select id="ntW"><option>Becky Hall</option><option>Sam Patel</option><option>Emma Clarke</option><option>Phil</option></select></label><label class="f">Priority<select id="ntP"><option>High</option><option selected>Medium</option><option>Low</option></select></label></div><label class="f">Due<input type="date" id="ntD" value="2026-11-11"></label><label class="f">Notes<textarea id="ntN"></textarea></label></div>`,`<button class="btn navy" data-a="taskAdd">Create task</button>`); },
+  taskModal(){ modal('New task',`<div class="form"><label class="f">Task<input type="text" id="ntT" placeholder="What needs doing?"></label><div class="two"><label class="f">Assign to<select id="ntW"><option>Kerry Doyle</option><option>Sam Hodgson</option><option>Jo Bennett</option><option>Matt</option></select></label><label class="f">Priority<select id="ntP"><option>High</option><option selected>Medium</option><option>Low</option></select></label></div><label class="f">Due<input type="date" id="ntD" value="2026-11-11"></label><label class="f">Notes<textarea id="ntN"></textarea></label></div>`,`<button class="btn navy" data-a="taskAdd">Create task</button>`); },
   taskAdd(){ const t=val('ntT').trim(); if(!t){toast('Give the task a name.');return} const dd=new Date(val('ntD')); S.tasks.unshift({id:Date.now(),t,who:val('ntW'),pri:val('ntP'),due:isNaN(dd)?'No date':dd.getDate()+' '+dd.toLocaleString('en-GB',{month:'short'}),st:'To do',c:val('ntN')?[[ME(),val('ntN'),'Just now']]:[]}); close(); S.taskF='all'; render(); toast(`Task assigned to ${val('ntW')||'the team'}. They have been notified.`); },
   staffTab(d){ S.staffTab=d.t; render(); },
   assign(d){ const c=S.cover.find(x=>x.id==d.id),who=val('cv'+d.id).split(' (')[0],term=$('#cvt'+d.id).checked; c.to=who+(term?' for the rest of term':''); logIt(ME(),'Staff',`Assigned ${who} to cover ${c.cls}, ${c.time}${term?' for the rest of term':''}`); render(); toast(`${who} is covering ${c.cls}. Parents in the class have been told.`); },
-  absStaffModal(){ modal('Record staff absence',`<div class="form"><label class="f">Staff member<select><option>Ellie Marsh</option><option>Jake Robson</option><option>Priya Nair</option></select></label><div class="two"><label class="f">Type<select><option>Sickness</option><option>Planned absence</option><option>Other</option></select></label><label class="f">From<input type="date" value="2026-11-06"></label></div></div>`,`<button class="btn navy" data-a="absStaffSave">Save and find classes to cover</button>`); },
-  absStaffSave(){ S.cover.push({id:Date.now(),cls:'Juniors Stage 6',time:'Fri 6 Nov, 16:30',venue:'Whitley Bay',sw:10,out:'Ellie Marsh, sick',to:''}); close(); S.staffTab='cover'; render(); toast('Absence recorded. One class now needs cover.'); },
+  absStaffModal(){ modal('Record staff absence',`<div class="form"><label class="f">Staff member<select><option>Ellie Brannigan</option><option>Callum Nixon</option><option>Nisha Rana</option></select></label><div class="two"><label class="f">Type<select><option>Sickness</option><option>Planned absence</option><option>Other</option></select></label><label class="f">From<input type="date" value="2026-11-06"></label></div></div>`,`<button class="btn navy" data-a="absStaffSave">Save and find classes to cover</button>`); },
+  absStaffSave(){ S.cover.push({id:Date.now(),cls:'Juniors Stage 6',time:'Fri 6 Nov, 16:30',venue:'Whitley Bay',sw:10,out:'Ellie Brannigan, sick',to:''}); close(); S.staffTab='cover'; render(); toast('Absence recorded. One class now needs cover.'); },
   tone(d){ S.promo.tone=d.c; document.querySelectorAll('[data-a=tone]').forEach(b=>b.classList.toggle('on',b.dataset.c===d.c)); $('#promoPrev').innerHTML=promoHTML(S.promo); },
   pubPromo(){ logIt(ME(),'Content',`Published dashboard banner: ${S.promo.title}`); toast('Published. Switch to Parent to see it on the dashboard.'); },
   addNews(){ const t=val('nT').trim(); if(!t){toast('Add a headline first.');return} S.news.unshift([t,val('nX'),'4 Nov']); render(); toast('News posted to parent dashboards.'); },
   bulk(){ const n=document.querySelectorAll('.bulk:checked').length; logIt(ME(),'Progression',`Moved ${n} swimmers from Stage 2 to Stage 3`); toast(`${n} swimmers moved to Juniors Stage 3. Their parents have been emailed.`); },
   /* teacher */
-  doneOverdue(){ S.overdueReg=false; logIt('Jake Robson','Register','Completed the overdue register for Juniors Stage 1, Tue 17:00'); render(); toast('Overdue register completed.'); },
+  doneOverdue(){ S.overdueReg=false; logIt('Callum Nixon','Register','Completed the overdue register for Juniors Stage 1, Tue 17:00'); render(); toast('Overdue register completed.'); },
   openReg(d){ S.reg=+d.i; S.view='register'; render(); },
   att(d){ S.att[d.k]=d.v; render(); },
   allHere(){ S.classes[S.reg].sw.forEach((s,i)=>{const ab=S.absences.find(a=>a.sw===s[0]);S.att[S.reg+'-'+i]=ab?'a':'p'}); render(); },
-  saveReg(){ const c=S.classes[S.reg],m=c.sw.filter((s,i)=>S.att[S.reg+'-'+i]).length; if(m<c.sw.length){toast(`Mark all ${c.sw.length} swimmers before saving.`);return} c.done=true; logIt('Jake Robson','Register',`Completed the register for ${c.name}, Wed ${c.time}`); render(); toast('Register saved.'); },
+  saveReg(){ const c=S.classes[S.reg],m=c.sw.filter((s,i)=>S.att[S.reg+'-'+i]).length; if(m<c.sw.length){toast(`Mark all ${c.sw.length} swimmers before saving.`);return} c.done=true; logIt('Callum Nixon','Register',`Completed the register for ${c.name}, Wed ${c.time}`); render(); toast('Register saved.'); },
   awardModal(d){ const sk=['Front crawl for 10 metres','Backstroke for 10 metres','Breaststroke kick for 10 metres','Tread water for 30 seconds','Surface dive to collect an object','Swim 25 metres, any stroke'];
     modal(`Skills for ${esc(d.n)}`,`<p class="sub">Tick the skills achieved today. The parent sees them in the badge tracker.</p><div class="stack">${sk.map((s,i)=>`<label class="chk" style="padding:4px 0"><input type="checkbox" class="aw" ${i<2?'checked disabled':''}> ${s}${i<2?' <span class="sub">(already achieved)</span>':''}</label>`).join('')}</div>`,`<button class="btn navy" data-a="awardSave" data-n="${esc(d.n)}">Save skills</button>`); },
-  awardSave(d){ const n=document.querySelectorAll('.aw:checked:not(:disabled)').length; close(); if(!n){toast('No new skills ticked.');return} logIt('Jake Robson','Progression',`Recorded ${n} new skill${n>1?'s':''} for ${d.n}`); toast(`${n} skill${n>1?'s':''} saved for ${d.n}. Their parent has been told.`); },
-  reqHol(){ const f=new Date(val('hF')),t=new Date(val('hT')); const fmt=x=>isNaN(x)?'':x.getDate()+' '+x.toLocaleString('en-GB',{month:'short'}); S.hols.push({id:Date.now(),n:'Jake Robson',dates:fmt(f)+' to '+fmt(t),note:val('hN'),st:'Pending'}); toast('Holiday request sent to Emma. Switch to Admin to approve it.'); },
-  addNote(){ const t=val('hoN').trim(); if(!t)return; S.handover.unshift(['Jake Robson',t,'4 Nov']); render(); toast('Note posted for the team.'); }
+  awardSave(d){ const n=document.querySelectorAll('.aw:checked:not(:disabled)').length; close(); if(!n){toast('No new skills ticked.');return} logIt('Callum Nixon','Progression',`Recorded ${n} new skill${n>1?'s':''} for ${d.n}`); toast(`${n} skill${n>1?'s':''} saved for ${d.n}. Their parent has been told.`); },
+  reqHol(){ const f=new Date(val('hF')),t=new Date(val('hT')); const fmt=x=>isNaN(x)?'':x.getDate()+' '+x.toLocaleString('en-GB',{month:'short'}); S.hols.push({id:Date.now(),n:'Callum Nixon',dates:fmt(f)+' to '+fmt(t),note:val('hN'),st:'Pending'}); toast('Holiday request sent to Jo. Switch to Admin to approve it.'); },
+  addNote(){ const t=val('hoN').trim(); if(!t)return; S.handover.unshift(['Callum Nixon',t,'4 Nov']); render(); toast('Note posted for the team.'); }
 };
 function chOpts(k){return k.options.map((o,i)=>`<label class="opt"><input type="radio" name="chO" value="${esc(o[0])}" data-sp="${o[1]}" ${i===0?'checked':''}><span class="grow">${esc(o[0])}</span>${o[1]?pill(o[1]+' space'+(o[1]>1?'s':''),'green'):pill('Full · join waiting list','amber')}</label>`).join('')}
 
@@ -1294,18 +1294,18 @@ Object.assign(S,{
   me:{av:'char',char:'whale',bg:'#E1F3EF',photo:null},
   staffTab:'team',
   reports:[
-    {id:1,kid:'olivia',date:'Sat 24 Oct',cls:'Pre-school Juniors Stage 4',teacher:'Jake Robson',effort:5,skills:['Tread water','Breaststroke kick'],note:'Olivia nearly managed 30 seconds of treading water today. She is so close! Her breaststroke kick is getting stronger too. Next week we will keep working on turning her feet out.',home:'Practise breaststroke legs lying on the bed: feet turned out, then kick back and together.',read:false},
-    {id:2,kid:'alfie',date:'Wed 28 Oct',cls:'Pre-school Toddlers',teacher:'Hannah Reid',effort:4,skills:['Climbing out safely','Kicking with support'],note:'Alfie climbed out at the side all by himself today and was very proud. He loved the songs and kicked really well with support.',home:'Make bath time splashy: let him kick his legs while you hold him under his arms.',read:true},
-    {id:3,kid:'olivia',date:'Sat 17 Oct',cls:'Pre-school Juniors Stage 4',teacher:'Jake Robson',effort:4,skills:['Sitting dive'],note:'A great sitting dive into the deep end today. Olivia was nervous at first but tried it three times, and that is a Stage 4 skill ticked off.',home:'',read:true}],
+    {id:1,kid:'olivia',date:'Sat 24 Oct',cls:'Juniors Stage 4',teacher:'Callum Nixon',effort:5,skills:['Tread water','Breaststroke kick'],note:'Olivia nearly managed 30 seconds of treading water today. She is so close! Her breaststroke kick is getting stronger too. Next week we will keep working on turning her feet out.',home:'Practise breaststroke legs lying on the bed: feet turned out, then kick back and together.',read:false},
+    {id:2,kid:'alfie',date:'Wed 28 Oct',cls:'Pre-school Toddlers',teacher:'Amy Dobson',effort:4,skills:['Climbing out safely','Kicking with support'],note:'Alfie climbed out at the side all by himself today and was very proud. He loved the songs and kicked really well with support.',home:'Make bath time splashy: let him kick his legs while you hold him under his arms.',read:true},
+    {id:3,kid:'olivia',date:'Sat 17 Oct',cls:'Juniors Stage 4',teacher:'Callum Nixon',effort:4,skills:['Sitting dive'],note:'A great sitting dive into the deep end today. Olivia was nervous at first but tried it three times, and that is a Stage 4 skill ticked off.',home:'',read:true}],
   certs:[
     {id:1,kid:'olivia',title:'10 lessons in a row',sub:'Attendance star',date:'10 Oct 2026',by:'THE BAY team',claim:'none',code:'PP-4290',msg:''},
-    {id:2,kid:'olivia',title:'Stage 3 badge',sub:'Pre-school Juniors',date:'4 Jul 2026',by:'Jake Robson',claim:'collected',code:'PP-3817',msg:''},
-    {id:3,kid:'alfie',title:'Pre-school Babies graduate',sub:'Pre-school Babies',date:'2 Jul 2026',by:'Hannah Reid',claim:'none',code:'PP-3702',msg:''}],
+    {id:2,kid:'olivia',title:'Stage 3 badge',sub:'Juniors',date:'4 Jul 2026',by:'Callum Nixon',claim:'collected',code:'PP-3817',msg:''},
+    {id:3,kid:'alfie',title:'Pre-school Babies graduate',sub:'Pre-school Babies',date:'2 Jul 2026',by:'Amy Dobson',claim:'none',code:'PP-3702',msg:''}],
   rSel:0,rDraft:{},rSent:false,
   emTab:'campaigns',emF:'all',edit:null,mlQ:'',mlTag:'All',delId:null,confirmSend:false,prevMode:'desktop',tmp:null,
   brief:null,briefBusy:false
 });
-S.rClasses=[{name:'Pre-school Juniors Stage 4',when:'Sat 31 Oct, 09:30',sw:['Olivia Thompson','Harry Cole','Lily Shaw','Max Turner']},...S.classes.map(c=>({name:c.name,when:'Wed 4 Nov, '+c.time,sw:c.sw.map(s=>s[0])}))];
+S.rClasses=[{name:'Juniors Stage 4',when:'Sat 31 Oct, 09:30',sw:['Olivia Mitchell','Harry Cole','Lily Shaw','Max Turner']},...S.classes.map(c=>({name:c.name,when:'Wed 4 Nov, '+c.time,sw:c.sw.map(s=>s[0])}))];
 const LAYOUT={
   Newsletter:[{t:'img'},{t:'h',v:'Hi {parent_name}, here is what is on this month'},{t:'p',v:'Christmas crash courses, a new cafe menu and the date spring rebooking opens. Read on for everything happening at THE BAY.'},{t:'btn',v:'Read more'}],
   Announcement:[{t:'h',v:'Important: a change to {swimmer_name}\'s lesson'},{t:'p',v:'Hi {parent_name}, we wanted to let you know about a change to {class} at {lesson_time}.'},{t:'btn',v:'See the details'}],
@@ -1322,16 +1322,16 @@ S.campaigns=[
   {id:6,name:'Half-term family swims',subj:'Half-term family swims are booking fast',status:'Sent',when:'Sent 20 Oct, 12:15',aud:'Everyone subscribed',n:1198,sent:1191,fail:7,open:44,click:9,tpl:3},
   {id:7,name:'New autumn menu in the cafe',subj:'New autumn menu at the THE BAY cafe',status:'Sent',when:'Sent 9 Oct, 11:00',aud:'Everyone subscribed',n:1187,sent:1180,fail:7,open:38,click:6,tpl:1},
   {id:8,name:'Pool sensory sessions launch',subj:'New: pool sensory sessions at Whitley Bay',status:'Sent',when:'Sent 25 Sep, 09:30',aud:'Tagged: Babies and Toddlers',n:412,sent:410,fail:2,open:52,click:15,tpl:3}];
-S.subs=[['Sarah Thompson',['Current swimmer','Whitley Bay','Juniors','Toddlers'],'Subscribed','12 Sep 2025','Parent account'],['Daniel Price',['Current swimmer','Whitley Bay','Juniors'],'Subscribed','3 Jan 2026','Parent account'],['Laura Bennett',['Current swimmer','Whitley Bay','Juniors'],'Subscribed','18 Apr 2025','Parent account'],['Tom Walsh',['Current swimmer','Whitley Bay','Pre-school','Juniors'],'Subscribed','7 Jun 2024','Parent account'],['Aisha Khan',['Current swimmer','Whitley Bay','Juniors'],'Subscribed','22 Feb 2026','Parent account'],['Mark Ellis',['Current swimmer','Whitley Bay','Juniors'],'Subscribed','9 Sep 2025','Parent account'],['Chris Young',['Current swimmer','Whitley Bay','Juniors'],'Unsubscribed','14 May 2025','Parent account'],['Gemma Lowe',['Lead','Whitley Bay'],'Subscribed','3 Nov 2026','Website form'],['Priya Shah',['Lead','Babies'],'Subscribed','1 Nov 2026','Website form'],['Kelly Morris',['Current swimmer','Whitley Bay','Toddlers'],'Bounced','30 Aug 2025','Parent account'],['Hannah Price',['Cafe'],'Subscribed','15 Oct 2026','Cafe sign-up'],['James Kerr',['Whitley Bay','Babies'],'Subscribed','11 Mar 2026','Import'],['Nadia Ali',['Current swimmer','Whitley Bay','Babies'],'Subscribed','28 Jul 2026','Parent account'],['Ross Gray',['Whitley Bay','Juniors'],'Subscribed','2 Dec 2024','Import']]
+S.subs=[['Claire Mitchell',['Current swimmer','Whitley Bay','Juniors','Toddlers'],'Subscribed','12 Sep 2025','Parent account'],['Daniel Price',['Current swimmer','Whitley Bay','Juniors'],'Subscribed','3 Jan 2026','Parent account'],['Laura Bennett',['Current swimmer','Whitley Bay','Juniors'],'Subscribed','18 Apr 2025','Parent account'],['Tom Walsh',['Current swimmer','Whitley Bay','Pre-school','Juniors'],'Subscribed','7 Jun 2024','Parent account'],['Aisha Khan',['Current swimmer','Whitley Bay','Juniors'],'Subscribed','22 Feb 2026','Parent account'],['Mark Ellis',['Current swimmer','Whitley Bay','Juniors'],'Subscribed','9 Sep 2025','Parent account'],['Chris Young',['Current swimmer','Whitley Bay','Juniors'],'Unsubscribed','14 May 2025','Parent account'],['Gemma Lowe',['Lead','Whitley Bay'],'Subscribed','3 Nov 2026','Website form'],['Priya Shah',['Lead','Babies'],'Subscribed','1 Nov 2026','Website form'],['Kelly Morris',['Current swimmer','Whitley Bay','Toddlers'],'Bounced','30 Aug 2025','Parent account'],['Hannah Price',['Cafe'],'Subscribed','15 Oct 2026','Cafe sign-up'],['James Kerr',['Whitley Bay','Babies'],'Subscribed','11 Mar 2026','Import'],['Nadia Ali',['Current swimmer','Whitley Bay','Babies'],'Subscribed','28 Jul 2026','Parent account'],['Ross Gray',['Whitley Bay','Juniors'],'Subscribed','2 Dec 2024','Import']]
   .map(n=>({name:n[0],email:n[0].toLowerCase().replace(' ','.')+'@example.com',tags:n[1],st:n[2],joined:n[3],src:n[4]}));
-S.people=[{n:'Lisa Grant',role:'Manager',venue:'Both venues',last:'Today, 08:12'},{n:'Emma Clarke',role:'Coordinator',venue:'Both venues',last:'Online now'},{n:'Becky Hall',role:'Admin assistant',venue:'Whitley Bay',last:'Today, 18:20'},{n:'Sam Patel',role:'Admin assistant',venue:'Whitley Bay',last:'Today, 09:02'},{n:'Jake Robson',role:'Teacher',venue:'Whitley Bay',last:'Today, 17:05'},{n:'Hannah Reid',role:'Teacher',venue:'Whitley Bay',last:'2 Nov'},{n:'Owen Scott',role:'Teacher',venue:'Both venues',last:'1 Nov'},{n:'Priya Nair',role:'Teacher',venue:'Whitley Bay',last:'Today, 12:30'},{n:'Ellie Marsh',role:'Teacher',venue:'Whitley Bay',last:'3 Nov'}]
+S.people=[{n:'Lisa Grant',role:'Manager',venue:'Both venues',last:'Today, 08:12'},{n:'Jo Bennett',role:'Coordinator',venue:'Both venues',last:'Online now'},{n:'Kerry Doyle',role:'Admin assistant',venue:'Whitley Bay',last:'Today, 18:20'},{n:'Sam Hodgson',role:'Admin assistant',venue:'Whitley Bay',last:'Today, 09:02'},{n:'Callum Nixon',role:'Teacher',venue:'Whitley Bay',last:'Today, 17:05'},{n:'Amy Dobson',role:'Teacher',venue:'Whitley Bay',last:'2 Nov'},{n:'Liam Charlton',role:'Teacher',venue:'Both venues',last:'1 Nov'},{n:'Nisha Rana',role:'Teacher',venue:'Whitley Bay',last:'Today, 12:30'},{n:'Ellie Brannigan',role:'Teacher',venue:'Whitley Bay',last:'3 Nov'}]
   .map(p=>({e:p.n.split(' ')[0].toLowerCase()+'@thebay.example',st:'Active',...p}));
 const ROLED={Teacher:'Their own classes: registers, lesson plans, progress reports, certificates, timesheet and holiday requests.','Admin assistant':'Customers, bookings, enquiries, email and class messages. No refunds or income reports.',Coordinator:'Everything an admin assistant can do, plus payments, refunds, staff, cover and reports.',Manager:'Full access, including permissions, income reports and system setup.'};
 const ROLEC={Manager:'navy',Coordinator:'purple','Admin assistant':'blue',Teacher:'green'};
 const AUD=[['Everyone subscribed',1214],['Parents of current swimmers',1102],['Venue: Whitley Bay',618],['Venue: Whitley Bay',486],['Tagged: Babies and Toddlers',412],['Class: Juniors Stage 4',54],['Tagged: Leads (not booked yet)',96]];
 const audCount=a=>(AUD.find(x=>x[0]===a)||[0,1214])[1];
 const AUTON=[1098,23,9,17,31,1102,44,96,6,3];
-const CERTT=[['Stage badge completed','Pre-school Juniors'],['10 lessons in a row','Attendance star'],['Practice champion: 300 points','Practise at home'],['Brave swimmer award',"Teacher's award"],['Christmas crash course','Holiday course']];
+const CERTT=[['Stage badge completed','Juniors'],['10 lessons in a row','Attendance star'],['Practice champion: 300 points','Practise at home'],['Brave swimmer award',"Teacher's award"],['Christmas crash course','Holiday course']];
 const BL={h:'Heading',p:'Text',btn:'Button',img:'Image',hr:'Divider'};
 const VALIDSEC=['staff','pay','inbox','dash#appr','staff#quals','tasks','email','cust','reports','progress'];
 
@@ -1354,9 +1354,9 @@ async function saveFile(data,filename,done){
 }
 function pdfLogo(doc,x,y,size,col,center){
   doc.setFont('helvetica','bold');doc.setFontSize(size);
-  const a=doc.getTextWidth('PaddleP'),b=doc.getTextWidth('o'),c=doc.getTextWidth('d');
+  const a=doc.getTextWidth('THE BA'),b=doc.getTextWidth('Y'),c=doc.getTextWidth(' ');
   if(center) x=x-(a+b+c)/2;
-  doc.setTextColor(...col);doc.text('PaddleP',x,y);doc.setTextColor(254,224,3);doc.text('o',x+a,y);doc.setTextColor(...col);doc.text('d',x+a+b,y);
+  doc.setTextColor(...col);doc.text('THE BA',x,y);doc.setTextColor(254,224,3);doc.text('Y',x+a,y);doc.setTextColor(...col);doc.text(' ',x+a+b,y);
 }
 function jspdfReady(){if(window.jspdf&&window.jspdf.jsPDF) return true; toast('The PDF tool is still loading. Try again in a moment.'); return false}
 function certPDF(c){
@@ -1415,7 +1415,7 @@ P.reports=function(){
 P.acct=function(){
   return {eb:'My account',h:'Your family',sub:'Personalise your profile and your swimmers, and keep medical and contact details up to date.',body:`
   <div class="grid g2">
-    <div class="card"><div class="hrow" style="flex-wrap:nowrap;gap:16px;margin-bottom:10px">${meAv(76)}<div style="min-width:0"><h3>Sarah Thompson</h3><button class="btn link" data-a="meModal">${ico('brush',16)} Change picture</button></div></div>
+    <div class="card"><div class="hrow" style="flex-wrap:nowrap;gap:16px;margin-bottom:10px">${meAv(76)}<div style="min-width:0"><h3>Claire Mitchell</h3><button class="btn link" data-a="meModal">${ico('brush',16)} Change picture</button></div></div>
       <div class="row"><span class="sub" style="width:70px">Email</span><div class="grow" style="overflow-wrap:anywhere">sarah.thompson@example.com</div></div>
       <div class="row"><span class="sub" style="width:70px">Mobile</span><div class="grow">07700 900123</div></div>
       <div class="row"><span class="sub" style="width:70px">Venue</span><div class="grow">Whitley Bay</div><button class="btn sm ghost" data-a="toast" data-m="The contact details form opens here.">Edit details</button></div></div>
@@ -1450,12 +1450,12 @@ function drawKid(){
 /* ---- teacher + admin: progress reports and certificates ---- */
 const RSK=['Front crawl breathing','Backstroke','Breaststroke kick','Tread water','Surface dive','Push and glide','Water confidence'];
 function dr(n){
-  if(!S.rDraft[n]) S.rDraft[n]=n==='Olivia Thompson'?{inc:true,effort:5,skills:['Tread water','Breaststroke kick'],note:'Olivia trod water for the full 30 seconds today, which ticks off another Stage 4 skill! Next week we will try her surface dive, one of the last big Stage 4 skills.'}:{inc:true,effort:4,skills:['Water confidence'],note:`${n.split(' ')[0]} worked hard today and is growing in confidence in the water. Keep it up!`};
+  if(!S.rDraft[n]) S.rDraft[n]=n==='Olivia Mitchell'?{inc:true,effort:5,skills:['Tread water','Breaststroke kick'],note:'Olivia trod water for the full 30 seconds today, which ticks off another Stage 4 skill! Next week we will try her surface dive, one of the last big Stage 4 skills.'}:{inc:true,effort:4,skills:['Water confidence'],note:`${n.split(' ')[0]} worked hard today and is growing in confidence in the water. Keep it up!`};
   return S.rDraft[n];
 }
 T.reports=function(){
   const c=S.rClasses[S.rSel],inc=c.sw.filter(n=>dr(n).inc).length;
-  const names=[...new Set(['Olivia Thompson','Alfie Thompson',...S.rClasses.flatMap(x=>x.sw)])];
+  const names=[...new Set(['Olivia Mitchell','Alfie Mitchell',...S.rClasses.flatMap(x=>x.sw)])];
   const cards=c.sw.map(n=>{const d=dr(n);return `<div class="blk" style="padding:16px;${d.inc?'':'opacity:.55'}">
     <div class="hrow" style="justify-content:space-between"><div class="hrow" style="flex-wrap:nowrap">${kidAv(kidLike(n),40)}<b style="color:var(--navy);font-family:var(--display)">${esc(n)}</b></div><label class="chk" style="font-size:14px"><input type="checkbox" data-a="rInc" data-n="${esc(n)}" ${d.inc?'checked':''}> Send</label></div>
     <div class="hrow" style="gap:4px"><span class="sub" style="margin-right:4px">Effort</span><span class="stars">${[1,2,3,4,5].map(i=>`<button class="${i<=d.effort?'on':''}" data-a="rStar" data-n="${esc(n)}" data-v="${i}" aria-label="${i} star${i>1?'s':''}">${starSvg(20)}</button>`).join('')}</span></div>
@@ -1476,7 +1476,7 @@ T.reports=function(){
 };
 A.progress=function(){return T.reports()};
 const _today=T.today;
-T.today=function(){const v=_today();if(!S.rSent)v.body=`<div class="alert t-green">${ico('doc')}<div class="grow"><b>Progress reports to send.</b> Pre-school Juniors Stage 4, Saturday 31 October.</div><button class="btn sm navy" data-a="go" data-v="reports">Write reports</button></div>`+v.body;return v};
+T.today=function(){const v=_today();if(!S.rSent)v.body=`<div class="alert t-green">${ico('doc')}<div class="grow"><b>Progress reports to send.</b> Juniors Stage 4, Saturday 31 October.</div><button class="btn sm navy" data-a="go" data-v="reports">Write reports</button></div>`+v.body;return v};
 
 /* ---- admin: AI daily brief ---- */
 function briefDefault(){
@@ -1486,7 +1486,7 @@ function briefDefault(){
   const old=S.enq.filter(e=>e.hrs>=48); if(old.length) att.push({title:`Reply to ${old.map(e=>e.name).join(' and ')}`,detail:'Both have waited more than 48 hours.',section:'inbox'});
   if(pending().length) att.push({title:`Approve ${pending().length} class change request${pending().length>1?'s':''}`,detail:pending().map(r=>r.sw).join(', '),section:'dash#appr'});
   const q=S.staff.filter(s=>s.st==='red'); if(q.length) att.push({title:`Renew ${q[0].n}'s ${q[0].q.toLowerCase()}`,detail:`It expires on ${q[0].exp}. She cannot be put on the rota without it.`,section:'staff#quals'});
-  return {summary:`A busy Wednesday. Hannah Reid is off sick, ${S.failed.length} Direct Debits failed on 1 November and ${S.enq.length} enquiries are waiting for a reply. Bookings look healthy: classes are 87% full and 31 new swimmers have joined this term.`,attention:att.slice(0,5),wins:['The spring rebooking email was opened by 65% of parents.','Sam moved 7 swimmers up to Stage 3 this morning.','Pre-school Pre-school is 95% full. An extra Saturday class would fill quickly.']};
+  return {summary:`A busy Wednesday. Amy Dobson is off sick, ${S.failed.length} Direct Debits failed on 1 November and ${S.enq.length} enquiries are waiting for a reply. Bookings look healthy: classes are 87% full and 31 new swimmers have joined this term.`,attention:att.slice(0,5),wins:['The spring rebooking email was opened by 65% of parents.','Sam moved 7 swimmers up to Stage 3 this morning.','Pre-school Pre-school is 95% full. An extra Saturday class would fill quickly.']};
 }
 function briefHTML(){
   const b=S.brief||briefDefault();
@@ -1513,7 +1513,7 @@ const TONE={navy:['var(--navy)','var(--white)','var(--yellow)'],yellow:['var(--y
 function emailHTML(c,tone='navy',small){
   const [bg,fg,o]=TONE[tone]||TONE.navy;
   const bl=(c.blocks||[]).map(b=>b.t==='h'?`<h3 style="font-size:${small?14:22}px">${fill(b.v)}</h3>`:b.t==='p'?`<p>${fill(b.v).replace(/\n/g,'<br>')}</p>`:b.t==='btn'?`<div><span class="btn sm">${esc(b.v)}</span></div>`:b.t==='img'?`<div style="height:${small?54:150}px;border-radius:12px;background:var(--aqua);display:grid;place-items:center;color:var(--teal-ink)">${ico('swim',small?22:40)}</div>`:`<hr style="border:0;border-top:1px solid var(--line);margin:0;width:100%">`).join('');
-  return `<div class="email"><div class="eh" style="background:${bg}"><span class="logo" style="font-size:${small?16:22}px;color:${fg}">PaddleP<i style="color:${o}">o</i>d</span></div><div class="eb2">${bl||'<p class="sub">Add some content to see it here.</p>'}</div><div class="ef">THE BAY · Whitley Bay, North Tyneside · <u>Unsubscribe</u></div></div>`;
+  return `<div class="email"><div class="eh" style="background:${bg}"><span class="logo" style="font-size:${small?16:22}px;color:${fg}">THE <i style="color:${o}">BAY</i></span></div><div class="eb2">${bl||'<p class="sub">Add some content to see it here.</p>'}</div><div class="ef">THE BAY · Whitley Bay, North Tyneside · <u>Unsubscribe</u></div></div>`;
 }
 function edPreview(){
   const c=S.edit,t=S.templates.find(x=>x.id==c.tpl)||S.templates[0];
@@ -1606,7 +1606,7 @@ Object.assign(ACT,{
     const claim=c.claim==='ready'?`<div class="claim">Show this code at Whitley Bay reception<b>${c.code}</b>Your printed certificate is ready from Saturday 7 November.</div>`:c.claim==='collected'?`<div class="alert t-green">${ico('check')}<div class="grow">You collected the printed copy of this certificate.</div></div>`:'';
     modal('Certificate',bigCert(c)+claim,`<button class="btn navy" data-a="certPdf" data-id="${c.id}">${ico('doc',18)} Save as PDF</button>${c.claim==='none'?`<button class="btn" data-a="claim" data-id="${c.id}">Collect a printed copy</button>`:''}`)},
   certPdf(d){certPDF(S.certs.find(x=>x.id==d.id))},
-  claim(d){const c=S.certs.find(x=>x.id==d.id);c.claim='ready';logIt('Sarah Thompson','Account',`Asked to collect printed certificate ${c.code}`);render();ACT.openCert({id:c.id});toast('Your printed certificate will be ready at reception.')},
+  claim(d){const c=S.certs.find(x=>x.id==d.id);c.claim='ready';logIt('Claire Mitchell','Account',`Asked to collect printed certificate ${c.code}`);render();ACT.openCert({id:c.id});toast('Your printed certificate will be ready at reception.')},
   meModal(){S.tmp={...S.me};drawMe()},
   meMode(d){S.tmp.av=d.m;drawMe()},
   meChar(d){S.tmp.char=d.c;drawMe()},
@@ -1624,7 +1624,7 @@ Object.assign(ACT,{
   rSend(){const c=S.rClasses[S.rSel],list=c.sw.filter(n=>dr(n).inc);
     list.forEach(n=>{const k=kidLike(n),x=dr(n);if(k.id)S.reports.unshift({id:Date.now()+Math.random(),kid:k.id,date:c.when.split(',')[0],cls:c.name,teacher:ME(),effort:x.effort,skills:[...x.skills],note:x.note,home:'Practise breaststroke legs lying on the bed: feet turned out, then kick back and together.',read:false})});
     if(S.rSel===0)S.rSent=true;logIt(ME(),'Progression',`Sent ${list.length} progress reports for ${c.name}, ${c.when}`);render();
-    toast(`${list.length} report${list.length===1?'':'s'} sent.${list.includes('Olivia Thompson')?' Switch to Parent to see Olivia\'s.':''}`)},
+    toast(`${list.length} report${list.length===1?'':'s'} sent.${list.includes('Olivia Mitchell')?' Switch to Parent to see Olivia\'s.':''}`)},
   certSend(){const n=val('cfS'),t=CERTT[+val('cfT')],k=kidLike(n);
     if(k.id)S.certs.unshift({id:Date.now(),kid:k.id,title:t[0],sub:t[1],date:'4 Nov 2026',by:ME(),claim:'none',code:'PP-'+(4300+S.certs.length),msg:val('cfM'),isNew:true});
     logIt(ME(),'Progression',`Sent "${t[0]}" certificate to ${n}`);$('#cfM').value='';
@@ -1634,7 +1634,7 @@ Object.assign(ACT,{
     if(!sample){toast('In the live system this asks Claude to write a fresh brief from the latest data.');return}
     S.briefBusy=true;render();
     const snap={date:'Wednesday 4 November 2026',failedPayments:S.failed.map(f=>({parent:f[0],amount:f[1],reason:f[2],attempts:f[3],nextRetry:f[4]})),enquiries:S.enq.map(e=>({from:e.name,subject:e.subject,waitingHours:e.hrs})),classesNeedingCover:S.cover.filter(c=>!c.to).map(c=>({cls:c.cls,when:c.time,venue:c.venue,swimmers:c.sw,reason:c.out})),classChangeRequests:pending().map(r=>({swimmer:r.sw,from:r.from,to:r.to})),holidayRequests:S.hols.filter(h=>h.st==='Pending').map(h=>({who:h.n,dates:h.dates})),qualificationsExpiring:S.staff.filter(s=>s.st!=='green').map(s=>({who:s.n,qualification:s.q,expires:s.exp})),overdueRegister:S.overdueReg,openTasks:S.tasks.filter(t=>t.st!=='Done').map(t=>({task:t.t,owner:t.who,due:t.due,priority:t.pri})),kpis:{activeSwimmers:1248,occupancy:'87%',incomeOctober:61420,cancellationsThisMonth:14,outstandingBalance:2186,newSwimmersThisTerm:31},recentEmails:S.campaigns.filter(c=>c.status==='Sent').slice(0,3).map(c=>({name:c.name,openRate:c.open}))};
-    const prompt=`You write the daily brief for Emma, the coordinator of THE BAY, a family swim school in North Tyneside. Use only the data below. Write in plain, friendly British English with no jargon.
+    const prompt=`You write the daily brief for Jo, the coordinator of THE BAY, a family swim school in North Tyneside. Use only the data below. Write in plain, friendly British English with no jargon.
 Reply with only JSON in this shape: {"summary":"2 or 3 sentences on what is happening today","attention":[{"title":"short action, under 10 words","detail":"one short sentence with the specifics","section":"one of: staff, pay, inbox, dash#appr, staff#quals, tasks, email, cust, reports"}],"wins":["short sentence"]}
 Give at most 5 attention items, most urgent first, and 2 or 3 wins.
 
@@ -1722,7 +1722,7 @@ document.addEventListener('change',e=>{
 /* ================= v3: roles, missing brief items, checklist ================= */
 Object.assign(I,{mega:'M3 10v4l12 5V5L3 10zM15 9.5a3 3 0 0 1 0 5M6 14.6V19h3.5',img:'M4 5h16v14H4zM4 15l4-4 4 4 3-3 5 5M15 9.5a1.5 1.5 0 1 0 0-.01',code:'M8 8l-4 4 4 4M16 8l4 4-4 4M14 5l-4 14',head:'M6 5v14M18 5v14M6 12h12',text:'M5 7h14M5 12h14M5 17h9',btnI:'M4 8h16v8H4zM9 12h6',hl:'M5 5h14v14H5zM9 10h6M9 14h4',space:'M12 4v16M8 8l4-4 4 4M8 16l4 4 4-4',minus:'M5 12h14',copy:'M8 8h11v11H8zM5 16V5h11',trash:'M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13',up:'M12 19V5M6 11l6-6 6 6',down:'M12 5v14M6 13l6 6 6-6',fwd:'M9 6l6 6-6 6',globe:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM3 12h18M12 3c2.4 2.6 3.6 5.6 3.6 9s-1.2 6.4-3.6 9c-2.4-2.6-3.6-5.6-3.6-9S9.6 5.6 12 3z',share:'M18 8a3 3 0 1 0 0-.01M6 15a3 3 0 1 0 0-.01M18 22a3 3 0 1 0 0-.01M8.6 13.5l6.8-4M8.6 16.5l6.8 4'});
 const BLOCK_ADMIN=['pay','reports','setup','log'];
-function ME(){return S.role==='super'?'Phil':S.role==='teacher'?'Jake Robson':S.role==='parent'?'Sarah Thompson':'Emma Clarke'}
+function ME(){return S.role==='super'?'Matt':S.role==='teacher'?'Callum Nixon':S.role==='parent'?'Claire Mitchell':'Jo Bennett'}
 function isSuper(){return S.role==='super'}
 (function(){const full=NAV.admin.slice();full.splice(full.findIndex(n=>n[0]==='email')+1,0,['mkt','Marketing','mega']);NAV.super=full;NAV.admin=full.filter(n=>!BLOCK_ADMIN.includes(n[0]));NAV.teacher.push(['profile','My profile','user']);})();
 FIRST.super='dash';TABS.super=TABS.admin;VIEWS.super=A;SHORT.mkt='Marketing';
@@ -1730,10 +1730,10 @@ for(const k in ROLED)delete ROLED[k];
 Object.assign(ROLED,{Teacher:'Their own classes: registers, lesson plans, progress reports, certificates, their timesheet and holiday requests.',Admin:'Customers, bookings, enquiries, email, marketing, tasks, cover and rotas. No payments, refunds, staff pay or income reports.','Super admin':'Everything, including payments, refunds, staff pay, income reports, permissions and system settings.'});
 for(const k in ROLEC)delete ROLEC[k];
 Object.assign(ROLEC,{'Super admin':'navy',Admin:'purple',Teacher:'green'});
-S.people=[{n:'Phil',role:'Super admin',venue:'Both venues',last:'Online now'},{n:'Emma Clarke',role:'Admin',venue:'Both venues',last:'Today, 08:40'},{n:'Becky Hall',role:'Admin',venue:'Whitley Bay',last:'Today, 18:20'},{n:'Sam Patel',role:'Admin',venue:'Whitley Bay',last:'Today, 09:02'},{n:'Jake Robson',role:'Teacher',venue:'Whitley Bay',last:'Today, 17:05'},{n:'Hannah Reid',role:'Teacher',venue:'Whitley Bay',last:'2 Nov'},{n:'Owen Scott',role:'Teacher',venue:'Both venues',last:'1 Nov'},{n:'Priya Nair',role:'Teacher',venue:'Whitley Bay',last:'Today, 12:30'},{n:'Ellie Marsh',role:'Teacher',venue:'Whitley Bay',last:'3 Nov'}].map(p=>({e:p.n.split(' ')[0].toLowerCase()+'@thebay.example',st:'Active',...p}));
-S.tasks.unshift({id:9,t:'Approve the spring term price change',who:'Phil',pri:'Medium',due:'13 Nov',st:'To do',c:[['Emma Clarke','The draft prices are attached.','Mon 10:05']]});
-S.team.push({who:'Phil',t:'Thank you all for the closure calls today. Really appreciated.',d:'12:40'});
-S.pay=[{n:'Jake Robson',role:'Teacher',rate:18.5,hours:46.5,hol:1,sick:0,st:'Waiting'},{n:'Hannah Reid',role:'Teacher',rate:18.5,hours:32,hol:0,sick:2,st:'Waiting'},{n:'Owen Scott',role:'Teacher',rate:17,hours:28,hol:2,sick:0,st:'Approved'},{n:'Priya Nair',role:'Teacher',rate:16.5,hours:30,hol:0,sick:0,st:'Approved'},{n:'Ellie Marsh',role:'Teacher',rate:16.5,hours:26,hol:0,sick:0,st:'Approved'},{n:'Emma Clarke',role:'Admin',salary:2400,hol:0,sick:0,st:'Approved'},{n:'Becky Hall',role:'Admin',salary:2150,hol:1,sick:0,st:'Approved'},{n:'Sam Patel',role:'Admin',salary:2100,hol:0,sick:0,st:'Approved'}];
+S.people=[{n:'Matt',role:'Super admin',venue:'Both venues',last:'Online now'},{n:'Jo Bennett',role:'Admin',venue:'Both venues',last:'Today, 08:40'},{n:'Kerry Doyle',role:'Admin',venue:'Whitley Bay',last:'Today, 18:20'},{n:'Sam Hodgson',role:'Admin',venue:'Whitley Bay',last:'Today, 09:02'},{n:'Callum Nixon',role:'Teacher',venue:'Whitley Bay',last:'Today, 17:05'},{n:'Amy Dobson',role:'Teacher',venue:'Whitley Bay',last:'2 Nov'},{n:'Liam Charlton',role:'Teacher',venue:'Both venues',last:'1 Nov'},{n:'Nisha Rana',role:'Teacher',venue:'Whitley Bay',last:'Today, 12:30'},{n:'Ellie Brannigan',role:'Teacher',venue:'Whitley Bay',last:'3 Nov'}].map(p=>({e:p.n.split(' ')[0].toLowerCase()+'@thebay.example',st:'Active',...p}));
+S.tasks.unshift({id:9,t:'Approve the spring term price change',who:'Matt',pri:'Medium',due:'13 Nov',st:'To do',c:[['Jo Bennett','The draft prices are attached.','Mon 10:05']]});
+S.team.push({who:'Matt',t:'Thank you all for the closure calls today. Really appreciated.',d:'12:40'});
+S.pay=[{n:'Callum Nixon',role:'Teacher',rate:18.5,hours:46.5,hol:1,sick:0,st:'Waiting'},{n:'Amy Dobson',role:'Teacher',rate:18.5,hours:32,hol:0,sick:2,st:'Waiting'},{n:'Liam Charlton',role:'Teacher',rate:17,hours:28,hol:2,sick:0,st:'Approved'},{n:'Nisha Rana',role:'Teacher',rate:16.5,hours:30,hol:0,sick:0,st:'Approved'},{n:'Ellie Brannigan',role:'Teacher',rate:16.5,hours:26,hol:0,sick:0,st:'Approved'},{n:'Jo Bennett',role:'Admin',salary:2400,hol:0,sick:0,st:'Approved'},{n:'Kerry Doyle',role:'Admin',salary:2150,hol:1,sick:0,st:'Approved'},{n:'Sam Hodgson',role:'Admin',salary:2100,hol:0,sick:0,st:'Approved'}];
 S.myQuals=[{q:'Swim England Level 2 Teacher',exp:'14 Mar 2028',st:'green',file:'level-2-certificate.pdf'},{q:'NPLQ lifeguard',exp:'22 Jun 2027',st:'green',file:'nplq-2025.pdf'},{q:'Safeguarding children',exp:'3 Dec 2026',st:'amber',file:'safeguarding-2023.pdf'},{q:'First aid at work',exp:'19 Jan 2028',st:'green',file:'first-aid.pdf'}];
 S.groups=[['All staff',9],['Swim teachers',5],['Admin team',4],['Whitley Bay staff',4],['Whitley Bay staff',3]];
 S.logD='All dates';S.loginTab='in';
@@ -1741,10 +1741,10 @@ S.logD='All dates';S.loginTab='in';
 function bellCount(){return ({parent:(S.card.updated?0:1)+S.kids.filter(k=>k.medUpdated.includes('2025')).length+(S.waits[0]&&S.waits[0].offered?1:0)+S.reports.filter(r=>!r.read).length,super:S.enq.length+S.failed.length+pending().length,admin:S.enq.length+pending().length+S.cover.filter(c=>!c.to).length,teacher:(S.overdueReg?1:0)+S.annc.length})[S.role]||0}
 function acctHTML(){
   if(S.role==='parent') return meAv(28)+'<span class="lbl">My account</span>';
-  const m={super:['P','Phil','var(--yellow)'],admin:['EC','Emma','var(--aqua)'],teacher:['JR','Jake','var(--aqua)']}[S.role];
+  const m={super:['P','Matt','var(--yellow)'],admin:['EC','Jo','var(--aqua)'],teacher:['JR','Jake','var(--aqua)']}[S.role];
   return `<span class="cav" style="width:28px;height:28px;background:${m[2]};font:600 11px var(--display);color:var(--navy);box-shadow:0 0 0 1.5px var(--navy)">${m[0]}</span><span class="lbl">${m[1]}</span>`;
 }
-function acctLabel(){return {parent:'My account',super:'Phil, super admin',admin:'Emma, admin',teacher:'Jake, teacher'}[S.role]}
+function acctLabel(){return {parent:'My account',super:'Matt, super admin',admin:'Jo, admin',teacher:'Jake, teacher'}[S.role]}
 
 /* ---- role switching, guards ---- */
 const _go3=ACT.go;
@@ -1762,24 +1762,24 @@ ACT.bell=function(){
   const items={parent:[!S.card.updated&&['card','Your card ending '+S.card.last4+' expires this month','pay'],...S.kids.filter(k=>k.medUpdated.includes('2025')).map(k=>['drop',`Please check ${k.name}'s medical information`,'acct']),...S.reports.filter(r=>!r.read).map(r=>['doc',`New lesson report for ${kidById(r.kid).name}`,'reports']),...S.certs.filter(c=>c.isNew).map(c=>['star',`New certificate: ${c.title}`,'reports']),['chat','New reply from Becky, THE BAY team','msgs']],
     super:[['pound',S.failed.length+' failed payments to chase','pay'],...a,['clock','2 timesheets waiting for your approval','staff']],
     admin:a,
-    teacher:[S.overdueReg&&['alert','Register overdue: Juniors Stage 1, Tue 17:00','today'],['bell','New announcement from Emma Clarke','today'],['chat','New handover note from Hannah Reid','notes'],['clip','Your safeguarding certificate expires on 3 Dec','profile']]}[S.role].filter(Boolean);
+    teacher:[S.overdueReg&&['alert','Register overdue: Juniors Stage 1, Tue 17:00','today'],['bell','New announcement from Jo Bennett','today'],['chat','New handover note from Amy Dobson','notes'],['clip','Your safeguarding certificate expires on 3 Dec','profile']]}[S.role].filter(Boolean);
   modal('Notifications',`<div>${items.map(i=>`<div class="row" style="cursor:pointer" data-a="go" data-v="${i[2]}"><div class="av">${ico(i[0],18)}</div><div class="grow">${esc(i[1])}</div>${ico('fwd',16)}</div>`).join('')}</div>`);
 };
 
 /* ---- dashboard ---- */
-const SCHED=[['09:00','Pre-school Babies','Whitley Bay','Hannah Reid',8,8,'done'],['10:15','Pre-school Toddlers','Whitley Bay','Hannah Reid',8,10,'done'],['16:30','Juniors Stage 2','Whitley Bay','Jake Robson',6,8,'next'],['17:15','Juniors Stage 5','Whitley Bay','Jake Robson',5,8,''],['17:30','Juniors Stage 3','Whitley Bay','Owen Scott',9,10,'']];
+const SCHED=[['09:00','Pre-school Babies','Whitley Bay','Amy Dobson',8,8,'done'],['10:15','Pre-school Toddlers','Whitley Bay','Amy Dobson',8,10,'done'],['16:30','Juniors Stage 2','Whitley Bay','Callum Nixon',6,8,'next'],['17:15','Juniors Stage 5','Whitley Bay','Callum Nixon',5,8,''],['17:30','Juniors Stage 3','Whitley Bay','Liam Charlton',9,10,'']];
 A.dash=function(){
   const sup=isSuper(),cov=S.cover.filter(c=>!c.to).length,q=S.staff.filter(s=>s.st!=='green').length,w=S.waits[0];
   const tiles=[...(sup?[['red','pound',S.failed.length,'failed payments to chase','pay']]:[]),['amber','chat',S.enq.length,'enquiries awaiting a reply','inbox'],['purple','users',cov,'classes need a cover teacher','staff'],['amber','check',S.overdueReg?1:0,'register not completed','staff'],['blue','arrow',pending().length,'class change requests','dash#appr'],['red','clip',q,'qualifications expiring','staff#quals']];
   const ap=pending().map(r=>`<div class="row"><div class="grow"><b>${esc(r.sw)}</b> <span class="sub">from ${esc(r.parent)}, ${r.date}</span><div class="sub">${esc(r.from)} → ${esc(r.to)}</div></div><div class="hrow"><button class="btn sm navy" data-a="appr" data-id="${r.id}" data-s="Approved">Approve</button><button class="btn sm ghost" data-a="appr" data-id="${r.id}" data-s="Declined">Decline</button></div></div>`).join('');
   const hs=S.hols.filter(h=>h.st==='Pending').map(h=>`<div class="row"><div class="grow"><b>${esc(h.n)}</b> · ${esc(h.type||'holiday request')}<div class="sub">${esc(h.dates)}${h.note?' · '+esc(h.note):''}</div></div><div class="hrow"><button class="btn sm navy" data-a="hol" data-id="${h.id}" data-s="Approved">Approve</button><button class="btn sm ghost" data-a="hol" data-id="${h.id}" data-s="Declined">Decline</button></div></div>`).join('');
-  const wl=w&&!w.offered&&w.kid==='Alfie'?`<div class="row"><div class="grow"><b>Waiting list space</b> · Pre-school Toddlers, Sat 09:00, Whitley Bay<div class="sub">Next in line: Alfie Thompson (Sarah Thompson)</div></div><button class="btn sm navy" data-a="offer">Offer the space</button></div>`:'';
+  const wl=w&&!w.offered&&w.kid==='Alfie'?`<div class="row"><div class="grow"><b>Waiting list space</b> · Pre-school Toddlers, Sat 09:00, Whitley Bay<div class="sub">Next in line: Alfie Mitchell (Claire Mitchell)</div></div><button class="btn sm navy" data-a="offer">Offer the space</button></div>`:'';
   const nAp=pending().length+S.hols.filter(h=>h.st==='Pending').length+(wl?1:0);
   const sched=SCHED.map(s=>{const sp=s[5]-s[4];return `<div class="row"><b class="num" style="width:46px;text-align:left">${s[0]}</b><div class="grow"><b>${s[1]}</b><div class="sub">${s[2]} · ${s[3]} · ${s[4]} of ${s[5]} booked</div></div>${s[6]==='done'?pill('Register done','green'):s[6]==='next'?pill('Next up','blue'):''}${sp?pill(sp+' space'+(sp>1?'s':''),'amber'):pill('Full','grey')}</div>`}).join('');
   const kp=sup?`<div class="kpi"><span>Active swimmers</span><b>1,248</b><em>+31 this term</em></div><div class="kpi"><span>Class occupancy</span><b>87%</b><em>146 spaces left</em></div><div class="kpi"><span>Income in October</span><b>£61,420</b><em>+1.7% on September</em></div><div class="kpi"><span>Cancellations this month</span><b>14</b><span>9 in October</span></div><div class="kpi"><span>Outstanding balance</span><b>£2,186</b><span>23 accounts</span></div>`
     :`<div class="kpi"><span>Active swimmers</span><b>1,248</b><em>+31 this term</em></div><div class="kpi"><span>Class occupancy</span><b>87%</b><em>146 spaces left</em></div><div class="kpi"><span>New swimmers this term</span><b>64</b><span>autumn 2026</span></div><div class="kpi"><span>Cancellations this month</span><b>14</b><span>9 in October</span></div>`;
   const myT=S.tasks.filter(t=>t.who===ME()||t.due==='Overdue');
-  return {eb:sup?'Super admin · Owner · Sees everything':'Admin · No access to payments, staff pay or income',h:`Good evening, ${sup?'Phil':'Emma'}`,sub:sup?'Here is how THE BAY is doing today, and what needs your attention.':'Here is everything that needs your attention today.',body:`${briefHTML()}
+  return {eb:sup?'Super admin · Owner · Sees everything':'Admin · No access to payments, staff pay or income',h:`Good evening, ${sup?'Matt':'Jo'}`,sub:sup?'Here is how THE BAY is doing today, and what needs your attention.':'Here is everything that needs your attention today.',body:`${briefHTML()}
   <div class="tiles">${tiles.map(t=>`<button class="tile" data-a="go" data-v="${t[4]}"><span class="ic t-${t[0]}">${ico(t[1],22)}</span><b>${t[2]}</b><span>${t[3]}</span></button>`).join('')}</div>
   <div class="grid g2">
     <div class="card" id="appr"><div class="ch"><h3>Waiting for approval</h3>${pill(nAp+' items','amber')}</div>${ap+hs+wl||'<div class="empty">All caught up.</div>'}</div>
@@ -1803,15 +1803,15 @@ function briefDefault(){
   const old=S.enq.filter(e=>e.hrs>=48); if(old.length) att.push({title:`Reply to ${old.map(e=>e.name).join(' and ')}`,detail:'Waiting more than 48 hours.',section:'inbox'});
   if(pending().length) att.push({title:`Approve ${pending().length} class change request${pending().length>1?'s':''}`,detail:pending().map(r=>r.sw).join(', '),section:'dash#appr'});
   const q=S.staff.filter(s=>s.st==='red'); if(q.length) att.push({title:`Renew ${q[0].n}'s ${q[0].q.toLowerCase()}`,detail:`It expires on ${q[0].exp}. She cannot be rostered without it.`,section:'staff#quals'});
-  if(sup) att.push({title:'Approve 2 timesheets for November',detail:'Jake Robson and Hannah Reid are waiting.',section:'staff'});
-  return {summary:sup?`A busy Wednesday. Hannah Reid is off sick, ${S.failed.length} Direct Debits failed on 1 November and ${S.enq.length} enquiries are waiting. Income is up 1.7% on September and classes are 87% full.`:`A busy Wednesday. Hannah Reid is off sick, ${cov.length} classes need cover and ${S.enq.length} enquiries are waiting for a reply. Classes are 87% full and 31 new swimmers have joined this term.`,
+  if(sup) att.push({title:'Approve 2 timesheets for November',detail:'Callum Nixon and Amy Dobson are waiting.',section:'staff'});
+  return {summary:sup?`A busy Wednesday. Amy Dobson is off sick, ${S.failed.length} Direct Debits failed on 1 November and ${S.enq.length} enquiries are waiting. Income is up 1.7% on September and classes are 87% full.`:`A busy Wednesday. Amy Dobson is off sick, ${cov.length} classes need cover and ${S.enq.length} enquiries are waiting for a reply. Classes are 87% full and 31 new swimmers have joined this term.`,
     attention:att.slice(0,5),wins:['The spring rebooking email was opened by 65% of parents.','Instagram reach is up 21% this month, led by the "Meet the teacher" reel.','Pre-school Pre-school is 95% full. An extra Saturday class would fill quickly.']};
 }
 ACT.aiBrief=async function(){
   let sample=null;try{sample=window.claude?await window.claude.use('sample'):null}catch(e){}
   if(!sample){toast('In the live system this asks Claude to write a fresh brief from the latest data.');return}
   const sup=isSuper();S.briefBusy=true;render();
-  const snap={date:'Wednesday 4 November 2026',reader:sup?'Phil, the owner (super admin, sees everything)':'Emma, an admin (no access to payments or income)',enquiries:S.enq.map(e=>({from:e.name,subject:e.subject,waitingHours:e.hrs})),classesNeedingCover:S.cover.filter(c=>!c.to).map(c=>({cls:c.cls,when:c.time,venue:c.venue,swimmers:c.sw,reason:c.out})),classChangeRequests:pending().map(r=>({swimmer:r.sw,from:r.from,to:r.to})),holidayRequests:S.hols.filter(h=>h.st==='Pending').map(h=>({who:h.n,dates:h.dates})),qualificationsExpiring:S.staff.filter(s=>s.st!=='green').map(s=>({who:s.n,qualification:s.q,expires:s.exp})),overdueRegister:S.overdueReg,openTasks:S.tasks.filter(t=>t.st!=='Done').map(t=>({task:t.t,owner:t.who,due:t.due,priority:t.pri})),todaysClasses:SCHED.map(s=>({time:s[0],cls:s[1],venue:s[2],booked:s[4],capacity:s[5]})),kpis:{activeSwimmers:1248,occupancy:'87%',cancellationsThisMonth:14,newSwimmersThisTerm:31},marketing:{socialReachChange:'+21%',websiteVisitorsChange:'+12%',postsScheduledThisWeek:3},recentEmails:S.campaigns.filter(c=>c.status==='Sent').slice(0,3).map(c=>({name:c.name,openRate:c.open}))};
+  const snap={date:'Wednesday 4 November 2026',reader:sup?'Matt, the owner (super admin, sees everything)':'Jo, an admin (no access to payments or income)',enquiries:S.enq.map(e=>({from:e.name,subject:e.subject,waitingHours:e.hrs})),classesNeedingCover:S.cover.filter(c=>!c.to).map(c=>({cls:c.cls,when:c.time,venue:c.venue,swimmers:c.sw,reason:c.out})),classChangeRequests:pending().map(r=>({swimmer:r.sw,from:r.from,to:r.to})),holidayRequests:S.hols.filter(h=>h.st==='Pending').map(h=>({who:h.n,dates:h.dates})),qualificationsExpiring:S.staff.filter(s=>s.st!=='green').map(s=>({who:s.n,qualification:s.q,expires:s.exp})),overdueRegister:S.overdueReg,openTasks:S.tasks.filter(t=>t.st!=='Done').map(t=>({task:t.t,owner:t.who,due:t.due,priority:t.pri})),todaysClasses:SCHED.map(s=>({time:s[0],cls:s[1],venue:s[2],booked:s[4],capacity:s[5]})),kpis:{activeSwimmers:1248,occupancy:'87%',cancellationsThisMonth:14,newSwimmersThisTerm:31},marketing:{socialReachChange:'+21%',websiteVisitorsChange:'+12%',postsScheduledThisWeek:3},recentEmails:S.campaigns.filter(c=>c.status==='Sent').slice(0,3).map(c=>({name:c.name,openRate:c.open}))};
   if(sup){snap.failedPayments=S.failed.map(f=>({parent:f[0],amount:f[1],reason:f[2],attempts:f[3],nextRetry:f[4]}));snap.kpis.incomeOctober=61420;snap.kpis.outstandingBalance=2186;snap.timesheetsWaiting=2}
   const secs=sup?'staff, pay, inbox, dash#appr, staff#quals, tasks, email, mkt, cust, reports':'staff, inbox, dash#appr, staff#quals, tasks, email, mkt, cust';
   const prompt=`You write the daily brief for ${snap.reader} at THE BAY, a family swim school in North Tyneside. Use only the data below. Write in plain, friendly British English with no jargon.${sup?'':' Never mention payments, income or balances.'}
@@ -1839,7 +1839,7 @@ A.cust=function(){
       <div class="tbl"><table class="rt"><thead><tr><th>Date</th><th>What for</th><th>Method</th><th class="num">Amount</th><th>Status</th></tr></thead><tbody>${hist.map(h=>`<tr><td>${h[0]}</td><td><b>${h[1]}</b></td><td>${h[2]}</td><td class="num">${h[3]}</td><td>${pill(h[4],h[5])}</td></tr>`).join('')}</tbody></table></div></div>`
     :`<div class="card"><div class="ch"><h3>Payments</h3>${pill(c.flag?'Overdue':'Paid up',c.flag?'red':'green')}</div><div class="lockline">${ico('lock')} Payment details, balances and refunds are only visible to the super admin.</div></div>`;
   const lockActs=sup?`<div class="stack"><button class="btn navy" data-a="flag" data-id="${c.id}" data-m="Payment reminder sent to ${esc(c.name)} with a link to pay by card.">Send a payment reminder</button><button class="btn ghost" data-a="flag" data-id="${c.id}" data-m="Payment plan recorded: £34.00 on 10 and 24 November.">Record a payment plan</button><button class="btn red" data-a="flag" data-id="${c.id}" data-m="£5.00 missed payment charge added to the account.">Apply £5.00 missed payment charge</button></div>`
-    :`<div class="stack"><button class="btn navy" data-a="flag" data-id="${c.id}" data-m="Payment reminder sent to ${esc(c.name)} with a link to pay by card.">Send a payment reminder</button><button class="btn ghost" data-a="flagPhil" data-id="${c.id}">Ask Phil to sort it out</button></div><p class="note" style="margin-top:10px">${ico('lock',16)} Payment plans and charges are handled by the super admin.</p>`;
+    :`<div class="stack"><button class="btn navy" data-a="flag" data-id="${c.id}" data-m="Payment reminder sent to ${esc(c.name)} with a link to pay by card.">Send a payment reminder</button><button class="btn ghost" data-a="flagPhil" data-id="${c.id}">Ask Matt to sort it out</button></div><p class="note" style="margin-top:10px">${ico('lock',16)} Payment plans and charges are handled by the super admin.</p>`;
   return {eb:'Customer account',h:c.name,sub:`${c.sw} · ${c.venue}`,body:`
   <div class="hrow"><button class="btn sm ghost" data-a="custBack">${ico('back',16)} All customers</button><button class="btn sm ghost" data-a="previewAs" data-n="${esc(c.name)}">${ico('eye',16)} Preview as this parent</button><button class="btn sm ghost" data-a="toast" data-m="The message window opens here.">${ico('mail',16)} Send a message</button></div>
   <div class="locked">${lock?`<div class="lock"><div class="card"><div class="hrow" style="color:var(--red)">${ico('lock')}<h3 style="color:var(--red)">${sup?'Overdue balance: £68.00':'Overdue balance on this account'}</h3></div>
@@ -1850,18 +1850,18 @@ A.cust=function(){
       <div class="card"><div class="ch"><h3>Communication history</h3></div>
         <div class="row"><div class="av g">${ico('mail',16)}</div><div class="grow"><b>Absence email: 2 missed lessons</b><div class="sub">Automatic · 4 Nov 11:30</div></div>${pill('Opened 4 Nov 12:02','green')}</div>
         <div class="row"><div class="av g">${ico('mail',16)}</div><div class="grow"><b>${c.flag?'Failed payment notice':'November newsletter'}</b><div class="sub">Automatic · 1 Nov 14:02</div></div>${pill('Delivered 1 Nov 14:02','blue')}</div>
-        <div class="row"><div class="av">${ico('phone',16)}</div><div class="grow"><b>Phone call logged by Becky Hall</b><div class="sub">"Will update bank details this week" · 28 Oct</div></div></div></div>
+        <div class="row"><div class="av">${ico('phone',16)}</div><div class="grow"><b>Phone call logged by Kerry Doyle</b><div class="sub">"Will update bank details this week" · 28 Oct</div></div></div></div>
       <div class="card"><div class="ch"><h3>Recent activity</h3></div>
         <div class="row"><div class="grow">${c.flag?'Retry 3 of 3 failed':'November Direct Debit collected'}</div><span class="sub">1 Nov</span></div>
-        <div class="row"><div class="grow">Moved to Juniors Stage 5 by Sam Patel</div><span class="sub">9 Oct</span></div>
+        <div class="row"><div class="grow">Moved to Juniors Stage 5 by Sam Hodgson</div><span class="sub">9 Oct</span></div>
         <div class="row"><div class="grow">Medical information confirmed by parent</div><span class="sub">2 Sep</span></div></div>
     </div></div>`};
 };
-ACT.flagPhil=function(d){const c=S.customers.find(x=>x.id===d.id);S.flagDone[c.id]=1;S.tasks.unshift({id:Date.now(),t:`Sort out the overdue balance for ${c.name}`,who:'Phil',pri:'High',due:'Today',st:'To do',c:[[ME(),'Flagged from the customer account.','Just now']]});logIt(ME(),'Task',`Asked Phil to sort out the overdue balance for ${c.name}`);render();toast('Task sent to Phil.')};
+ACT.flagPhil=function(d){const c=S.customers.find(x=>x.id===d.id);S.flagDone[c.id]=1;S.tasks.unshift({id:Date.now(),t:`Sort out the overdue balance for ${c.name}`,who:'Matt',pri:'High',due:'Today',st:'To do',c:[[ME(),'Flagged from the customer account.','Just now']]});logIt(ME(),'Task',`Asked Matt to sort out the overdue balance for ${c.name}`);render();toast('Task sent to Matt.')};
 
 /* ---- reports: income by programme and term ---- */
 const _rep3=A.reports;
-A.reports=function(){const v=_rep3();const R=[['Pre-school Babies',24180,22940],['Pre-school Toddlers',31620,30880],['Pre-school Pre-school',28450,27100],['Pre-school Juniors 1 to 4',52300,49800],['Pre-school Juniors 5 to 10',33900,34600],['Junior SwimFit',6120,5480],['Courses and swims',9830,12410]];const ta=R.reduce((a,r)=>a+r[1],0),tb=R.reduce((a,r)=>a+r[2],0);const gbp=n=>'£'+n.toLocaleString();const ch=(a,b)=>{const p=(a-b)/b*100;return `<span style="color:${p>=0?'var(--teal-ink)':'var(--red)'};font-weight:600">${p>=0?'+':''}${p.toFixed(1)}%</span>`};
+A.reports=function(){const v=_rep3();const R=[['Pre-school Babies',24180,22940],['Pre-school Toddlers',31620,30880],['Pre-school Pre-school',28450,27100],['Juniors 1 to 4',52300,49800],['Juniors 5 to 10',33900,34600],['Junior fitness',6120,5480],['Courses and swims',9830,12410]];const ta=R.reduce((a,r)=>a+r[1],0),tb=R.reduce((a,r)=>a+r[2],0);const gbp=n=>'£'+n.toLocaleString();const ch=(a,b)=>{const p=(a-b)/b*100;return `<span style="color:${p>=0?'var(--teal-ink)':'var(--red)'};font-weight:600">${p>=0?'+':''}${p.toFixed(1)}%</span>`};
   v.body+=`<div class="card"><div class="ch"><h3>Income by programme and term</h3><span class="sub">Autumn 2026 so far against summer 2026</span></div><div class="tbl"><table class="rt"><thead><tr><th>Programme</th><th class="num">Autumn 2026</th><th class="num">Summer 2026</th><th class="num">Change</th></tr></thead><tbody>${R.map(r=>`<tr><td><b>${r[0]}</b></td><td class="num">${gbp(r[1])}</td><td class="num">${gbp(r[2])}</td><td class="num">${ch(r[1],r[2])}</td></tr>`).join('')}<tr><td><b>Total</b></td><td class="num"><b>${gbp(ta)}</b></td><td class="num"><b>${gbp(tb)}</b></td><td class="num">${ch(ta,tb)}</td></tr></tbody></table></div></div>`;return v};
 
 /* ---- activity log with date filter ---- */
@@ -1912,7 +1912,7 @@ A.setup=function(){
 function teamHTML(){
   return `<div class="card"><div class="ch"><h3>Team</h3><button class="btn sm" data-a="inviteStaff">${ico('plus',16)} Add staff member</button></div>
   <div class="tbl"><table class="rt"><thead><tr><th>Name</th><th>Role</th><th>Venue</th><th>Status</th><th>Last login</th><th></th></tr></thead><tbody>
-  ${S.people.map((p,i)=>`<tr><td><div class="hrow" style="flex-wrap:nowrap;justify-content:flex-start"><span class="av" style="width:36px;height:36px;font-size:12px;${p.role==='Super admin'?'background:var(--yellow)':''}">${ini(p.n)}</span><div style="min-width:0"><b>${esc(p.n)}${p.n==='Phil'?' (owner)':''}</b><div class="sub" style="overflow-wrap:anywhere">${esc(p.e)}</div></div></div></td><td>${pill(p.role,ROLEC[p.role]||'grey')}</td><td>${esc(p.venue)}</td><td>${p.st==='Active'?pill('Active','green'):pill('Invite sent','amber')}</td><td>${p.last}</td><td>${p.st==='Active'?'':`<button class="btn sm ghost" data-a="resend" data-i="${i}">Resend invite</button>`}</td></tr>`).join('')}
+  ${S.people.map((p,i)=>`<tr><td><div class="hrow" style="flex-wrap:nowrap;justify-content:flex-start"><span class="av" style="width:36px;height:36px;font-size:12px;${p.role==='Super admin'?'background:var(--yellow)':''}">${ini(p.n)}</span><div style="min-width:0"><b>${esc(p.n)}${p.n==='Matt'?' (owner)':''}</b><div class="sub" style="overflow-wrap:anywhere">${esc(p.e)}</div></div></div></td><td>${pill(p.role,ROLEC[p.role]||'grey')}</td><td>${esc(p.venue)}</td><td>${p.st==='Active'?pill('Active','green'):pill('Invite sent','amber')}</td><td>${p.last}</td><td>${p.st==='Active'?'':`<button class="btn sm ghost" data-a="resend" data-i="${i}">Resend invite</button>`}</td></tr>`).join('')}
   </tbody></table></div></div>
   <div class="grid g2">
     <div class="card"><div class="ch"><h3>Staff email groups</h3><button class="btn sm ghost" data-a="toast" data-m="The new group form opens here.">${ico('plus',16)} New group</button></div>${S.groups.map((g,i)=>`<div class="row"><div class="av">${ico('users',17)}</div><div class="grow"><b>${g[0]}</b><div class="sub">${g[1]} people</div></div><button class="btn sm ghost" data-a="grpMail" data-i="${i}">${ico('mail',16)} Email group</button></div>`).join('')}</div>
@@ -1947,7 +1947,7 @@ A.staff=function(){
 
 /* ---- teacher: profile with qualification uploads, planned absences, award history ---- */
 T.profile=function(){
-  return {eb:'My profile',h:'Jake Robson',sub:'Swim teacher · Whitley Bay · Joined March 2024',body:`
+  return {eb:'My profile',h:'Callum Nixon',sub:'Swim teacher · Whitley Bay · Joined March 2024',body:`
   <div class="grid g2">
     <div class="card"><div class="ch"><h3>My details</h3><button class="btn sm ghost" data-a="toast" data-m="The details form opens here.">Edit</button></div>
       <div class="row"><span class="sub" style="width:80px">Email</span><div class="grow">jake@thebay.example</div></div>
@@ -1969,11 +1969,11 @@ document.addEventListener('change',e=>{const el=e.target;
 const _time3=T.time;
 T.time=function(){const v=_time3();
   v.body=v.body.replace('<label class="f">Note (optional)','<label class="f">Type<select id="hTy"><option>Holiday</option><option>Planned absence</option><option>Training course</option></select></label><label class="f">Note (optional)').replace('<h3>Request holiday</h3>','<h3>Request holiday or planned absence</h3>');
-  const mine=S.hols.filter(h=>h.n==='Jake Robson');
+  const mine=S.hols.filter(h=>h.n==='Callum Nixon');
   v.body+=`<div class="card"><div class="ch"><h3>My requests</h3></div>${mine.map(h=>`<div class="row"><div class="grow"><b>${esc(h.type||'Holiday')}</b><div class="sub">${esc(h.dates)}${h.note?' · '+esc(h.note):''}</div></div>${pill(h.st==='Pending'?'Waiting for approval':h.st,h.st==='Approved'?'green':h.st==='Declined'?'red':'amber')}</div>`).join('')||'<div class="empty">No requests yet.</div>'}</div>`;return v};
-ACT.reqHol=function(){const f=new Date(val('hF')),t=new Date(val('hT'));const fmt=x=>isNaN(x)?'':x.getDate()+' '+x.toLocaleString('en-GB',{month:'short'});const ty=val('hTy')||'Holiday';S.hols.push({id:Date.now(),n:'Jake Robson',type:ty,dates:fmt(f)+' to '+fmt(t),note:val('hN'),st:'Pending'});render();toast(`${ty} request sent for approval.`)};
+ACT.reqHol=function(){const f=new Date(val('hF')),t=new Date(val('hT'));const fmt=x=>isNaN(x)?'':x.getDate()+' '+x.toLocaleString('en-GB',{month:'short'});const ty=val('hTy')||'Holiday';S.hols.push({id:Date.now(),n:'Callum Nixon',type:ty,dates:fmt(f)+' to '+fmt(t),note:val('hN'),st:'Pending'});render();toast(`${ty} request sent for approval.`)};
 ACT.awardModal=function(d){const sk=['Front crawl for 10 metres','Backstroke for 10 metres','Breaststroke kick for 10 metres','Tread water for 30 seconds','Surface dive to collect an object','Swim 25 metres, any stroke'];
-  const hist=[['Stage 2 badge','21 Mar 2026','Owen Scott'],['10 lessons in a row','10 Oct 2026','THE BAY team'],['Stage 1 badge','8 Nov 2025','Owen Scott']];
+  const hist=[['Stage 2 badge','21 Mar 2026','Liam Charlton'],['10 lessons in a row','10 Oct 2026','THE BAY team'],['Stage 1 badge','8 Nov 2025','Liam Charlton']];
   modal(`${esc(d.n)}: skills and awards`,`<p class="sub">Tick the skills achieved today. The parent sees them in the badge tracker.</p><div class="stack">${sk.map((s,i)=>`<label class="chk" style="padding:4px 0"><input type="checkbox" class="aw" ${i<2?'checked disabled':''}> ${s}${i<2?' <span class="sub">(already achieved)</span>':''}</label>`).join('')}</div>
   <div><div class="eb" style="margin:4px 0 6px">Award history</div>${hist.map(h=>`<div class="row"><div class="av y">${ico('star',16)}</div><div class="grow"><b>${h[0]}</b><div class="sub">Awarded by ${h[2]}</div></div><span class="sub">${h[1]}</span></div>`).join('')}</div>`,`<button class="btn navy" data-a="awardSave" data-n="${esc(d.n)}">Save skills</button>`)};
 
@@ -1982,7 +1982,7 @@ function receiptPDF(p,i){
   if(!jspdfReady())return;const doc=new window.jspdf.jsPDF({unit:'mm',format:'a4'});
   doc.setFillColor(0,34,58);doc.rect(0,0,210,36,'F');pdfLogo(doc,18,23,22,[255,255,255]);
   doc.setFont('helvetica','bold');doc.setFontSize(10);doc.setTextColor(254,224,3);doc.text('RECEIPT',192,23,{align:'right',charSpace:1});
-  const rows=[['Receipt number','PP-2026-'+(4810+i)],['Date',p[0]],['Paid by','Sarah Thompson'],['For',p[1]],['Method',p[2]],['Status',p[4]]];
+  const rows=[['Receipt number','PP-2026-'+(4810+i)],['Date',p[0]],['Paid by','Claire Mitchell'],['For',p[1]],['Method',p[2]],['Status',p[4]]];
   let y=58;doc.setFontSize(12);rows.forEach(r=>{doc.setFont('helvetica','normal');doc.setTextColor(102,120,138);doc.text(r[0],18,y);doc.setFont('helvetica','bold');doc.setTextColor(0,34,58);doc.text(String(r[1]),80,y);doc.setDrawColor(225,232,238);doc.line(18,y+4,192,y+4);y+=13});
   doc.setFillColor(255,245,199);doc.roundedRect(18,y+2,174,22,3,3,'F');doc.setFontSize(13);doc.setTextColor(0,34,58);doc.text('Amount',25,y+16);doc.setFontSize(18);doc.text((p[3]<0?'-':'')+'£'+Math.abs(p[3]).toFixed(2),185,y+16,{align:'right'});
   doc.setFont('helvetica','normal');doc.setFontSize(9);doc.setTextColor(102,120,138);doc.text('THE BAY  ·  Whitley Bay, North Tyneside  ·  thebay.example',105,285,{align:'center'});
@@ -2002,18 +2002,18 @@ ACT.doLogin=function(){S.view='home';render();window.scrollTo({top:0});toast('We
 ACT.doReg=function(){if(!val('rgF').trim()||!/\S+@\S+\.\S+/.test(val('rgE'))){toast('Add your name and a valid email address.');return}if(!$('#rgC').checked){toast('Please agree to the terms to continue.');return}S.view='home';render();window.scrollTo({top:0});toast('Account created. We have emailed you a link to confirm your address.')};
 ACT.logout=function(){S.view='login';S.loginTab='in';render();window.scrollTo({top:0})};
 const _acct3=P.acct;P.acct=function(){const v=_acct3();v.body+=`<div class="hrow"><button class="btn ghost" data-a="logout">Log out</button></div>`;return v};
-const CLS=[['Pre-school Babies','Mon 10:00','Whitley Bay',2,24],['Pre-school Babies','Thu 11:00','Whitley Bay',0,24],['Pre-school Toddlers','Fri 10:00','Whitley Bay',2,24],['Pre-school Toddlers','Sat 09:00','Whitley Bay',0,24],['Pre-school Pre-school','Tue 09:45','Whitley Bay',3,28],['Pre-school Pre-school','Sat 11:00','Whitley Bay',1,28],['Pre-school Juniors Stage 2','Thu 17:30','Whitley Bay',2,34],['Pre-school Juniors Stage 4','Sun 10:00','Whitley Bay',3,34],['Pre-school Juniors Stage 5','Wed 17:15','Whitley Bay',3,34]];
+const CLS=[['Pre-school Babies','Mon 10:00','Whitley Bay',2,24],['Pre-school Babies','Thu 11:00','Whitley Bay',0,24],['Pre-school Toddlers','Fri 10:00','Whitley Bay',2,24],['Pre-school Toddlers','Sat 09:00','Whitley Bay',0,24],['Pre-school Pre-school','Tue 09:45','Whitley Bay',3,28],['Pre-school Pre-school','Sat 11:00','Whitley Bay',1,28],['Juniors Stage 2','Thu 17:30','Whitley Bay',2,34],['Juniors Stage 4','Sun 10:00','Whitley Bay',3,34],['Juniors Stage 5','Wed 17:15','Whitley Bay',3,34]];
 function bookList(){const p=S.bookP||'All';return CLS.map((c,i)=>[c,i]).filter(([c])=>p==='All'||c[0].startsWith(p)).map(([c,i],n)=>`<label class="opt"><input type="radio" name="bkC" value="${i}" ${n===0?'checked':''}><span class="grow"><b style="color:var(--navy);font-family:var(--display)">${c[0]}</b><span class="sub" style="display:block">${c[1]} · ${c[2]} · £${c[4]} a month</span></span>${c[3]?pill(c[3]+' space'+(c[3]>1?'s':''),'green'):pill('Full · waiting list','amber')}</label>`).join('')||'<div class="empty">No classes match.</div>'}
 ACT.bookModal=function(d){S.bookP=d.p||'All';const kids=['Olivia','Alfie',...(S.newKid?[S.newKid]:[])];
-  modal('Book a class',`<div class="form"><div class="two"><label class="f">Who is swimming?<select id="bkW">${kids.map(k=>`<option ${k===S.newKid?'selected':''}>${esc(k)}</option>`).join('')}</select></label><label class="f">Programme<select id="bkP" data-in="bkP">${['All','Pre-school Babies','Pre-school Toddlers','Pre-school Pre-school','Pre-school Juniors'].map(o=>`<option ${o===S.bookP?'selected':''}>${o}</option>`).join('')}</select></label></div>
+  modal('Book a class',`<div class="form"><div class="two"><label class="f">Who is swimming?<select id="bkW">${kids.map(k=>`<option ${k===S.newKid?'selected':''}>${esc(k)}</option>`).join('')}</select></label><label class="f">Programme<select id="bkP" data-in="bkP">${['All','Pre-school Babies','Pre-school Toddlers','Pre-school Pre-school','Juniors'].map(o=>`<option ${o===S.bookP?'selected':''}>${o}</option>`).join('')}</select></label></div>
   <div class="stack" id="bkL">${bookList()}</div><p class="note">${ico('info',16)} Lessons are added to your monthly Direct Debit. The first month only covers the lessons left in it.</p></div>`,`<button class="btn navy" data-a="bookDo">Book this class</button><button class="btn ghost" data-a="close">Cancel</button>`)};
 ACT.bookDo=function(){const r=document.querySelector('input[name=bkC]:checked');if(!r){toast('Choose a class first.');return}const c=CLS[+r.value],w=val('bkW');
   if(!c[3]){S.waits.push({kid:w,cls:`${c[0]} · ${c[1]} · ${c[2]}`,pos:'3 of 3',offered:false});close();render();toast(`${w} is on the waiting list. We will email you when a space opens.`);return}
-  c[3]--;logIt('Sarah Thompson','Booking',`Booked ${w} into ${c[0]}, ${c[1]}, ${c[2]}`);close();render();toast(`Booked. ${w} starts ${c[0]} on ${c[1].split(' ')[0]} at ${c[1].split(' ')[1]}. £${c[4]} a month is added to your Direct Debit.`)};
+  c[3]--;logIt('Claire Mitchell','Booking',`Booked ${w} into ${c[0]}, ${c[1]}, ${c[2]}`);close();render();toast(`Booked. ${w} starts ${c[0]} on ${c[1].split(' ')[0]} at ${c[1].split(' ')[1]}. £${c[4]} a month is added to your Direct Debit.`)};
 document.addEventListener('change',e=>{if(e.target.dataset&&e.target.dataset.in==='bkP'){S.bookP=e.target.value;$('#bkL').innerHTML=bookList()}});
 ACT.assess=function(){const a=val('asA'),dd=val('asD'),n=val('asN')||'your swimmer';let r='Pre-school Babies';
-  if(a.startsWith('18'))r='Pre-school Toddlers';else if(a.startsWith('3'))r='Pre-school Pre-school';else if(a.startsWith('School'))r=dd==='Not yet'?'Pre-school Juniors Stage 1':dd.startsWith('About')?'Pre-school Juniors Stage 2':dd.startsWith('10')?'Pre-school Juniors Stage 3':'Pre-school Juniors Stage 5';
-  S.newKid=val('asN').trim()||null;const prog=r.startsWith('Pre-school Juniors')?'Pre-school Juniors':r;
+  if(a.startsWith('18'))r='Pre-school Toddlers';else if(a.startsWith('3'))r='Pre-school Pre-school';else if(a.startsWith('School'))r=dd==='Not yet'?'Juniors Stage 1':dd.startsWith('About')?'Juniors Stage 2':dd.startsWith('10')?'Juniors Stage 3':'Juniors Stage 5';
+  S.newKid=val('asN').trim()||null;const prog=r.startsWith('Juniors')?'Juniors':r;
   $('#asOut').innerHTML=`<div class="alert t-green">${ico('star')}<div class="grow"><b>We suggest ${r} for ${esc(n)}.</b> A teacher checks this in the first lesson and can move them if needed.</div></div><button class="btn" data-a="bookModal" data-p="${prog}" style="justify-self:start">Find a ${r.replace(/ Stage \d+$/,'')} class</button>`};
 const _les3=P.lessons;P.lessons=function(){const v=_les3();v.body=`<div class="hrow"><button class="btn" data-a="bookModal">${ico('plus',18)} Book a class</button><button class="btn ghost" data-a="assessModal">Help me choose a class</button></div>`+v.body;return v};
 
@@ -2046,7 +2046,7 @@ ACT.showMe=function(d){const [r,v,x]=d.t.split(':');S.role=r;S.preview=null;S.ed
   S.view=v;render();window.scrollTo({top:0})};
 
 /* ================= v3: email builder ================= */
-const FAMS=[{id:'sarah',label:'Sarah Thompson',parent:'Sarah',swimmer:'Olivia',cls:'Pre-school Juniors Stage 4',time:'Saturday at 9:30am',venue:'Whitley Bay'},{id:'daniel',label:'Daniel Price',parent:'Daniel',swimmer:'Mia',cls:'Pre-school Juniors Stage 5',time:'Wednesday at 5:15pm',venue:'Whitley Bay'},{id:'laura',label:'Laura Bennett',parent:'Laura',swimmer:'Isla',cls:'Pre-school Juniors Stage 2',time:'Thursday at 5:30pm',venue:'Whitley Bay'}];
+const FAMS=[{id:'sarah',label:'Claire Mitchell',parent:'Sarah',swimmer:'Olivia',cls:'Juniors Stage 4',time:'Saturday at 9:30am',venue:'Whitley Bay'},{id:'daniel',label:'Daniel Price',parent:'Daniel',swimmer:'Mia',cls:'Juniors Stage 5',time:'Wednesday at 5:15pm',venue:'Whitley Bay'},{id:'laura',label:'Laura Bennett',parent:'Laura',swimmer:'Isla',cls:'Juniors Stage 2',time:'Thursday at 5:30pm',venue:'Whitley Bay'}];
 const PTAGS=[['parent_name','Parent first name'],['swimmer_name','Swimmer first name'],['class','Class name'],['lesson_time','Lesson day and time'],['venue','Venue']];
 const DZ={header:'#00223A',accent:'#FEE003',btn:'#FEE003',btnText:'#00223A',bg:'#F4F7F9',font:'Outfit',corners:'round',footer:'THE BAY · Swim, eat and play in Whitley Bay, North Tyneside'};
 const HEADERS=[['#00223A','Navy'],['#1E7564','Teal'],['#5B57A6','Purple'],['#3D5468','Slate']];
@@ -2062,11 +2062,11 @@ const PRESET={
   Announcement:{look:'crest',blocks:[{t:'h',v:"Important: a change to {swimmer_name}'s lesson",size:'M',align:'left'},{t:'p',v:'Hi {parent_name},\n\nWe wanted to let you know about a change to **{class}** on {lesson_time} at {venue}.',align:'left'},{t:'btn',v:'See the details',url:'https://thebay.example/account',style:'fill',align:'left'}]},
   Event:{look:'light',blocks:[{t:'img',src:null,alt:'Festive pool party',w:'full',cap:''},{t:'h',v:'You are invited to our festive pool party',size:'L',align:'center'},{t:'p',v:'Join us on **Saturday 12 December** for games, music and hot chocolate in the cafe.',align:'center'},{t:'btn',v:'Book your place',url:'https://thebay.example/book/',style:'fill',align:'center'}]},
   Offer:{look:'light',blocks:[{t:'h',v:'A treat for {swimmer_name}',size:'L',align:'left'},{t:'p',v:'Book a Christmas crash course before 30 November and get a free family swim.',align:'left'},{t:'box',title:'Offer ends 30 November',v:'Five lessons between 21 and 31 December at both venues.',tone:'aqua'},{t:'btn',v:'Claim the offer',url:'https://thebay.example/book/',style:'fill',align:'left'}]},
-  Letter:{look:'letter',blocks:[{t:'p',v:'Dear {parent_name},\n\nThank you for being part of the THE BAY family this term. Watching {swimmer_name} grow in confidence in the water has been a joy for the whole team.\n\nSpring term starts on Monday 4 January, and rebooking opens on 23 November.',align:'left'},{t:'p',v:'Warm wishes,\n**Phil and the THE BAY team**',align:'left'}]}
+  Letter:{look:'letter',blocks:[{t:'p',v:'Dear {parent_name},\n\nThank you for being part of the THE BAY family this term. Watching {swimmer_name} grow in confidence in the water has been a joy for the whole team.\n\nSpring term starts on Monday 4 January, and rebooking opens on 23 November.',align:'left'},{t:'p',v:'Warm wishes,\n**Matt and the THE BAY team**',align:'left'}]}
 };
 const clone3=o=>JSON.parse(JSON.stringify(o));
-S.templates=[{id:1,name:'Monthly newsletter',...clone3(PRESET.Newsletter),design:{...DZ},used:6},{id:2,name:'Important announcement',...clone3(PRESET.Announcement),design:{...DZ},used:9},{id:3,name:'Event invite',...clone3(PRESET.Event),design:{...DZ,header:'#1E7564'},used:4},{id:4,name:'Special offer',...clone3(PRESET.Offer),design:{...DZ,btn:'#00223A',btnText:'#FFFFFF'},used:3},{id:5,name:'Letter from Phil',...clone3(PRESET.Letter),design:{...DZ,font:'Georgia'},used:2}];
-const SEG=[['all','Everyone subscribed',1214],['current','Parents of current swimmers',1102],['kill','Whitley Bay families',618],['shire','Whitley Bay families',486],['little','Babies and Toddlers',412],['juniors','Pre-school Juniors',694],['leads','Enquiries who have not booked yet',96],['cafe','Cafe and play sign-ups',140]];
+S.templates=[{id:1,name:'Monthly newsletter',...clone3(PRESET.Newsletter),design:{...DZ},used:6},{id:2,name:'Important announcement',...clone3(PRESET.Announcement),design:{...DZ},used:9},{id:3,name:'Event invite',...clone3(PRESET.Event),design:{...DZ,header:'#1E7564'},used:4},{id:4,name:'Special offer',...clone3(PRESET.Offer),design:{...DZ,btn:'#00223A',btnText:'#FFFFFF'},used:3},{id:5,name:'Letter from Matt',...clone3(PRESET.Letter),design:{...DZ,font:'Georgia'},used:2}];
+const SEG=[['all','Everyone subscribed',1214],['current','Parents of current swimmers',1102],['kill','Whitley Bay families',618],['shire','Whitley Bay families',486],['little','Babies and Toddlers',412],['juniors','Juniors',694],['leads','Enquiries who have not booked yet',96],['cafe','Cafe and play sign-ups',140]];
 const EXCL=[['overdue','Families with an overdue balance',23],['recent','People emailed in the last 3 days',38],['newfam','Families who joined this week',12]];
 const AUDMAP={'Everyone subscribed':['all'],'Parents of current swimmers':['current'],'Venue: Whitley Bay':['shire'],'Venue: Whitley Bay':['kill'],'Tagged: Babies and Toddlers':['little']};
 S.prevFam='sarah';S.prevMode='desktop';S.selBlock=null;S.edMob='edit';
@@ -2092,7 +2092,7 @@ function blockHTML(b,d,f,ff,r,ph){
 }
 function emailDoc(c,f,mode,live){
   const d={...DZ,...(c.design||{})},ph=mode==='phone',ff=d.font==='Georgia'?"Georgia,'Times New Roman',serif":`'${d.font}','Segoe UI',system-ui,sans-serif`,r=d.corners==='square'?'4px':'12px';
-  const logo=(sz,col)=>`<span style="font:600 ${sz}px/1 'Outfit','Segoe UI',system-ui,sans-serif;letter-spacing:-.5px;color:${col}">PaddleP<span style="color:${d.accent}">o</span>d</span>`;
+  const logo=(sz,col)=>`<span style="font:600 ${sz}px/1 'Outfit','Segoe UI',system-ui,sans-serif;letter-spacing:-.5px;color:${col}">THE <span style="color:${d.accent}">BAY</span></span>`;
   const head=c.look==='light'?`<div style="background:#FFFFFF;padding:${ph?'22px 20px 0':'28px 36px 0'}">${logo(ph?26:30,d.header)}</div><div style="height:3px;background:${d.accent};margin:${ph?'16px 20px 0':'18px 36px 0'};border-radius:3px"></div>`
     :c.look==='letter'?`<div style="padding:${ph?'24px 20px 0':'32px 36px 0'}">${logo(20,d.header)}<div style="font:400 13px ${ff};color:#66788A;margin-top:16px">Wednesday 4 November 2026</div></div>`
     :`<div style="background:${d.header};padding:${ph?'26px 16px':'34px 24px'};text-align:center">${logo(ph?30:38,'#FFFFFF')}<div style="color:rgba(255,255,255,.78);font:600 11.5px/1.4 ${ff};letter-spacing:2px;text-transform:uppercase;margin-top:10px">Swim · Eat · Play</div></div><div style="height:5px;background:${d.accent}"></div>`;
@@ -2155,7 +2155,7 @@ function audStep(){
 function checks(c){const imgs=c.blocks.filter(b=>b.t==='img'),btns=c.blocks.filter(b=>b.t==='btn');return [[!!c.subj.trim(),'Subject line added',true],[!!c.pre.trim(),'Preview line added',false],[c.blocks.length>0,'The email has content',true],[imgs.every(b=>b.src),imgs.length?'Every image has been uploaded':'No images to check',false],[imgs.every(b=>b.alt&&b.alt.trim()),'Every image has a description',false],[btns.every(b=>/^https:\/\//.test(b.url||'')),'Button links start with https://',false],[true,'Unsubscribe link and THE BAY details are added automatically',false],[true,'Missing names show as "there", so no email says "Hi ,"',false]]}
 function sendStep(){
   const c=S.edit,ck=checks(c),block=ck.some(x=>!x[0]&&x[2]),n=audN3(c);
-  return `<div class="card"><div class="ch"><h3>Send a test</h3></div><div class="hrow" style="flex-wrap:nowrap"><input type="email" id="etE" value="${isSuper()?'phil':'emma'}@thebay.example" aria-label="Test email address"><button class="btn ghost" data-a="eTest">Send test</button></div><p class="hint" style="margin-top:8px">The test uses ${esc(famNow().label)}'s details, as in the preview.</p></div>
+  return `<div class="card"><div class="ch"><h3>Send a test</h3></div><div class="hrow" style="flex-wrap:nowrap"><input type="email" id="etE" value="${isSuper()?'matt':'jo'}@thebay.example" aria-label="Test email address"><button class="btn ghost" data-a="eTest">Send test</button></div><p class="hint" style="margin-top:8px">The test uses ${esc(famNow().label)}'s details, as in the preview.</p></div>
   <div class="card"><div class="ch"><h3>Checks</h3>${block?pill('Fix before sending','red'):ck.every(x=>x[0])?pill('All good','green'):pill('Worth a look','amber')}</div>${ck.map(x=>`<div class="ckrow"><span class="tick ${x[0]?'on':x[2]?'bad':'warn'}">${ico(x[0]?'check':'alert',14)}</span><div class="grow">${x[1]}</div></div>`).join('')}</div>
   <div class="card"><div class="ch"><h3>When</h3></div><div class="stack">
     <label class="opt"><input type="radio" name="whn" data-a="whn" value="now" ${c.schedule!=='later'?'checked':''}><span class="grow"><b style="color:var(--navy)">Send now</b></span></label>
@@ -2272,7 +2272,7 @@ S.posts=[
  {id:1,d:'2026-10-27',t:'18:00',ch:['ig','fb'],title:'Half-term family swim photos',type:'Photo carousel',st:'Posted',cap:'What a half term! Thank you to every family who joined our family swims.',res:{reach:6420,eng:7.1,clicks:212}},
  {id:2,d:'2026-10-29',t:'12:00',ch:['tt'],title:'Toddler tip: blowing bubbles',type:'Short video',st:'Posted',cap:'Blowing bubbles is the first step to happy swimming. Try it at bath time tonight.',res:{reach:14800,eng:8.9,clicks:96}},
  {id:3,d:'2026-11-02',t:'16:05',ch:['em'],title:'Whitley Bay pool closed on 18 November',type:'Email',st:'Posted',cap:'Sent to 486 Whitley Bay families.',res:{reach:484,eng:76,clicks:58}},
- {id:4,d:'2026-11-03',t:'19:00',ch:['ig'],title:'Meet the teacher: Jake',type:'Reel',st:'Posted',cap:'Say hello to Jake, who teaches Pre-school Juniors at Whitley Bay.',res:{reach:9120,eng:6.4,clicks:131}},
+ {id:4,d:'2026-11-03',t:'19:00',ch:['ig'],title:'Meet the teacher: Jake',type:'Reel',st:'Posted',cap:'Say hello to Jake, who teaches Juniors at Whitley Bay.',res:{reach:9120,eng:6.4,clicks:131}},
  {id:5,d:'2026-11-06',t:'18:30',ch:['ig','fb'],title:'Christmas crash courses now booking',type:'Photo',st:'Scheduled',cap:'Five lessons between 21 and 31 December. Small groups, same teacher every day.'},
  {id:6,d:'2026-11-08',t:'10:00',ch:['web'],title:'Blog: 5 benefits of baby swimming',type:'Blog post',st:'Scheduled',cap:'From stronger hearts and lungs to better sleep.'},
  {id:7,d:'2026-11-10',t:'12:30',ch:['tt','ig'],title:'Stage 4 skills in 30 seconds',type:'Short video',st:'Scheduled',cap:'Treading water, sitting dives and more.'},
@@ -2417,5 +2417,5 @@ fromHash(); render();
 <script src="/account/ops.js"></script>
 <link rel="stylesheet" href="/account/fb.css"><link rel="stylesheet" href="/account/fb3.css">
 <script src="/account/fb.js"></script>
-<script src="/account/fb2.js"></script><script src="/account/guide.js"></script><script src="/account/bay.js"></script><script src="/account/fb3.js"></script>
+<script src="/account/fb2.js"></script><script src="/account/guide.js"></script><script src="/account/bay.js"></script><script src="/account/photos.js"></script><script src="/account/fb3.js"></script>
 <script src="/account/ui.js"></script></body></html>
