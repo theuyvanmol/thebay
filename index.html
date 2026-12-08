@@ -83,6 +83,36 @@ details p{margin:12px 0 0;color:#40525f}
 .card{background:var(--sand);border-radius:var(--r);padding:36px}.card p{margin-bottom:.7em}.card a.t{color:var(--sea-d);font-weight:700}
 footer{background:var(--deep);color:#bfd0db;padding:56px 0 40px;font-size:15px}
 footer .wrap{display:flex;justify-content:space-between;gap:40px;flex-wrap:wrap}footer a{color:#fff}footer .brand{margin-bottom:12px}
+
+.band{height:clamp(160px,22vw,300px);overflow:hidden}.band img{width:100%;height:100%;object-fit:cover}
+/* hero v2 */
+.hero2{position:relative;min-height:clamp(560px,calc(100svh - 72px),820px);display:flex;align-items:center;color:#fff;background:#0f2a40 url(/assets/r-hero.webp) center/cover no-repeat;isolation:isolate}
+.hero2:before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(15,31,51,.94) 0%,rgba(15,31,51,.82) 36%,rgba(15,31,51,.25) 70%,rgba(15,31,51,.05) 100%)}
+.hero2-in{display:grid;grid-template-columns:1.1fr .7fr;gap:48px;align-items:center;padding-top:56px;padding-bottom:56px;width:100%}
+.hero2 h1{color:#fff;font-size:clamp(44px,6.4vw,88px)}.hero2 .eyebrow{color:var(--sun)}
+.hero2 .lead{font-size:20px;max-width:28em;color:#e3edf3;margin:24px 0 32px}.hero2 .cta{display:flex;gap:14px;flex-wrap:wrap}
+.btn.ghostw{background:none;border:2px solid #fff;color:#fff;padding:14px 24px}.btn.ghostw:hover{background:#fff;color:var(--navy)}
+.next{background:#fff;color:var(--ink);border-radius:24px;padding:26px;box-shadow:0 24px 60px #0f1f3355;justify-self:end;width:100%;max-width:380px}
+.next h3{margin-bottom:14px}.next a.btn{display:block;text-align:center;margin-top:16px}
+.nrow{display:flex;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);text-decoration:none}.nrow:last-of-type{border:0}
+.nrow .dt{flex:none;width:58px;text-align:center;background:var(--sand);border-radius:12px;padding:6px 0;font:700 12px/1.1 'DM Sans';text-transform:uppercase;color:var(--muted)}.nrow .dt b{display:block;font:700 24px/1.05 'Fredoka';color:var(--navy)}
+.nrow div:last-child b{display:block;font-size:16px}.nrow small{color:var(--muted)}.nrow em{font-style:normal;color:var(--sea-d);font-weight:700;font-size:13px}
+/* ways cards */
+.ways{padding:80px 0 40px}.ways h2{margin-bottom:34px}
+.wgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.wc{display:flex;flex-direction:column;background:#fff;border-radius:26px;overflow:hidden;text-decoration:none;border:1px solid var(--line);box-shadow:0 2px 0 var(--line);transition:transform .2s,box-shadow .2s}
+.wc:hover{transform:translateY(-6px);box-shadow:0 22px 40px #182c4524}
+.wi{aspect-ratio:4/3;overflow:hidden;background:var(--navy)}.wi img{width:100%;height:100%;object-fit:cover;transition:transform .5s}.wc:hover .wi img{transform:scale(1.05)}
+.wb{padding:24px 26px 28px;display:flex;flex-direction:column;gap:8px;flex:1}.wb p{margin:0;color:#4a5d6b}.wb h3{font-size:26px}
+.tag{align-self:flex-start;font:700 12px/1 'DM Sans';letter-spacing:.1em;text-transform:uppercase;padding:7px 12px;border-radius:99px}.t1{background:#fde9a8;color:#6b4e00}.t2{background:#cfeaf0;color:#0d5566}.t3{background:#e9dcc3;color:#5a4120}
+.go{margin-top:auto;padding-top:12px;font-weight:700;color:var(--navy)}.go:after{content:' →'}
+/* nicer price + session cards */
+.pc{position:relative;overflow:hidden;padding-top:30px}.pc:before{content:'';position:absolute;left:0;right:0;top:0;height:8px;background:var(--sea)}.pc:nth-child(2):before{background:var(--sun)}.pc:nth-child(3):before{background:#e08a5a}.pc:nth-child(4):before{background:#7ab98f}
+.sess a{border-radius:20px;padding:0;overflow:hidden;display:flex}.sess .dd{flex:none;width:64px;background:var(--navy);color:#fff;text-align:center;padding:14px 0;font:700 12px/1.1 'DM Sans';text-transform:uppercase}.sess .dd b{display:block;font:700 26px/1.1 'Fredoka';color:var(--sun)}.sess .bd{padding:14px 16px}
+/* gallery cards */
+.gal figure{margin:0}.gal figcaption{padding:10px 4px 0;font-weight:600;font-size:15px;color:var(--navy)}.gal figcaption small{display:block;font-weight:400;color:var(--muted)}
+.gal .pic{border-radius:24px}
+@media(max-width:920px){.hero2-in{grid-template-columns:1fr;padding-top:40px}.hero2:before{background:linear-gradient(180deg,rgba(15,31,51,.9),rgba(15,31,51,.7))}.next{justify-self:stretch;max-width:none}.wgrid{grid-template-columns:1fr}.ways{padding:56px 0 20px}.hero2{min-height:0}}
 @media(max-width:920px){
  body{font-size:16px}section{padding:64px 0}.wrap{padding:0 20px}
  nav{position:absolute;top:72px;left:0;right:0;background:var(--navy);flex-direction:column;align-items:flex-start;padding:8px 20px 24px;gap:0;display:none}nav.open{display:flex}nav a{padding:14px 0;width:100%;border-bottom:1px solid #ffffff1a;font-size:17px}nav a.btn{margin-top:14px;text-align:center;border:0}
@@ -100,22 +130,30 @@ footer .wrap{display:flex;justify-content:space-between;gap:40px;flex-wrap:wrap}
 <nav id="nav"><a href="#play">Play</a><a href="#swim">Swimming</a><a href="#cafe">Café</a><a href="#visit">Visit</a><a class="btn" href="/book/">Book now</a></nav></div></header>
 
 <main>
-<div class="hero"><div class="wrap">
- <div>
-  <span class="eyebrow">Marden Road, Whitley Bay</span>
-  <h1>Swim, play and stay for a brew.</h1>
-  <p class="lead">A swimming pool, an indoor play room and a café under one roof. Pick a session, book it online, and spend the morning (or the afternoon) in one place.</p>
-  <div class="cta"><a class="btn" href="/book/">Book a play session</a><a class="btn line" href="#swim">Swimming lessons</a></div>
+<div class="hero2">
+ <div class="wrap hero2-in">
+  <div class="hero2-copy">
+   <span class="eyebrow">Marden Road, Whitley Bay</span>
+   <h1>Swim, play and stay for a brew.</h1>
+   <p class="lead">A swimming pool, an indoor play room and a café under one roof. Pick a session, book it online, and spend the morning (or the afternoon) in one place.</p>
+   <div class="cta"><a class="btn" href="/book/">Book a play session</a><a class="btn ghostw" href="#swim">Swimming lessons</a></div>
+  </div>
+  <aside class="next" aria-label="Next sessions"><h3>Next up</h3><div id="nextUp"><p style="color:var(--muted)">Loading…</p></div><a class="btn dark" href="/book/">See all times</a></aside>
  </div>
- <figure><div class="big"><img src="/assets/r-play.webp" alt="The indoor play room at THE BAY with a play kitchen, small tables and a woodland mural" width="900" height="1125"></div>
- <div class="small"><img src="/assets/r-pool.webp" alt="The swimming pool at THE BAY" width="1100" height="629"></div></figure>
 </div>
 <div class="facts"><div class="wrap">
  <div><b>From £7</b><span>per child, play session</span></div>
  <div><b>Babies free</b><span>under 6 months, with a paying sibling</span></div>
  <div><b>Ages 8 &amp; under</b><span>for indoor play</span></div>
  <div><b>Café on site</b><span>hot drinks and food, adults and children</span></div>
-</div></div></div>
+</div></div>
+
+<section class="ways"><div class="wrap"><span class="eyebrow">One building, three ways to spend the day</span><h2>What would you like to do?</h2>
+ <div class="wgrid">
+  <a class="wc" href="#play"><div class="wi"><img src="/assets/c-mural.webp" alt="Play kitchen and woodland mural in the play room" loading="lazy"></div><div class="wb"><span class="tag t1">Indoor play</span><h3>Come and Play</h3><p>Role play, soft play and a baby space for ages 8 and under.</p><span class="go">From £7 per child</span></div></a>
+  <a class="wc" href="#swim"><div class="wi"><img src="/assets/r-pool.webp" alt="The swimming pool" loading="lazy"></div><div class="wb"><span class="tag t2">Swimming</span><h3>Lessons for every stage</h3><p>Baby and toddler classes through to school-age swimmers.</p><span class="go">Book a lesson</span></div></a>
+  <a class="wc" href="#cafe"><div class="wi"><img src="/assets/cafe-art.svg" alt="" loading="lazy"></div><div class="wb"><span class="tag t3">Café</span><h3>A proper sit-down</h3><p>Hot and cold drinks and food for adults and children.</p><span class="go">Reserve a table</span></div></a>
+ </div></div></section>
 
 <section id="play"><div class="wrap split">
  <div class="pic tall"><img src="/assets/r-baby.webp" alt="The baby space at THE BAY, with a soft play mat and shelves of toys" loading="lazy" width="700" height="876"></div>
@@ -157,15 +195,16 @@ footer .wrap{display:flex;justify-content:space-between;gap:40px;flex-wrap:wrap}
  <div class="copy"><span class="eyebrow">Café</span><h2>Sit down. Have a coffee.</h2>
  <p>Hot and cold drinks and food for adults and children, served in the building, so you do not have to choose between a coffee and keeping an eye on the little ones. Please remember that no outside food is allowed in the play area.</p>
  <a class="btn" href="/book/">Reserve a café table</a></div>
- <div class="box"><ul><li>Hot drinks <span>On site</span></li><li>Cold drinks <span>On site</span></li><li>Food for adults <span>On site</span></li><li>Food for children <span>On site</span></li></ul></div>
+ <div class="pic wide" style="border-radius:26px"><img src="/assets/cafe-art.svg" alt="" loading="lazy"></div>
 </div></section>
 
-<section><div class="wrap"><div class="gal">
- <div class="pic"><img src="/assets/r-dress.webp" alt="Dressing-up corner" loading="lazy" width="600" height="751"></div>
- <div class="pic"><img src="/assets/r-books.webp" alt="Book and toy shelves" loading="lazy" width="600" height="751"></div>
-  <div class="pic"><img src="/assets/r-play.webp" alt="Play kitchen and mural" loading="lazy" width="900" height="1125"></div>
+<section><div class="wrap"><div class="gal" style="align-items:start">
+ <figure><div class="pic"><img src="/assets/r-dress.webp" alt="Dressing-up corner" loading="lazy" width="600" height="751"></div><figcaption>Dressing-up corner<small>Role play that changes theme</small></figcaption></figure>
+ <figure><div class="pic"><img src="/assets/r-books.webp" alt="Book and toy shelves" loading="lazy" width="600" height="751"></div><figcaption>Books and baby space<small>Soft mats for the smallest</small></figcaption></figure>
+  <figure><div class="pic"><img src="/assets/c-tables.webp" alt="Tables and chairs in the play room" loading="lazy"></div><figcaption>Tables and chairs<small>Room for snacks and crafts</small></figcaption></figure>
 </div></div></section>
 
+<div class="band"><img src="/assets/c-ceiling.webp" alt="Coloured fabric streamers across the play room ceiling" loading="lazy"></div>
 <div class="vouch"><div class="wrap"><div><h2>Play-session vouchers</h2><p>£10 or £20 vouchers, valid for a year from purchase. Easy to give, hard to waste. Existing vouchers are still bought and redeemed through Bookwhen for now.</p></div><a class="btn dark" href="https://bookwhen.com/thebay" rel="noopener" target="_blank">Buy a voucher</a></div></div>
 
 <section id="visit"><div class="wrap visit">
@@ -189,7 +228,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:40px;flex-wrap:wrap}
 (()=>{const bg=document.getElementById('bg'),nav=document.getElementById('nav');bg.onclick=()=>{const o=nav.classList.toggle('open');bg.setAttribute('aria-expanded',o)};nav.querySelectorAll('a').forEach(a=>a.onclick=()=>nav.classList.remove('open'));
 try{const d=BAYSTORE.read(),now=new Date(),fmt=s=>new Date(s).toLocaleString('en-GB',{timeZone:'Europe/London',weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
 const up=k=>d.sessions.filter(s=>s.kind===k&&s.active&&new Date(s.starts_at)>now).sort((a,b)=>a.starts_at.localeCompare(b.starts_at));
-const card=s=>{const r=BAYSTORE.remaining(d,s);return `<a href="/book/"><b>${s.title}</b><span>${fmt(s.starts_at)}</span><em class="${r<4?'low':''}">${r>0?r+' place'+(r>1?'s':'')+' left':'Full'}</em></a>`};
+const card=s=>{const r=BAYSTORE.remaining(d,s),dt=new Date(s.starts_at),day=dt.toLocaleDateString('en-GB',{timeZone:'Europe/London',weekday:'short'}),n=dt.toLocaleDateString('en-GB',{timeZone:'Europe/London',day:'numeric'}),t=dt.toLocaleTimeString('en-GB',{timeZone:'Europe/London',hour:'2-digit',minute:'2-digit'});return `<a href="/book/"><div class="dd">${day}<b>${n}</b></div><div class="bd"><b>${s.title}</b><span>${t}</span><em class="${r<4?'low':''}">${r>0?r+' place'+(r>1?'s':'')+' left':'Full'}</em></div></a>`};
+const nx=s=>{const r=BAYSTORE.remaining(d,s),dt=new Date(s.starts_at),day=dt.toLocaleDateString('en-GB',{timeZone:'Europe/London',weekday:'short'}),n=dt.toLocaleDateString('en-GB',{timeZone:'Europe/London',day:'numeric'}),t=dt.toLocaleTimeString('en-GB',{timeZone:'Europe/London',hour:'2-digit',minute:'2-digit'});return `<a class="nrow" href="/book/"><div class="dt">${day}<b>${n}</b></div><div><b>${s.title}</b><small>${t}</small> <em>${r>0?r+' left':'Full'}</em></div></a>`};
+const nu=document.getElementById('nextUp');if(nu)nu.innerHTML=up('play').slice(0,3).map(nx).join('')||'<p>New sessions are added regularly.</p>';
 document.getElementById('playSessions').innerHTML=up('play').slice(0,4).map(card).join('')||'<p>New sessions are added regularly.</p>';
 document.getElementById('swimSessions').innerHTML=up('swim').filter(s=>BAYSTORE.remaining(d,s)>0).slice(0,4).map(card).join('')}catch(e){}})();
 </script>
