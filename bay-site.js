@@ -1,0 +1,5 @@
+(()=>{if(document.getElementById('bay-pill'))return;const p=location.pathname;
+const s=document.createElement('style');s.textContent='#bay-pill{position:fixed;left:12px;bottom:12px;z-index:9999;display:flex;gap:4px;align-items:center;background:#071f35;color:#fff;font:600 12px/1 "DM Sans",Arial,sans-serif;padding:6px;border-radius:999px;box-shadow:0 6px 24px rgba(7,31,53,.35)}#bay-pill span{padding:0 8px;opacity:.7}#bay-pill a{color:#fff;text-decoration:none;padding:8px 12px;border-radius:999px}#bay-pill a:hover,#bay-pill a.on{background:#22d3e8;color:#071f35}@media(max-width:640px){#bay-pill{left:8px;right:8px;bottom:8px;justify-content:space-between}#bay-pill span{display:none}}';document.head.append(s);
+const d=document.createElement('div');d.id='bay-pill';
+d.innerHTML='<span>Preview</span><a href="/" class="'+(p==='/'?'on':'')+'">Website</a><a href="/book/" class="'+(p.startsWith('/book')?'on':'')+'">Book online</a><a href="/portal/#parent">Parent portal</a><a href="/portal/#staff">Staff</a><a href="https://bookwhen.com/thebay" target="_blank" rel="noopener">Original (Bookwhen) ↗</a>';
+document.body.append(d)})();

@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>THE BAY | Portal</title>
+<style>
+@font-face{font-family:'DM Sans';src:url(/assets/fonts/dm-sans-400.ttf);font-weight:400}
+@font-face{font-family:'DM Sans';src:url(/assets/fonts/dm-sans-600.ttf);font-weight:600}
+@font-face{font-family:'DM Sans';src:url(/assets/fonts/dm-sans-700.ttf);font-weight:700}
+@font-face{font-family:'Fredoka';src:url(/assets/fonts/fredoka-700.ttf);font-weight:700}
+:root{--navy:#071f35;--ocean:#0b3554;--aqua:#22d3e8;--pale:#f0fafd;--ink:#17334b;--muted:#627988;--line:#d6e8ee;--ok:#13875a;--warn:#b26a00;--bad:#c0392b}
+*{box-sizing:border-box}body{margin:0;font:400 15px/1.5 'DM Sans',Arial,sans-serif;color:var(--ink);background:var(--pale)}
+h1,h2,h3{font-family:'Fredoka','DM Sans',sans-serif;margin:0 0 8px;color:var(--navy)}h1{font-size:30px}h2{font-size:22px}h3{font-size:17px}
+button,input,select,textarea{font:inherit}button{cursor:pointer}a{color:var(--ocean)}
+.btn{background:var(--aqua);color:var(--navy);border:0;border-radius:999px;padding:9px 18px;font-weight:700}.btn:hover{filter:brightness(.95)}
+.btn.ghost{background:#fff;border:1px solid var(--line);color:var(--ink)}.btn.sm{padding:5px 12px;font-size:13px}.btn.red{background:#fde8e5;color:var(--bad)}
+input,select,textarea{border:1px solid var(--line);border-radius:10px;padding:9px 12px;background:#fff;width:100%}label{display:block;font-weight:600;font-size:13px;margin:10px 0 4px}
+#login{min-height:100vh;display:grid;place-items:center;padding:24px;background:linear-gradient(160deg,var(--navy),var(--ocean))}
+.lcard{background:#fff;border-radius:24px;padding:32px;max-width:760px;width:100%}.lcard img{height:44px}
+.roles{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px 0}.role{border:2px solid var(--line);border-radius:18px;padding:16px;text-align:left;background:#fff}.role:hover,.role.on{border-color:var(--aqua);background:#effcfe}.role b{display:block;font-family:Fredoka;font-size:18px;color:var(--navy)}.role small{color:var(--muted)}
+.note{background:#fff7e0;border:1px solid #f0dca0;border-radius:12px;padding:10px 14px;font-size:13px;margin-top:14px}
+#app{display:none;min-height:100vh}#app.on{display:grid;grid-template-columns:230px 1fr}
+aside{background:var(--navy);color:#fff;padding:18px 12px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:4px}
+aside .brand{display:flex;align-items:center;gap:10px;padding:4px 8px 14px;font-family:Fredoka;font-size:18px}aside .brand img{height:30px}aside small{opacity:.6;display:block;font:400 11px 'DM Sans'}
+aside button.nv{background:none;border:0;color:#cfe9f2;text-align:left;padding:10px 12px;border-radius:12px;display:flex;justify-content:space-between}aside button.nv:hover{background:#ffffff14}aside button.nv.on{background:var(--aqua);color:var(--navy);font-weight:700}
+aside .sp{flex:1}aside .who{font-size:12px;padding:8px;opacity:.8}
+main{padding:28px;max-width:1180px;width:100%}.top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:18px;flex-wrap:wrap}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:18px}.stat{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px}.stat b{font:700 28px Fredoka;color:var(--navy);display:block}.stat span{color:var(--muted);font-size:13px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:16px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+table{width:100%;border-collapse:collapse}th{text-align:left;font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);padding:8px;border-bottom:1px solid var(--line)}td{padding:10px 8px;border-bottom:1px solid #eef5f8;vertical-align:top}td small{display:block;color:var(--muted)}
+.pill{display:inline-block;padding:2px 10px;border-radius:999px;font-size:12px;font-weight:700;background:#e5f3f7;color:var(--ocean)}.pill.ok{background:#dff5ea;color:var(--ok)}.pill.warn{background:#fff0d6;color:var(--warn)}.pill.bad{background:#fde8e5;color:var(--bad)}
+.bar{height:8px;background:#e5f0f4;border-radius:99px;overflow:hidden;min-width:80px}.bar i{display:block;height:100%;background:var(--aqua)}.bar.full i{background:var(--bad)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.row>*{flex:0 0 auto}.empty{color:var(--muted);padding:18px;text-align:center}
+.tabs{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap}.tabs button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px}.tabs button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+#toast{position:fixed;bottom:18px;right:18px;background:var(--navy);color:#fff;padding:12px 18px;border-radius:14px;opacity:0;transition:.25s;pointer-events:none;z-index:50}#toast.on{opacity:1}
+dialog{border:0;border-radius:20px;padding:24px;max-width:480px;width:92%;box-shadow:0 20px 60px #0006}dialog::backdrop{background:#071f3588}
+.vch{background:linear-gradient(135deg,var(--navy),var(--ocean));color:#fff;border-radius:18px;padding:18px;min-width:220px}.vch b{font:700 30px Fredoka;color:var(--aqua)}
+@media(max-width:820px){#app.on{grid-template-columns:1fr}aside{position:static;height:auto;flex-direction:row;flex-wrap:wrap}aside .sp,aside .who{display:none}.grid2,.roles{grid-template-columns:1fr}main{padding:16px}table{display:block;overflow-x:auto}}
+</style></head><body>
+<section id="login"><div class="lcard">
+<img src="/assets/d7cd503201.png" alt="THE BAY"><h1 style="margin-top:14px">Welcome to THE BAY portal</h1>
+<p style="color:var(--muted)">Choose how you're signing in. Everything here is linked to the booking page on the website.</p>
+<div class="roles">
+<button class="role" data-role="parent"><b>Parent / carer</b><small>See and manage your bookings</small></button>
+<button class="role" data-role="staff"><b>Staff</b><small>Today's registers and check-in</small></button>
+<button class="role" data-role="admin"><b>Admin / owner</b><small>Sessions, bookings, customers, vouchers</small></button></div>
+<div id="lform"></div>
+<div class="note"><b>Preview build.</b> Sign-in is a demonstration: no passwords are checked and data lives in this browser only. Real accounts, shared data, payments and email are connected at launch. <a href="/">Back to website</a></div>
+</div></section>
+<div id="app"><aside id="side"></aside><main id="main"></main></div>
+<dialog id="dlg"></dialog><div id="toast"></div>
+<script src="/bay-store.js"></script>
+<script>
+(()=>{
+const $=s=>document.querySelector(s),E=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const money=p=>new Intl.NumberFormat('en-GB',{style:'currency',currency:'GBP'}).format(p/100);
+const when=d=>new Date(d).toLocaleString('en-GB',{timeZone:'Europe/London',weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+const day=d=>new Date(d).toLocaleDateString('en-GB',{timeZone:'Europe/London',weekday:'long',day:'numeric',month:'long'});
+const isoDay=d=>new Date(d).toLocaleDateString('en-CA',{timeZone:'Europe/London'});
+const B=window.BAYSTORE,KIND={play:'Indoor play',swim:'Swimming',cafe:'Café'};
+let ME=null,view='',tab={};
+/* ops data: check-ins, vouchers, enquiries, notes (kept beside the booking store) */
+const OK='bay.ops.v1';
+function ops(){try{const o=JSON.parse(localStorage.getItem(OK));if(o)return o}catch{}return seed()}
+function put(o){localStorage.setItem(OK,JSON.stringify(o))}
+function seed(){const o={checkins:{},notes:{},vouchers:[{code:'BAY-V-1042',value:1000,balance:1000,owner:'demo@example.com',issued:'2026-11-02'},{code:'BAY-V-1043',value:2000,balance:1200,owner:'sam.walker@example.com',issued:'2026-10-18'}],enq:[{id:1,name:'Priya Shah',email:'priya@example.com',msg:'Do you run a lesson for a 4 year old who is nervous of water?',date:'2026-12-06',status:'new'},{id:2,name:'Tom Hughes',email:'tom@example.com',msg:'Can we book a birthday party for 12 children in January?',date:'2026-12-05',status:'new'}]};put(o);return o}
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');setTimeout(()=>e.classList.remove('on'),2200)}
+const api=async(p,b)=>{const r=await fetch('/api/bay'+p,{method:b?'POST':'GET',body:b?JSON.stringify(b):undefined});const d=await r.json();if(!r.ok)throw new Error(d.error);return d};
+const D=()=>B.read();
+const sess=()=>{const d=D();return d.sessions.map(s=>({...s,booked:s.capacity-B.remaining(d,s)}))};
+const allB=()=>D().bookings;
+function who(){return JSON.parse(localStorage.getItem('bay.me')||'null')}
+/* NAV */
+const NAV={admin:[['dash','Overview'],['sessions','Sessions'],['bookings','Bookings'],['customers','Customers'],['vouchers','Vouchers'],['enq','Enquiries'],['settings','Settings']],
+staff:[['today','Today & next up'],['register','Registers'],['notes','Handover notes']],
+parent:[['mine','My bookings'],['book','Book a session'],['vouch','My vouchers'],['profile','My details']]};
+/* LOGIN */
+let pick='parent';
+function lform(){const r=pick;$('#lform').innerHTML=r==='parent'?`<label>Your email</label><input id="em" value="${E(localStorage.getItem('bay.last_email')||'demo@example.com')}"><label>Your name</label><input id="nm" value="Demo Parent"><p class="row" style="margin-top:14px"><button class="btn" id="go">Sign in as parent</button></p>`:
+`<label>${r==='admin'?'Admin':'Staff'} name</label><input id="nm" value="${r==='admin'?'The Bay owner':'Bay team member'}"><label>Passcode</label><input id="pw" type="password" placeholder="Preview: any passcode works"><p class="row" style="margin-top:14px"><button class="btn" id="go">Sign in as ${r}</button></p>`;
+document.querySelectorAll('.role').forEach(b=>b.classList.toggle('on',b.dataset.role===r));
+$('#go').onclick=()=>{const email=r==='parent'?($('#em').value||'').trim().toLowerCase():r+'@thebay.local';if(r==='parent'&&!/^\S+@\S+\.\S+$/.test(email))return toast('Enter a valid email');
+localStorage.setItem('bay.me',JSON.stringify({role:r,email,name:$('#nm').value||r}));if(r==='parent')localStorage.setItem('bay.last_email',email);enter()}}
+document.querySelectorAll('.role').forEach(b=>b.onclick=()=>{pick=b.dataset.role;lform()});
+function enter(){ME=who();if(!ME){$('#login').style.display='grid';$('#app').classList.remove('on');lform();return}
+$('#login').style.display='none';$('#app').classList.add('on');view=(location.hash.slice(1)&&NAV[ME.role].some(n=>n[0]===location.hash.slice(1)))?location.hash.slice(1):NAV[ME.role][0][0];shell()}
+function shell(){const nv=NAV[ME.role];$('#side').innerHTML=`<div class="brand"><img src="/assets/d7cd503201.png" alt=""><div>THE BAY<small>${ME.role==='admin'?'ADMIN PORTAL':ME.role==='staff'?'STAFF PORTAL':'PARENT PORTAL'}</small></div></div>`+nv.map(n=>`<button class="nv ${n[0]===view?'on':''}" data-v="${n[0]}">${n[1]}</button>`).join('')+`<div class="sp"></div><a class="nv" style="color:#cfe9f2;padding:10px 12px;text-decoration:none" href="/book/">Website booking page ↗</a><a style="color:#cfe9f2;padding:10px 12px;text-decoration:none" href="/">Website ↗</a><div class="who">${E(ME.name)}<br>${E(ME.email)}</div><button class="nv" id="out">Sign out</button>`;
+document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{view=b.dataset.v;history.replaceState(null,'','#'+view);shell()});$('#out').onclick=()=>{localStorage.removeItem('bay.me');enter()};
+$('#main').innerHTML=(V[ME.role+':'+view]||(()=>'<p>Not found</p>'))();bind()}
+function bind(){document.querySelectorAll('[data-act]').forEach(b=>b.onclick=()=>A[b.dataset.act]&&A[b.dataset.act](b.dataset))}
+const rerender=()=>shell();
+const bar=(a,b)=>`<div class="bar ${a>=b?'full':''}"><i style="width:${Math.min(100,b?a/b*100:0)}%"></i></div>`;
+const st=b=>b.status==='cancelled'?'<span class="pill bad">Cancelled</span>':b.payment_status==='paid_at_venue'?'<span class="pill ok">Paid</span>':b.payment_status==='due_at_venue'?'<span class="pill warn">Pay at venue</span>':'<span class="pill ok">Confirmed</span>';
+const brk=b=>b.ticket_breakdown?Object.entries(JSON.parse(b.ticket_breakdown)).filter(([k,v])=>v).map(([k,v])=>v+' '+({child:'child',infant:'under 12m',sibling:'sibling',baby:'baby'}[k]||k)).join(', '):b.quantity+' place'+(b.quantity>1?'s':'');
+const head=(t,s,x='')=>`<div class="top"><div><h1>${t}</h1><p style="color:var(--muted);margin:0">${s}</p></div><div class="row">${x}</div></div>`;
+const upcoming=()=>sess().filter(s=>s.active&&new Date(s.ends_at)>new Date()).sort((a,b)=>a.starts_at.localeCompare(b.starts_at));
+const V={};
+/* ADMIN */
+V['admin:dash']=()=>{const S=sess(),Bk=allB(),conf=Bk.filter(b=>b.status==='confirmed'),up=conf.filter(b=>new Date(b.starts_at)>new Date());const due=conf.filter(b=>b.payment_status==='due_at_venue').reduce((a,b)=>a+b.total_pence,0),paid=conf.filter(b=>b.payment_status==='paid_at_venue').reduce((a,b)=>a+b.total_pence,0);
+const nxt=upcoming().slice(0,8);return head('Good day at THE BAY','Everything booked on the website lands here.',`<button class="btn ghost" data-act="example">Load example bookings</button>`)+
+`<div class="cards"><div class="stat"><b>${S.filter(s=>s.active&&new Date(s.starts_at)>new Date()).length}</b><span>Open sessions</span></div><div class="stat"><b>${up.length}</b><span>Upcoming bookings</span></div><div class="stat"><b>${up.reduce((a,b)=>a+b.quantity,0)}</b><span>Places booked</span></div><div class="stat"><b>${money(due)}</b><span>To collect at venue</span></div><div class="stat"><b>${money(paid)}</b><span>Collected</span></div></div>
+<div class="grid2"><div class="panel"><h2>Next sessions</h2><table><tr><th>Session</th><th>Filled</th></tr>${nxt.map(s=>`<tr><td>${E(s.title)}<small>${when(s.starts_at)}</small></td><td>${s.booked}/${s.capacity}${bar(s.booked,s.capacity)}</td></tr>`).join('')}</table></div>
+<div class="panel"><h2>Latest bookings</h2>${Bk.slice(0,6).map(b=>`<p style="margin:0 0 10px"><b>${E(b.customer_name)}</b> ${st(b)}<small style="display:block;color:var(--muted)">${E(b.title)} · ${when(b.starts_at)} · ${brk(b)}</small></p>`).join('')||'<div class="empty">No bookings yet. Make one on the website booking page, or load example bookings.</div>'}</div></div>`};
+V['admin:sessions']=()=>{const k=tab.sk||'all';const S=sess().filter(s=>new Date(s.ends_at)>new Date()&&(k==='all'||s.kind===k)).sort((a,b)=>a.starts_at.localeCompare(b.starts_at)).slice(0,120);
+return head('Sessions','Control what appears on the website booking page.',`<button class="btn" data-act="addSession">+ Add session</button>`)+`<div class="tabs">${['all','play','swim','cafe'].map(x=>`<button class="${k===x?'on':''}" data-act="sk" data-k="${x}">${x==='all'?'All':KIND[x]}</button>`).join('')}</div><div class="panel"><table><tr><th>Session</th><th>Type</th><th>Booked</th><th>Price</th><th></th></tr>${S.map(s=>`<tr><td>${E(s.title)}<small>${when(s.starts_at)}</small></td><td>${KIND[s.kind]}</td><td>${s.booked}/${s.capacity}${bar(s.booked,s.capacity)}</td><td>${s.ticket_scheme==='bay_play_2026'?'£4–£7':s.price_pence?money(s.price_pence):'Free'}</td><td>${s.active?'<span class="pill ok">Open</span>':'<span class="pill">Closed</span>'} <button class="btn ghost sm" data-act="toggleS" data-id="${s.id}">${s.active?'Close':'Reopen'}</button></td></tr>`).join('')}</table></div>`};
+V['admin:bookings']=()=>{const q=(tab.bq||'').toLowerCase(),f=tab.bf||'all';let L=allB().filter(b=>(f==='all'||(f==='upcoming'?b.status==='confirmed'&&new Date(b.starts_at)>new Date():f==='due'?b.status==='confirmed'&&b.payment_status==='due_at_venue':b.status==='cancelled'))&&(!q||(b.customer_name+b.email+b.reference+b.title).toLowerCase().includes(q)));
+return head('Bookings','Every booking from the website.')+`<div class="row" style="margin-bottom:12px"><input id="bq" placeholder="Search name, email, reference" value="${E(tab.bq||'')}" style="max-width:300px">${['all','upcoming','due','cancelled'].map(x=>`<button class="btn ${f===x?'':'ghost'} sm" data-act="bf" data-f="${x}">${{all:'All',upcoming:'Upcoming',due:'Payment due',cancelled:'Cancelled'}[x]}</button>`).join('')}</div><div class="panel">${L.length?`<table><tr><th>Customer</th><th>Session</th><th>Tickets</th><th>Status</th><th></th></tr>${L.map(b=>`<tr><td>${E(b.customer_name)}<small>${E(b.email)} · ${E(b.phone)}</small></td><td>${E(b.title)}<small>${when(b.starts_at)} · ${b.reference}</small></td><td>${brk(b)}<small>${money(b.total_pence)}</small></td><td>${st(b)}</td><td>${b.status==='confirmed'?`${b.payment_status==='due_at_venue'?`<button class="btn sm" data-act="paid" data-id="${b.id}">Mark paid</button> `:''}<button class="btn red sm" data-act="cancelB" data-id="${b.id}">Cancel</button>`:''}</td></tr>`).join('')}</table>`:'<div class="empty">No bookings match.</div>'}</div>`};
+V['admin:customers']=()=>{const m={};allB().forEach(b=>{const e=b.email.toLowerCase();m[e]=m[e]||{n:b.customer_name,e,p:b.phone,c:0,sp:0,last:b.created_at};if(b.status==='confirmed'){m[e].c++;m[e].sp+=b.total_pence}});const L=Object.values(m).sort((a,b)=>b.c-a.c);
+return head('Customers','Built from bookings.')+`<div class="panel">${L.length?`<table><tr><th>Name</th><th>Contact</th><th>Bookings</th><th>Spend</th></tr>${L.map(c=>`<tr><td>${E(c.n)}</td><td>${E(c.e)}<small>${E(c.p)}</small></td><td>${c.c}</td><td>${money(c.sp)}</td></tr>`).join('')}</table>`:'<div class="empty">Customers appear when bookings are made.</div>'}</div>`};
+V['admin:vouchers']=()=>{const o=ops();return head('Vouchers','Play-session vouchers (£10 / £20). Existing Bookwhen vouchers stay with Bookwhen until payments are connected.',`<button class="btn" data-act="issueV">+ Issue voucher</button>`)+`<div class="panel"><table><tr><th>Code</th><th>Owner</th><th>Value</th><th>Balance</th><th></th></tr>${o.vouchers.map(v=>`<tr><td><b>${v.code}</b><small>Issued ${v.issued}</small></td><td>${E(v.owner)}</td><td>${money(v.value)}</td><td>${money(v.balance)}</td><td>${v.balance?`<button class="btn ghost sm" data-act="redeem" data-code="${v.code}">Redeem £7</button>`:'<span class="pill">Used</span>'}</td></tr>`).join('')}</table></div>`};
+V['admin:enq']=()=>{const o=ops();return head('Enquiries','Questions from the website contact form.')+`<div class="panel">${o.enq.map(e=>`<div style="padding:10px 0;border-bottom:1px solid #eef5f8"><b>${E(e.name)}</b> <small style="color:var(--muted)">${E(e.email)} · ${e.date}</small> <span class="pill ${e.status==='new'?'warn':'ok'}">${e.status}</span><p style="margin:4px 0">${E(e.msg)}</p>${e.status==='new'?`<button class="btn ghost sm" data-act="enqDone" data-id="${e.id}">Mark replied</button> <a class="btn ghost sm" style="text-decoration:none" href="mailto:${E(e.email)}">Email</a>`:''}</div>`).join('')}</div>`};
+V['admin:settings']=()=>head('Settings','Preview settings.')+`<div class="panel"><h2>Ticket prices (play sessions)</h2><p>Child 12m+ £7 · Under 12 months £4 · Sibling £4.50 · Baby under 6 months free. Taken from The Bay's current Bookwhen listing; to be confirmed with the owner.</p><h2>Preview data</h2><p>Bookings, sessions and check-ins are stored in this browser only.</p><div class="row"><button class="btn ghost" data-act="example">Load example bookings</button><button class="btn red" data-act="reset">Reset all preview data</button></div></div>`;
+/* STAFF */
+V['staff:today']=()=>{const t=isoDay(new Date()),S=upcoming().filter(s=>isoDay(s.starts_at)===t),N=upcoming().slice(0,10);
+return head('Today & next up',day(new Date()))+`<div class="panel"><h2>Today</h2>${S.length?S.map(sr).join(''):'<div class="empty">No sessions today. Next up below.</div>'}</div><div class="panel"><h2>Next sessions</h2><table><tr><th>Session</th><th>Booked</th><th></th></tr>${N.map(s=>`<tr><td>${E(s.title)}<small>${when(s.starts_at)}</small></td><td>${s.booked}/${s.capacity}</td><td><button class="btn ghost sm" data-act="openReg" data-id="${s.id}">Open register</button></td></tr>`).join('')}</table></div>`};
+const sr=s=>`<p style="display:flex;justify-content:space-between;gap:8px;margin:0 0 8px"><span><b>${E(s.title)}</b><small style="display:block;color:var(--muted)">${when(s.starts_at)} · ${s.booked}/${s.capacity}</small></span><button class="btn sm" data-act="openReg" data-id="${s.id}">Register</button></p>`;
+V['staff:register']=()=>{const sid=tab.reg||(upcoming()[0]||{}).id;const s=sess().find(x=>x.id===sid);const o=ops();const L=s?allB().filter(b=>b.session_id===s.id&&b.status==='confirmed'):[];
+return head('Registers','Check families in as they arrive.')+`<div class="panel"><label>Session</label><select id="regsel">${upcoming().slice(0,40).map(x=>`<option value="${x.id}" ${x.id===sid?'selected':''}>${when(x.starts_at)} — ${E(x.title)}</option>`).join('')}</select></div>${s?`<div class="panel"><h2>${E(s.title)}</h2><p>${when(s.starts_at)} · ${L.reduce((a,b)=>a+b.quantity,0)} of ${s.capacity} places · checked in ${L.filter(b=>o.checkins[b.id]).length}/${L.length}</p>${L.length?`<table><tr><th>Family</th><th>Tickets</th><th>Pay</th><th>Check in</th></tr>${L.map(b=>`<tr><td>${E(b.customer_name)}<small>${E(b.phone)}</small></td><td>${brk(b)}</td><td>${b.payment_status==='due_at_venue'?`<span class="pill warn">${money(b.total_pence)} due</span>`:'<span class="pill ok">OK</span>'}</td><td><button class="btn ${o.checkins[b.id]?'':'ghost'} sm" data-act="chk" data-id="${b.id}">${o.checkins[b.id]?'✓ Arrived':'Check in'}</button></td></tr>`).join('')}</table>`:'<div class="empty">No bookings yet.</div>'}</div>`:''}`};
+V['staff:notes']=()=>{const o=ops();return head('Handover notes','Shared notes for the team.')+`<div class="panel"><textarea id="note" rows="4" placeholder="e.g. Pool temperature check done. Spare goggles in the cupboard.">${E(o.notes.team||'')}</textarea><p><button class="btn" data-act="saveNote">Save note</button></p></div>`};
+/* PARENT */
+const mine=()=>allB().filter(b=>b.email.toLowerCase()===ME.email);
+V['parent:mine']=()=>{const L=mine(),up=L.filter(b=>b.status==='confirmed'&&new Date(b.starts_at)>new Date()),past=L.filter(b=>!up.includes(b));
+const card=(b,c)=>`<div class="panel" style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap"><div><h3>${E(b.title)}</h3><p style="margin:0">${when(b.starts_at)} · ${brk(b)} · ${money(b.total_pence)}</p><small style="color:var(--muted)">${b.reference}</small></div><div>${st(b)}${c?`<br><br><button class="btn red sm" data-act="cancelB" data-id="${b.id}">Cancel booking</button>`:''}</div></div>`;
+return head('My bookings','Bookings made with '+E(ME.email),`<a class="btn" style="text-decoration:none" href="/book/">Book a session</a>`)+`<h2>Coming up</h2>${up.map(b=>card(b,1)).join('')||'<div class="panel empty">Nothing booked yet. <a href="/book/">Book a session →</a></div>'}${past.length?'<h2>Past & cancelled</h2>'+past.map(b=>card(b,0)).join(''):''}`};
+V['parent:book']=()=>head('Book a session','Play, swimming and café sessions.')+`<div class="panel"><p>Use the same booking page as the website.</p><a class="btn" style="text-decoration:none" href="/book/">Open booking page →</a></div><div class="panel"><h2>Coming up at THE BAY</h2><table>${upcoming().slice(0,8).map(s=>`<tr><td>${E(s.title)}<small>${when(s.starts_at)}</small></td><td>${s.capacity-s.booked} left</td></tr>`).join('')}</table></div>`;
+V['parent:vouch']=()=>{const L=ops().vouchers.filter(v=>v.owner.toLowerCase()===ME.email);return head('My vouchers','Play-session vouchers.')+(L.length?`<div class="row">${L.map(v=>`<div class="vch"><small>${v.code}</small><br><b>${money(v.balance)}</b><br><small>of ${money(v.value)} · valid 1 year</small></div>`).join('')}</div>`:'<div class="panel empty">No vouchers on this account.</div>')};
+V['parent:profile']=()=>head('My details','')+`<div class="panel" style="max-width:460px"><label>Name</label><input id="pn" value="${E(ME.name)}"><label>Email</label><input value="${E(ME.email)}" disabled><p><button class="btn" data-act="saveP">Save</button></p><p style="color:var(--muted);font-size:13px">Please don't add children's names or health information.</p></div>`;
+/* ACTIONS */
+const A={
+sk(d){tab.sk=d.k;rerender()},bf(d){tab.bf=d.f;rerender()},
+toggleS(d){const x=D();const s=x.sessions.find(s=>s.id===d.id);s.active=s.active?0:1;B.save(x);rerender()},
+paid(d){api('/admin/booking-status',{id:d.id,action:'paid'}).then(()=>{toast('Marked as paid');rerender()})},
+cancelB(d){if(!confirm('Cancel this booking and release the places?'))return;const x=D();const b=x.bookings.find(b=>b.id===d.id);b.status='cancelled';B.save(x);toast('Booking cancelled');rerender()},
+chk(d){const o=ops();o.checkins[d.id]=!o.checkins[d.id];put(o);rerender()},
+openReg(d){tab.reg=d.id;view='register';shell()},
+saveNote(){const o=ops();o.notes.team=$('#note').value;put(o);toast('Saved')},
+saveP(){ME.name=$('#pn').value;localStorage.setItem('bay.me',JSON.stringify(ME));toast('Saved');shell()},
+enqDone(d){const o=ops();o.enq.find(e=>e.id==d.id).status='replied';put(o);rerender()},
+redeem(d){const o=ops();const v=o.vouchers.find(v=>v.code===d.code);v.balance=Math.max(0,v.balance-700);put(o);toast('£7 redeemed');rerender()},
+reset(){if(confirm('Reset ALL preview data in this browser?')){localStorage.removeItem(B.KEY);localStorage.removeItem(OK);location.reload()}},
+example(){const x=D(),f=upcoming().filter(s=>s.kind==='play'||s.kind==='swim').slice(0,14),names=['Amelia Clarke','Ben Patel','Chloe Ward','Dan Mills','Evie Brown','Farah Khan','Greg Young','Hannah Lee'];let n=0;
+f.forEach((s,i)=>{if(x.bookings.some(b=>b.session_id===s.id&&b.user_id==='example'))return;const q=1+i%3,nm=names[i%names.length],t=s.ticket_scheme==='bay_play_2026'?{child:q,infant:0,sibling:i%2,baby:0}:null,qty=t?q+(i%2):q,price=t?q*700+(i%2)*450:s.price_pence*q;
+x.bookings.push({id:'ex-'+i,reference:'BAY-EX'+String(1000+i),session_id:s.id,user_id:'example',request_id:'ex-'+i,customer_name:nm,email:nm.split(' ')[0].toLowerCase()+'@example.com',phone:'07700 900'+(100+i),quantity:qty,total_pence:price,ticket_breakdown:t?JSON.stringify(t):null,status:'confirmed',payment_status:price?'due_at_venue':'not_required',created_at:new Date().toISOString(),title:s.title,kind:s.kind,starts_at:s.starts_at,ends_at:s.ends_at});n++});
+B.save(x);toast(n+' example bookings added');rerender()},
+issueV(){modal(`<h2>Issue voucher</h2><label>Customer email</label><input id="ve"><label>Value</label><select id="vv"><option value="1000">£10</option><option value="2000">£20</option></select><p class="row"><button class="btn" id="vok">Issue</button><button class="btn ghost" id="vno">Cancel</button></p>`,()=>{$('#vok').onclick=()=>{const o=ops(),v=+$('#vv').value;o.vouchers.unshift({code:'BAY-V-'+(1044+o.vouchers.length),value:v,balance:v,owner:$('#ve').value.trim().toLowerCase()||'unassigned',issued:isoDay(new Date())});put(o);$('#dlg').close();rerender()};$('#vno').onclick=()=>$('#dlg').close()})},
+addSession(){const t=new Date(Date.now()+864e5*2).toISOString().slice(0,16);modal(`<h2>Add session</h2><label>Type</label><select id="ak"><option value="play">Indoor play (play tickets)</option><option value="swim">Swimming</option><option value="cafe">Café</option></select><label>Title</label><input id="at" value="Come and Play at The Bay"><label>Starts (UK time)</label><input id="as" type="datetime-local" value="${t}"><label>Length (minutes)</label><input id="al" type="number" value="105"><label>Capacity</label><input id="ac" type="number" value="12"><label>Price per place £ (not for play tickets)</label><input id="ap" type="number" step="0.5" value="0"><p class="row"><button class="btn" id="aok">Publish</button><button class="btn ghost" id="ano">Cancel</button></p>`,()=>{$('#ano').onclick=()=>$('#dlg').close();$('#aok').onclick=async()=>{const st=new Date($('#as').value),k=$('#ak').value;try{await api('/admin/sessions',{kind:k,title:$('#at').value,startsAt:st.toISOString(),endsAt:new Date(+st+$('#al').value*6e4).toISOString(),capacity:+$('#ac').value,pricePence:Math.round($('#ap').value*100),ticketScheme:k==='play'?'bay_play_2026':'standard'});$('#dlg').close();toast('Session published');rerender()}catch(e){toast(e.message)}}})}};
+function modal(h,fn){$('#dlg').innerHTML=h;$('#dlg').showModal();fn()}
+document.addEventListener('input',e=>{if(e.target.id==='bq'){tab.bq=e.target.value;const p=e.target.selectionStart;rerender();const n=$('#bq');n.focus();n.setSelectionRange(p,p)}});
+document.addEventListener('change',e=>{if(e.target.id==='regsel'){tab.reg=e.target.value;rerender()}});
+window.addEventListener('hashchange',()=>{if(ME){const h=location.hash.slice(1);if(NAV[ME.role].some(n=>n[0]===h)){view=h;shell()}}});
+const h0=location.hash.slice(1);if((h0==='parent'||h0==='staff'||h0==='admin')&&!who()){pick=h0;history.replaceState(null,'','#')}
+enter();
+})();
+</script></body></html>
